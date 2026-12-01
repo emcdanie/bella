@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { expectVisibleFocus, expectTouchTarget } from '../../testing/behavioral';
 import Select from './Select';
+import Icon from '../Icon/Icon';
 import selectCssRaw from './Select.module.css?raw';
 import componentContract from '../../../tokens/contracts.json';
 import { ComponentDocsPage } from '../../docs/DocBlocks';
@@ -21,7 +22,7 @@ const SORTS = [
 ];
 
 const meta: Meta<typeof Select> = {
-  title: 'Components/Select',
+  title: 'Components/Inputs/Select',
   component: Select,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -81,5 +82,42 @@ export const Behavior: Story = {
     await step('touch target: 44px minimum', async () => {
       expectTouchTarget(select);
     });
+  },
+};
+
+/** leading (BellaComponents, 11 Nov 2026): an Icon or small logo at the
+ * start of the field. Decorative; the option text names the choice. */
+export const WithLeading: Story = {
+  render: () => (
+    <Select label="Sort" value="recent" onChange={() => {}} options={SORTS} leading={<Icon name="Folder" />} />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('combobox', { name: 'Sort' })).toBeVisible();
+  },
+};
+
+/** disabled (25 Nov 2026): the native attribute, so the field takes no
+ * focus, clicks or keys; muted text on the subtle fill, as Input. */
+export const Disabled: Story = {
+  render: () => <Select label="Sort" value="recent" onChange={() => {}} options={SORTS} disabled />,
+  play: async ({ canvas }) => {
+    const select = canvas.getByRole('combobox', { name: 'Sort' }) as HTMLSelectElement;
+    await expect(select).toBeDisabled();
+    select.focus();
+    await expect(select).not.toHaveFocus();
+  },
+};
+
+/** error (25 Nov 2026): the danger edge and the message under the field,
+ * wired by aria-invalid and aria-describedby, as Input. */
+export const WithError: Story = {
+  render: () => (
+    <Select label="Sort" value="recent" onChange={() => {}} options={SORTS} error="Choose how to sort the list." />
+  ),
+  play: async ({ canvas }) => {
+    const select = canvas.getByRole('combobox', { name: 'Sort' });
+    await expect(select).toHaveAttribute('aria-invalid', 'true');
+    await expect(select).toHaveAccessibleDescription('Choose how to sort the list.');
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Choose how to sort the list.');
   },
 };

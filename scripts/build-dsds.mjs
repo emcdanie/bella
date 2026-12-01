@@ -46,8 +46,10 @@ for (const t of tokens) t.name = nameFor(t, takenNames);
 
 // ---------- helpers ----------
 const REVIEW_RE = /^Verified\s+(\d{4}-\d{2}-\d{2})[,:]?\s*(.*)$/s;
+/* A note that starts "Drafted" is not a review: it names no reviewer, and is carried as
+ * $extensions a11yDraft instead. */
 function reviewedFrom(a11y) {
-  if (!a11y || typeof a11y !== 'string') return null;
+  if (!a11y || typeof a11y !== 'string' || a11y.startsWith('Drafted')) return null;
   const m = a11y.match(REVIEW_RE);
   if (m) return [{ date: m[1], by: 'human:elleta', note: m[2].trim() }];
   return [{ by: 'human:elleta', note: a11y.trim() }];
@@ -155,16 +157,12 @@ function tokenEntry(t) {
 // ---------- components ----------
 // Only the contracts in tokens/contracts.json that have a real implementation
 // in src/components/ - the same test scripts/contract-parity.mjs applies.
-const IMPL = {
-  avatar: 'Avatar', button: 'Button', card: 'Card', 'filter-chip': 'FilterChip',
-  heading: 'Heading', icon: 'Icon', input: 'Input', 'resource-card': 'ResourceCard',
-  'segmented-control': 'SegmentedControl', select: 'Select', 'status-pill': 'StatusPill', tag: 'Tag',
-  tabs: 'Tabs', kbd: 'Kbd', 'nav-list': 'NavList', stat: 'Stat',
-  'score-strip': 'ScoreStrip', 'data-table': 'DataTable', 'drawer': 'Drawer', 'combobox': 'Combobox', 'action-chip': 'ActionChip', 'disclosure': 'Disclosure',
-  'page-header': 'PageHeader', section: 'Section', 'sidebar-layout': 'SidebarLayout', columns: 'Columns', slider: 'Slider',
-  eyebrow: 'Eyebrow', link: 'Link', 'brand-wordmark': 'BrandWordmark', 'pattern-field': 'PatternField',
-  'section-header': 'SectionHeader', 'scaled-frame': 'ScaledFrame',
-};
+const pascalOf = (key) => key.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('');
+const IMPL = Object.fromEntries(
+  Object.keys(componentJson)
+    .map((key) => [key, pascalOf(key)])
+    .filter(([, name]) => fs.existsSync(path.join(BELLA, `src/components/${name}/${name}.tsx`))),
+);
 
 // Variant descriptions, quoted from the component's own TSDoc. A variant with no
 // sentence about it in the source is left out rather than described from guesswork.
@@ -308,6 +306,7 @@ function componentEntry(key) {
   if (c.states?.length) ext.states = c.states;
   if (c.restState) ext.restState = c.restState;
   if (c.note) ext.note = c.note;
+  if (c.a11y && !reviewed) ext.a11yDraft = c.a11y;
   e.$extensions = { 'design.bella': ext };
   return e;
 }
@@ -460,7 +459,7 @@ const shared = [
   {
     id: 'bella-a11y',
     name: 'The BELLA Accessibility Bar',
-    description: 'AAA-minded AA, recorded by Elleta on 2026-07-21. Stated once here and referenced from the entries it governs.',
+    description: 'AAA-minded AA, recorded 2026-07-21. Stated once here and referenced from the entries it governs.',
     sections: [
       {
         kind: 'guidelines', for: 'all', title: 'AAA-minded AA',

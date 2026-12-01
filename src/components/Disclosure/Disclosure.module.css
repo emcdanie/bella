@@ -1,10 +1,17 @@
-/* Disclosure (Atlas v4, 2026-10-03, Elleta: "a stack of open/close
- * sections"). Tokens only. A hairline between sections, a 44px header row
+/* Disclosure (Atlas v4, 2026-10-03, decided). Tokens only. A hairline between sections, a 44px header row
  * that is the whole target, the title in ink, the summary quieter, a chevron
  * that turns on open. Focus is the shared ring. */
 
 .disclosure {
   border-block-start: var(--border-width-1) solid var(--color-border-default);
+}
+
+.flush {
+  border-block-start: 0;
+}
+
+.flush .summary {
+  font-size: inherit;
 }
 
 .summary {
@@ -17,7 +24,7 @@
   cursor: pointer;
   list-style: none;
   color: var(--color-content-default);
-  font-family: var(--typography-font-family-dm-sans);
+  font-family: var(--typography-body-default-font-family);
   font-size: var(--typography-body-default-font-size);
   line-height: var(--typography-line-height-130);
 }
@@ -36,14 +43,19 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+/* Title 20 on a 28 line, 600 (batch 4: the 1.2 scale, line heights on the 4 grid;
+   no line-height-px/28 token, so the 28 size step carries it) */
 .title {
-  font-weight: var(--typography-font-weight-500);
+  font-size: var(--typography-font-size-20);
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--size-28);
 }
 
 .meta {
   margin-inline-start: auto;
   color: var(--color-content-subtle);
-  font-size: var(--typography-font-size-18);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
   text-align: end;
 }
 
@@ -69,4 +81,85 @@
   .chevron {
     transition: none;
   }
+}
+
+/* No divider at the top or bottom of a list (26 Nov 2026): the hairline only separates two sections, so the first
+   one in its group has none above it. */
+.disclosure:first-child {
+  border-block-start: 0;
+}
+
+/* outlined (CHIP right panel, her yes 26 Nov 2026; the 19 Nov chat and terminal mock): each section its own
+   outline (border/strong, 3:1 or more on surface), a 48 header in one line, the title 16 semibold, the open
+   header background/brand-subtle-hover with a line under it, hover background/brand-subtle, the ring round the
+   whole section. Existing tokens only. */
+.outlined,
+.outlined:first-child {
+  position: relative;
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--border-radius-12);
+  background: var(--color-background-surface);
+  overflow: clip;
+  overflow-clip-margin: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+}
+
+.outlined > .summary {
+  gap: var(--spacing-8);
+  min-height: var(--spacing-48);
+  padding: 0 var(--spacing-12);
+  white-space: nowrap;
+}
+
+.outlined.hasAction[open] > .summary {
+  padding-inline-end: calc(var(--spacing-44) + var(--spacing-4));
+}
+
+.outlined > .summary .title {
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outlined > .summary .meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.outlined > .summary:hover {
+  background: var(--color-background-brand-subtle);
+}
+
+.outlined > .summary:hover .title {
+  text-decoration: none;
+}
+
+.outlined[open] > .summary {
+  background: var(--color-background-brand-subtle-hover);
+  border-block-end: var(--border-width-1) solid var(--color-border-strong);
+}
+
+.outlined[open] > .summary .meta {
+  color: var(--color-content-default);
+}
+
+.outlined > .summary:focus-visible {
+  outline: none;
+}
+
+.outlined:has(> .summary:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.outlined > .body {
+  padding: 0;
+}
+
+.action {
+  position: absolute;
+  inset-block-start: calc((var(--spacing-48) - var(--spacing-44)) / 2);
+  inset-inline-end: var(--spacing-4);
+  display: inline-flex;
 }

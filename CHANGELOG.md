@@ -4,6 +4,21 @@ All notable changes to BELLA. Format follows [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Switching clients (2026-11-30)
+- **Icon: `Lock` and `Plus`** (Iconoir regular).
+- **MenuItem: `current`, `note`, `noteIcon`.** `current` makes the item a choice (menuitemradio, read as checked or not): a check on the chosen one, the check's room kept on the others. `note` and `noteIcon` are a trailing word with its icon ("Private"). Items without them are unchanged.
+- **ClientSwitcher `list`, SideMenu `clientList`:** the app's open client Menu, drawn just under the switcher so the name stays in view.
+- **Drawer `top`:** one part pinned under the head, for the client switcher on the phone menu sheet. Esc that an open menu inside already took no longer closes the drawer too.
+- **StatCard `chart="unmeasured"`:** "Not measured" where the number sits and the reason under it; no bar, number or footer. `empty` is unchanged.
+
+### Form states and names that follow BELLA's rules (2026-11-25)
+- **Select and Combobox: `disabled` and `error`.** Disabled is the native attribute (no focus, clicks or typing; the Combobox list never opens), drawn as Input's disabled field. Error is Input's pattern: the danger edge, the message under the field (role=alert), `aria-invalid` and `aria-describedby`. No `open` prop: the browser opens a Select, typing opens a Combobox.
+- **FilterChip: `disabled`**, and selected is the shared selected light blue with the brand edge and a bold ink label (was a lighter blue at regular weight).
+- **ActionChip and Slider: `disabled` kept and now drawn** (Slider's track, thumb and number go grey; a disabled ActionChip no longer takes the hover wash). maintaining.md's disabled list names them.
+- **BREAKING renames:** FilterChip `pressed` → `selected` (still rendered as `aria-pressed`), FilterChip `size` `default` / `compact` → `md` / `sm` (44px target at both); Eyebrow `variant` → `tone`; Pin `variant` (colour) → `tone`, Pin `pinStyle` → `variant`; IconWell's History topics move from `tone` to a new `kind` (tone keeps the five status values), and SectionHead gains `iconKind` beside `iconTone`.
+- **BREAKING removal:** TaskCard `branch` (a spot for a git branch name that nothing used).
+- `audit:visual` serves Storybook on `BELLA_SB_PORT` (default 6106), so the gate never takes 6006.
+
 ### Wee Dote theme removed (2026-11-08)
 - **BREAKING: `[data-theme="wee-dote"]` is gone** (Elleta, 8 Nov 2026), with `tokens/semantic/wee-dote.json`, `tokens/preview-wee-dote.html` and the `color.wee-dote.*` primitives. The chat components stay and work in light, dark, warm and chip. Stories that borrowed the lane colours now use `color.semantic.lane-a` to `lane-d`.
 
@@ -38,7 +53,7 @@ All notable changes to BELLA. Format follows [Keep a Changelog](https://keepacha
 - **Keycap edge straight** (`shadow.key-resting`, `-hover`, `-pressed`): the edge is `0 2px 0` (pressed `0 1px 0`) in the ink one step darker than the face, no x offset; the soft drop stays. Light edge `cool.950`, dark edge `cool.100` through new `shadow.key-*-dark` primitives and semantic dark `shadow.key-*`. Why: the 1px 3px 0 hard edge read as a misaligned, clipped corner (Elleta flagged it twice). The primary focus ring's pseudo-element now clears the 2px edge only (`inset: -1px -1px -3px -1px`).
 
 ### Heading weight (2026-10-04)
-- **Headings and titles Figtree SemiBold 600** (`typography.font-weight.semibold`): `component.heading.font-weight` (hero, page, section), `component.resource-card.default.title-font-weight` and the ProcessSteps step title. Why: pages win; Elleta picked 600 over the 500 kept "for now" in the type lock. Token descriptions, AGENTS.md and the Heading and Typography stories updated; `font-weight.light` no longer carries any heading.
+- **Headings and titles Figtree SemiBold 600** (`typography.font-weight.semibold`): `component.heading.font-weight` (hero, page, section), `component.resource-card.default.title-font-weight` and the ProcessSteps step title. Why: pages win; Elleta picked 600 over the 500 kept for now in the type lock. Token descriptions, AGENTS.md and the Heading and Typography stories updated; `font-weight.light` no longer carries any heading.
 
 ### Type lock for readability (2026-10-04)
 - **Figtree** (vendored variable woff2, SIL OFL) for headings, body, labels and buttons; Geist Mono for real code and token names only, 16px. Why: Elleta could not read the pages comfortably (small grey body, tiny caps mono labels, too many sizes); readability is a hard requirement.

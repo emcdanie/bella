@@ -48,7 +48,7 @@ function WorkPage() {
 }
 
 const meta: Meta<typeof WorkPage> = {
-  title: 'Pages/Work',
+  title: 'Patterns/Work page',
   component: WorkPage,
   tags: ['!autodocs'],
 };

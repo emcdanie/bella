@@ -1,0 +1,107 @@
+/* Anatomy highlight (Figma BellaComponents 1309:233, read 20 Nov 2026). Tokens only.
+ * A 2px outline outside the piece in background/accent-2 (the yellow pin's
+ * colour), corner round for shape=round. The tag (_Anatomy tag 1311:5454):
+ * accent-2 fill, padding 4 / 12, the subtext face 16 / 600 on
+ * content/on-accent-1, square corners, sitting on the outline's top-left
+ * outer edge (tag=bottom: under the bottom edge). Named exception in Figma:
+ * the tag is an absolute overlay on the outline edge. */
+
+.highlight {
+  position: absolute;
+  box-sizing: border-box;
+  outline: var(--border-width-2) solid var(--color-background-accent-2);
+  outline-offset: 0;
+  pointer-events: none;
+}
+
+.round {
+  border-radius: var(--border-radius-round);
+}
+
+.tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-4) var(--spacing-12);
+  background: var(--color-background-accent-2);
+  font-family: var(--typography-subtext-font-family);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--typography-line-height-px-24);
+  color: var(--color-content-on-accent-1);
+  white-space: nowrap;
+}
+
+.onEdge {
+  position: absolute;
+  inset-inline-start: calc(var(--border-width-2) * -1);
+  inset-block-end: calc(100% + var(--border-width-2));
+}
+
+.bottom .onEdge {
+  inset-block-end: auto;
+  inset-block-start: calc(100% + var(--border-width-2));
+}
+
+/* tone=selection (CHIP Components right panel, 26 Nov 2026): the outline in border/focus, the selection blue, and the
+   tag in Chip's own blue pair (background/brand with content/brand-knockout, the primary button's 7:1 pair) */
+.highlight.selection {
+  outline-color: var(--color-border-focus);
+}
+
+.tag.selection {
+  background: var(--color-background-brand);
+  color: var(--color-content-brand-knockout);
+}
+
+/* tone=pink (CHIP's touch target view, 1 Dec 2026): BELLA's pink accent, the outline in border/accent-1 over a see-through
+   wash of it (16%), so the piece's own label still reads under it; the tag in background/accent-1 with content/on-accent-1 */
+.highlight.pink {
+  outline-color: var(--color-border-accent-1);
+  background: color-mix(in srgb, var(--color-border-accent-1) 16%, transparent);
+}
+
+.tag.pink {
+  background: var(--color-background-accent-1);
+  color: var(--color-content-on-accent-1);
+}
+
+/* fitTag: the tag as wide as the outline at most, wrapping at a space (a narrow stage) */
+.fitTag .onEdge {
+  max-inline-size: calc(100% + var(--border-width-2) * 2);
+  white-space: normal;
+}
+
+/* minimum: a dashed square centred inside the outline, 2 wide, in the tone's colour */
+.minimum {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  box-sizing: border-box;
+  border: var(--border-width-2) dashed var(--color-background-accent-2);
+}
+
+.selection .minimum {
+  border-color: var(--color-border-focus);
+}
+
+.pink .minimum {
+  border-color: var(--color-border-accent-1);
+}
+
+/* Show tag off: the name stays for screen readers */
+.name {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .highlight { outline-color: Highlight; background: none; }
+  .minimum { border-color: Highlight; }
+  .tag { border: var(--border-width-1) solid CanvasText; }
+}

@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const avatarContract = (componentContract as any).component?.avatar?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Avatar> = {
-  title: 'Components/Avatar',
+  title: 'Components/Data/Avatar',
   component: Avatar,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -161,5 +161,22 @@ export const Behavior: Story = {
       expect(getComputedStyle(el).boxShadow).not.toBe('none');
       expect(el.getBoundingClientRect().width).toBe(80);
     });
+  },
+};
+
+/** xs (BellaComponents, 11 Nov 2026): 32px for dense rows; initials stay at
+ * the 16px floor. */
+export const ExtraSmall: Story = {
+  render: () => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-4)' }}>
+      <Avatar name="Elleta McDaniel" size="xs" />
+      <Avatar name="Saoirse Figma" size="xs" ring />
+      <Avatar name="Elleta McDaniel" size="sm" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [xs] = canvas.getAllByRole('img', { name: 'Elleta McDaniel' });
+    await expect(Math.round(xs.getBoundingClientRect().width)).toBe(32);
+    await expect(parseFloat(getComputedStyle(xs).fontSize)).toBeGreaterThanOrEqual(16);
   },
 };

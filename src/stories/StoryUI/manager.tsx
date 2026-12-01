@@ -357,7 +357,12 @@ const StoryUITools: React.FC = () => {
   );
 };
 
+/* Story UI talks to a local server, so the public build would show a dead
+ * button. Register it on a local host only (2 Dec 2026). */
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 addons.register('story-ui', () => {
+  if (!isLocalHost) return;
   try { sessionStorage.setItem(TAB_FLAG_KEY, STORY_UI_ROUTE); } catch { /* private mode */ }
 
   addons.add('story-ui/workspace', {

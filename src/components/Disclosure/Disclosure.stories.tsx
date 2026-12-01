@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 import Disclosure from './Disclosure';
+import Button from '../Button/Button';
+import ListRow from '../ListRow/ListRow';
+import StatusDot from '../StatusDot/StatusDot';
 import cssRaw from './Disclosure.module.css?raw';
 import componentContract from '../../../tokens/contracts.json';
 import { ComponentDocsPage } from '../../docs/DocBlocks';
@@ -10,7 +13,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 const contract = (componentContract as any).component?.disclosure?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Disclosure> = {
-  title: 'Components/Disclosure',
+  title: 'Components/Layout/Disclosure',
   component: Disclosure,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -127,6 +130,81 @@ export const NoToggleOnMount: Story = {
     await step('no onToggle call before anyone clicks', async () => {
       await new Promise((r) => setTimeout(r, 50));
       expect(canvas.getByTestId('calls').textContent).toBe('0');
+    });
+  },
+};
+
+/** Outlined (CHIP right panel, her yes 26 Nov 2026): each section its own outline, a 48 header in one line, the open
+ * header light blue, a Pop out action beside the toggle while open. Stack them 8 apart. */
+function OutlinedStack() {
+  return (
+    <div style={{ display: 'grid', gap: 'var(--spacing-8)' }}>
+      <Disclosure outlined title="Properties" summary="Primary · md" />
+      <Disclosure outlined defaultOpen title="Accessibility" summary={<><StatusDot tone="success" label="Passes" showLabel={false} />7 of 7</>} action={<Button variant="tertiary" size="md" iconOnly icon="Expand" ariaLabel="Pop out Accessibility" />}>
+        <ul style={{ margin: 0, padding: 0 }}>
+          <ListRow layout="inline" title="Focus ring" value="4px" selected onClick={() => {}} divider />
+          <ListRow layout="inline" title="Target" value="104" onClick={() => {}} divider />
+          <ListRow layout="inline" title="Contrast" value="8.9:1" onClick={() => {}} divider />
+        </ul>
+      </Disclosure>
+      <Disclosure outlined title="Anatomy and tokens" summary="5" />
+      <Disclosure outlined title="Quality" summary={<><StatusDot tone="attention" label="Needs work" showLabel={false} />3 to fix</>} />
+    </div>
+  );
+}
+
+export const Outlined: Story = {
+  decorators: [(S) => <div style={{ maxWidth: 300 }}><S /></div>],
+  render: () => <OutlinedStack />,
+};
+
+/** Behavior of the outlined look: 48 headers, the open one light blue, Pop out beside the toggle, the ring round the section. */
+export const OutlinedBehavior: Story = {
+  decorators: [(S) => <div style={{ maxWidth: 300 }}><S /></div>],
+  render: () => <OutlinedStack />,
+  play: async ({ canvasElement, step }) => {
+    const all = Array.from(canvasElement.querySelectorAll('details')) as HTMLDetailsElement[];
+    const open = all[1];
+    const summary = open.querySelector('summary') as HTMLElement;
+    await step('each section is outlined, its header 48 and one line', async () => {
+      for (const d of all) {
+        await expect(getComputedStyle(d).borderTopStyle).toBe('solid');
+        await expect(Math.round((d.querySelector('summary') as HTMLElement).getBoundingClientRect().height)).toBe(48);
+      }
+    });
+    await step('the open header is the light blue, with a line under it', async () => {
+      const closed = all[0].querySelector('summary') as HTMLElement;
+      await expect(getComputedStyle(summary).backgroundColor).not.toBe(getComputedStyle(closed).backgroundColor);
+      await expect(parseFloat(getComputedStyle(summary).borderBottomWidth)).toBe(1);
+    });
+    await step('Pop out is its own 44 button beside the toggle, shown only while open', async () => {
+      const pop = open.querySelector('button[aria-label="Pop out Accessibility"]') as HTMLElement;
+      await expect(summary.contains(pop)).toBe(false);
+      await expect(pop.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+      await userEvent.click(summary);
+      await expect(open.open).toBe(false);
+      await expect(open.querySelector('button[aria-label="Pop out Accessibility"]')).toBe(null);
+    });
+    await step('the focus ring goes round the whole section', async () => {
+      summary.focus();
+      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      await userEvent.tab();
+      await expect(getComputedStyle(open).outlineStyle).toBe('solid');
+    });
+  },
+};
+
+/** No divider at the top or bottom of a list (26 Nov 2026): the hairline separates two sections only. */
+export const NoEdgeDividers: Story = {
+  render: Stack.render,
+  play: async ({ canvasElement, step }) => {
+    const all = Array.from(canvasElement.querySelectorAll('details')) as HTMLElement[];
+    await step('the first section has no line above it; the others do', async () => {
+      await expect(parseFloat(getComputedStyle(all[0]).borderTopWidth)).toBe(0);
+      for (const d of all.slice(1)) await expect(parseFloat(getComputedStyle(d).borderTopWidth)).toBe(1);
+    });
+    await step('the last section has no line below it', async () => {
+      await expect(parseFloat(getComputedStyle(all[all.length - 1]).borderBottomWidth)).toBe(0);
     });
   },
 };

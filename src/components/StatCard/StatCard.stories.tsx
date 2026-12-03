@@ -33,7 +33,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof StatCard> = {
-  title: 'Components/Data/StatCard',
+  title: 'Components/Status and progress/StatCard',
   component: StatCard,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -73,6 +73,7 @@ export const Playground: Story = {};
 
 /** The "Not again" results row (kept): two cards share a height. "Runs this week" has no chart, as in Figma. */
 export const NotAgainRow: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <StatCard
@@ -118,6 +119,7 @@ export const ChartsAndTones: Story = {
 
 /** The published variants side by side (Stat card 1168:56015, 21 Nov): bar, segments, none and empty, 330 wide. */
 export const OnePattern: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 'var(--spacing-16)', padding: 'var(--spacing-16)', background: 'var(--color-background-default)' }}>
       <StatCard style={{ inlineSize: 'calc(var(--spacing-80) * 4.125)' }} title="Drift from BELLA" value="4" unit="of 5" context="Parts that differ from BELLA" caption="Compared today, 10:19" tone="success" icon="ShieldCheck" meter={{ fill: 80, target: 90 }} href="#a" />
@@ -207,6 +209,7 @@ export const Row: Story = {
 
 /** A caption too long to share the footer line with its button, 330 wide: the caption takes the line and the button moves under it, at the right edge. */
 export const LongCaption: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-16)', background: 'var(--color-background-default)' }}>
       <StatCard style={{ inlineSize: 'calc(var(--spacing-80) * 4.125)' }} title="Lowest contrast" context="No pairs measured yet" caption="Runs after the next gate on main" chart="empty" tone="neutral" icon="Activity" href="#e" button={<Button variant="secondary" size="sm">Compare</Button>} />
@@ -228,6 +231,7 @@ export const LongCaption: Story = {
 
 /** The header row is one link with the ↗; the bar takes focus only for its callout. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, step }) => {
     await step('header is one link, chart is a progressbar', async () => {
       const link = canvas.getByRole('link');
@@ -244,6 +248,7 @@ const tipOf = (bar: HTMLElement) => bar.closest('[data-bella-component="tooltip"
  * counts up from 0 over motion/duration/450; hover or focus on the bar shows BELLA's Tooltip 16 under it,
  * pointing up ("80% · target 90%"; segments "4 of 5 · target 80%"). Assistive tech reads the final value only. */
 export const MotionAndCallout: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <StatCard title="Contrast coverage" value="80" unit="%" context="35 of 44 have pairs · 9 to go" caption="Compared today, 10:19" tone="success" icon="Check" meter={{ fill: 80, target: 90 }} href="#coverage" />
@@ -312,6 +317,7 @@ export const Empty: Story = {
 
 /** Reduced motion (matchMedia mocked to "reduce"): the number and the bar show their end state at once. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   render: () => (
     <div style={{ maxInlineSize: '24rem' }}>
@@ -330,6 +336,7 @@ export const ReducedMotion: Story = {
 
 /** Own unit (22 Nov): a contrast ratio against its 7:1 target, not a percent. */
 export const OwnUnitTarget: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 'calc(var(--spacing-80) * 4)' }}>
       <StatCard icon="Activity" title="Lowest contrast" label="Lowest pair" value="7.06" unit=":1" chart="bar" tone="success" meter={{ fill: 70, target: 70, targetText: '7:1', valueText: '7.06:1' }} caption="429 checks · target 7:1" />
@@ -374,6 +381,7 @@ export const WithChange: Story = {
 
 /** A bar in parts, and a target as a thin tick with no tag (23 Nov). */
 export const PartsAndTick: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <StatCard
@@ -399,6 +407,7 @@ export const PartsAndTick: Story = {
 
 /** The whole card is the target when it opens something (23 Nov second pass): a click on the number opens it, not only the title row. */
 export const WholeCardOpens: Story = {
+  tags: ['!dev'],
   render: () => {
     const [opened, setOpened] = React.useState(0);
     return (
@@ -421,6 +430,7 @@ export const WholeCardOpens: Story = {
 
 /** A context that is a sentence (Elleta, 23 Nov: mono is for numbers only): reading face, each number in the number face. */
 export const ContextSentence: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <StatCard title="CHIP app" value="60" unit="of 100" chart="none" tone="warning" icon="Activity" context={<><b>0</b> failing · <b>8</b> need work</>} contextSentence caption="Ran 22 Nov" />

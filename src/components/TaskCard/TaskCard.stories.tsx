@@ -31,7 +31,8 @@ const Lane = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof TaskCard> = {
-  title: 'Components/Data/TaskCard',
+  title: 'Patterns/CHIP app/TaskCard',
+  tags: ['!autodocs'],
   component: TaskCard,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -64,10 +65,11 @@ export default meta;
 
 type Story = StoryObj<typeof TaskCard>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Figma's variants side by side: default, dragging (lifts), waiting on you. Hover and focus are shown live. */
 export const States: Story = {
+  tags: ['!dev'],
   render: () => (
     <Lane>
       <TaskCard title="Figma check" line="main · 10:19" status="Failed" statusTone="danger" href="#a" onMoveTo={() => {}} />
@@ -87,6 +89,7 @@ export const States: Story = {
 
 /** Figma's set, same content and order: default, dragging, hover, focus (hover and focus are live states; the picture script hovers and tabs to them). */
 export const FigmaSet: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)' }}>
       {[false, true, false, false].map((dragging, i) => (
@@ -100,6 +103,7 @@ export const FigmaSet: Story = {
 
 /** A long title and line wrap; nothing clips. */
 export const LongContent: Story = {
+  tags: ['!dev'],
   render: () => (
     <Lane>
       <TaskCard
@@ -116,6 +120,7 @@ export const LongContent: Story = {
 
 /** The whole card opens the task (one link, named by the title); Move to… is its own 44 button. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxInlineSize: '15rem' }}>
       <TaskCard title="Figma check" line="main · 10:19" status="Failed" statusTone="danger" href="#task" onMoveTo={() => {}} />
@@ -164,6 +169,7 @@ function LiftDemo() {
  * card grows a step on the motion tokens, and settles back when dropped. Reduced motion: the lifted
  * look at once. */
 export const Lift: Story = {
+  tags: ['!dev'],
   render: () => <LiftDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -218,6 +224,7 @@ function AcceptUndoDemo() {
  * out to the right and it is removed when it has left; Undo brings it back with the pop-in a new card
  * uses. Reduced motion: it goes and comes back at once. */
 export const AcceptAndUndo: Story = {
+  tags: ['!dev'],
   render: () => <AcceptUndoDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -240,6 +247,7 @@ export const AcceptAndUndo: Story = {
  * in the status tone says the status, the Tag is off by default (`showTag` turns it on), the ↗ stays at the
  * right end, and the two groups sit 16 apart. Screen readers still hear the status words. */
 export const BorderSaysStatus: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)' }}>
       <TaskCard title="Figma check" line="main · 10:19" style={{ inlineSize: 'calc(var(--spacing-80) * 3)' }} onOpen={() => {}} onMoveTo={() => {}} />
@@ -269,6 +277,7 @@ export const BorderSaysStatus: Story = {
 
 /** Show progress (22 Nov, Work board): the bar with "n of m", then the step now. Off by default. */
 export const Progress: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-lane)' }}>
       <TaskCard
@@ -333,6 +342,7 @@ export const Progress: Story = {
 /** Steps left (23 Nov, feedback and sense of time): under the step row, "3 left". With `since` and `lastStepAt` the
  * line also counts the time up and says how long ago the last step finished; those tick, so the story shows the static part. */
 export const StepsLeft: Story = {
+  tags: ['!dev'],
   render: () => (
     <TaskCard
       title="Fix CheckRow's drift"
@@ -356,6 +366,7 @@ export const StepsLeft: Story = {
 
 /** Stopped (second pass D6): a red cross, the reason wrapped, one count (the bar's), no clock. */
 export const Stopped: Story = {
+  tags: ['!dev'],
   render: () => (
     <TaskCard
       title="Fix CheckRow's drift · 22:26"
@@ -380,6 +391,7 @@ export const Stopped: Story = {
 /** In a strip you pick from (Playground picks, Needs you; Workbench A, 23 Nov 2026): no drag handle or open arrow,
  *  the open card outlined in the selection blue. */
 export const PickSelected: Story = {
+  tags: ['!dev'],
   args: { title: 'Drag: how it moves', line: 'Work board: 3 picks left', status: 'Marked', showTag: true, statusTone: 'attention', use: 'pick', selected: true, onOpen: () => {} },
   play: async ({ canvasElement }) => {
     const card = canvasElement.querySelector('[data-bella-component="task-card"]') as HTMLElement;
@@ -392,6 +404,7 @@ export const PickSelected: Story = {
 /** A row of pick cards on a grid parent with three rows (Playground's strip, 23 Nov 2026): every card one height, each
  *  title, line and status at one height, the status pinned to the foot, title and line clamped to two lines. */
 export const PickRow: Story = {
+  tags: ['!dev'],
   render: () => (
     <ul style={{ display: 'grid', gridAutoFlow: 'column', gridAutoColumns: 'calc(var(--spacing-4) * 68)', gridTemplateRows: 'auto auto 1fr', columnGap: 'var(--spacing-16)', listStyle: 'none', margin: 0, padding: 'var(--spacing-8)' }}>
       {[

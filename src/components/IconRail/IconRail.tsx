@@ -1,5 +1,5 @@
 import React, { type CSSProperties, type ReactNode } from 'react';
-import BrandWordmark from '../BrandWordmark/BrandWordmark';
+import BrandMark from '../BrandMark/BrandMark';
 import styles from './IconRail.module.css';
 
 export interface IconRailProps {
@@ -11,7 +11,7 @@ export interface IconRailProps {
   label?: string;
   /**
    * What stands at the top. Default the CHIP mark. An app whose rule is the whole logotype passes it here
-   * (CHIP, 24 Nov 2026: BrandWordmark word="CHIP" variant="logotype" in the rail's width); null leaves the top empty.
+   * (CHIP, 24 Nov 2026: e.g. a BrandMark product="chip" in the rail's width); null leaves the top empty.
    */
   logo?: ReactNode;
   /** Extra classes on the rail. */
@@ -33,7 +33,7 @@ export default function IconRail({ children, end, label = 'Main', logo, classNam
       style={style}
       data-bella-component="icon-rail"
     >
-      {logo === null ? null : <span className={styles.logo}>{logo ?? <BrandWordmark word="CHIP" variant="mark" />}</span>}
+      {logo === null ? null : <span className={styles.logo}>{logo ?? <BrandMark product="chip" size={40} />}</span>}
       {children}
       {end != null ? <span className={styles.end}>{end}</span> : null}
     </nav>

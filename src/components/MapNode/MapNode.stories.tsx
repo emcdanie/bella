@@ -14,7 +14,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['map-node']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof MapNode> = {
-  title: 'Components/Data/MapNode',
+  title: 'Patterns/CHIP app/MapNode',
+  tags: ['!autodocs'],
   component: MapNode,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { tone: { control: 'inline-radio' }, statusTone: { control: 'select' }, onSelect: { control: false }, className: { control: false }, style: { control: false } },
@@ -29,10 +30,11 @@ export default meta;
 
 type Story = StoryObj<typeof MapNode>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** The Figma set: default, needs you (warning edge), blocked (neutral dot) and selected. */
 export const Tones: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24)', background: 'var(--color-background-subtle)', display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', alignItems: 'flex-start' }}>
       <MapNode title="Tokens" status="Healthy" />
@@ -79,6 +81,7 @@ export const Tones: Story = {
 
 /** A button with aria-pressed: select toggles through the consumer, and the status is read once. */
 export const Selecting: Story = {
+  tags: ['!dev'],
   render: () => {
     const [on, setOn] = useState(false);
     return (
@@ -101,6 +104,7 @@ export const Selecting: Story = {
 
 /** Two nodes joined by a curve that follows their edges (the approved map). */
 export const JoinedByACurve: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ position: 'relative', inlineSize: '25rem', blockSize: '14rem', padding: 'var(--spacing-24)', boxSizing: 'border-box' }}>
       <div style={{ position: 'absolute', left: 24, top: 8 }}>

@@ -19,7 +19,7 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['list-row']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof ListRow> = {
-  title: 'Components/Data/ListRow',
+  title: 'Components/Content/ListRow',
   component: ListRow,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -132,6 +132,7 @@ export const ZonedLibrary: Story = {
  * left; overline, title, subtitle, tag and text button in the middle; value,
  * sub value and action right; trailing; progress, helper and divider below. */
 export const ZonedEveryZone: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card label="Every zone">
       <ListRow
@@ -172,6 +173,7 @@ export const Quiet: Story = {
 /** States: default, hover and pressed come from the target (hover a row);
  * selected is light blue; focus is the 4/4 ring (Tab into a row). */
 export const ZonedStates: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card label="States">
       <ListRow layout="inline" title="Default, opens" description="Hover me: light blue" trailing href="#a" />
@@ -195,6 +197,7 @@ export const ZonedStates: Story = {
 
 /** 320 wide: the text wraps in its column, the right zone keeps its width. */
 export const ZonedNarrow: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card label="Narrow" width={320}>
       <ListRow layout="stacked" iconWell={<IconWell icon="Book" tone="info" />} title="Fill behaviour lines" description="Used 3 times · last 12 Nov" actionButton={<ActionChip>Run</ActionChip>} />
@@ -205,6 +208,7 @@ export const ZonedNarrow: Story = {
 
 /** Meta in the subtext face: a sentence in `description` (Lexend), a code and a date in `meta` (Geist Mono), as Team's trust rows. */
 export const ZonedMeta: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card label="Meta" width={560}>
       <ListRow layout="stacked" title="Ships after review" description="Merges only on her typed OK." meta="OK #184 · 15 Oct" />
@@ -215,6 +219,7 @@ export const ZonedMeta: Story = {
 
 /** Status bar (Figma 20 Nov, her reference 3): the bar the height of the text, Label / Title / Sub title, a text button over an outlined Tag on the right, then ›. Value label is a word in the body face. */
 export const ZonedStatusBar: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card label="Status bar" width={560}>
       <ListRow
@@ -257,6 +262,7 @@ function GlowDemo() {
 /** A changed value glows once (rule "Motion that shows what happened", item 1): Test runs the check
  * again and the new count glows, once. Nothing glows on first paint; reduced motion: none. */
 export const ValueGlow: Story = {
+  tags: ['!dev'],
   render: () => <GlowDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -276,11 +282,12 @@ export const ValueGlow: Story = {
 /** Published 21 Nov: the Tag sits with the text, so the status bar runs beside both; Indent sets a
  * child row (↳) in by 4; Swatch is a 24 square of a colour. */
 export const PublishedZones: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24)', background: 'var(--color-background-surface)', maxInlineSize: 'calc(var(--spacing-80) * 6)' }}>
       <ListRowGroup ariaLabel="Rows">
-        <ListRow layout="stacked" statusBar="attention" title="Contrast pairs" description="Missing: BrandWordmark" tag={<Tag variant="line" tone="attention">Finding</Tag>} />
-        <ListRow layout="stacked" indent statusBar="neutral" title="BrandWordmark" description="No pair yet" />
+        <ListRow layout="stacked" statusBar="attention" title="Contrast pairs" description="Missing: BrandMark" tag={<Tag variant="line" tone="attention">Finding</Tag>} />
+        <ListRow layout="stacked" indent statusBar="neutral" title="BrandMark" description="No pair yet" />
         <ListRow layout="inline" swatch="var(--color-background-brand)" title="background/brand" description="#63b4e8" />
       </ListRowGroup>
     </div>
@@ -333,6 +340,7 @@ export const SmallButtonAction: Story = {
 /** No divider at the top or bottom of a list (26 Nov 2026): a divider only separates two rows. Every row here asks
  * for one; the last draws none, and the group's first row has no line above it. */
 export const NoEdgeDividers: Story = {
+  tags: ['!dev'],
   render: () => (
     <ul style={{ margin: 0, padding: 0, maxWidth: 360 }}>
       <ListRow layout="inline" title="Focus ring" value="4px" divider />

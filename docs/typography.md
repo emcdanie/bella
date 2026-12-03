@@ -6,7 +6,7 @@ Typography is set for reading (type lock, Elleta, 4 Oct 2026; supersedes the Uni
 
 - `typography.font-family.display` and `typography.font-family.body` — **Figtree**, falling back to `system-ui, sans-serif`. Headings, body, labels, buttons, navigation and meta.
 - `typography.font-family.mono` — **Geist Mono**, for real code and token names only, at 16px. Never labels, eyebrows or meta.
-- Unique is retired (2026-10-08). The wordmarks are drawn SVG (BrandWordmark), not set in a font. The `typography.font-family.wordmark` token is removed.
+- Unique is retired (2026-10-08). The marks are drawn SVG (BrandMark), not set in a font. The `typography.font-family.wordmark` token is removed.
 
 ## The five sizes, plus labels
 

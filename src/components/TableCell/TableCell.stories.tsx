@@ -11,6 +11,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof TableCell> = {
   title: 'Components/Data/TableCell',
+  tags: ['!autodocs'],
   component: TableCell,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -19,6 +20,7 @@ type Story = StoryObj<typeof TableCell>;
 
 /** Figma "Sample · Foundations roles table" (1511:4441): every kind, sort on every header, a selected row (light blue, bold ink). The Light column's chips resolve in Chip light and the Dark column's in Chip dark, whatever the page theme. */
 export const RolesTable: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24)', background: 'var(--color-background-surface)' }}>
       <table aria-label="Colour roles" style={{ borderCollapse: 'separate', borderSpacing: 0 }}>
@@ -71,6 +73,7 @@ export const RolesTable: Story = {
 
 /** kind="tag" (21 Nov publish, Table cell kind=tag): a line Tag in the cell, its tone from tagTone. */
 export const TagCell: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24)', background: 'var(--color-background-surface)' }}>
       <table aria-label="Records" style={{ borderCollapse: 'separate', borderSpacing: 0 }}>

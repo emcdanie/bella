@@ -14,7 +14,7 @@ const consumedTokens = Array.from(
 const eyebrowContract = (componentContract as any).component?.eyebrow?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Eyebrow> = {
-  title: 'Components/Layout/Eyebrow',
+  title: 'Components/Layout and navigation/Eyebrow',
   component: Eyebrow,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -45,6 +45,7 @@ export const AboveAHeading: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, step }) => {
     const el = canvas.getByText('01 · The problem, framed');
     const cs = getComputedStyle(el);

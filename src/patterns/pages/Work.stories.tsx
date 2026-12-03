@@ -48,7 +48,7 @@ function WorkPage() {
 }
 
 const meta: Meta<typeof WorkPage> = {
-  title: 'Patterns/Work page',
+  title: 'Patterns/Portfolio site/Work page',
   component: WorkPage,
   tags: ['!autodocs'],
 };
@@ -58,6 +58,7 @@ type Story = StoryObj<typeof WorkPage>;
 /** WorkIntro, 01 Featured (B2B travel), 02 the grid (Code First, Drift,
  * CHIP), 03 pattern studies. Real copy from the site's content. */
 export const Work: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, canvasElement }) => {
     await expectSharpImages(canvasElement);
     await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1);

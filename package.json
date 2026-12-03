@@ -30,7 +30,12 @@
     "audit:visual": "storybook build --quiet && concurrently -k -s first -n sb,test \"http-server storybook-static -p ${BELLA_SB_PORT:-6106} --silent\" \"wait-on tcp:127.0.0.1:${BELLA_SB_PORT:-6106} && test-storybook --url http://127.0.0.1:${BELLA_SB_PORT:-6106} --testTimeout=60000 && node scripts/audit-quality-docs.mjs http://127.0.0.1:${BELLA_SB_PORT:-6106}\"",
     "spec:validate": "node scripts/spec-validate.mjs",
     "spec:names": "node scripts/spec-figma-names.mjs",
-    "gate": "npm run build && git diff --exit-code tokens/bella.css tokens/bella.json bella.dsds.yaml docs/bella.css docs/tokens.md .storybook/theme-values.json .storybook/public/favicon.svg src/assets/brand/favicon/favicon.svg .storybook/public/brand/bella-wordmark-ink.svg && node scripts/contract-parity.mjs && node scripts/contrast-pairs.mjs && node scripts/agents-md-check.mjs && npm run audit:visual",
+    "gate": "npm run build && git diff --exit-code tokens/bella.css tokens/bella.json bella.dsds.yaml docs/bella.css docs/tokens.md .storybook/theme-values.json .storybook/public/favicon.svg src/assets/brand/favicon/favicon.svg && node scripts/contract-parity.mjs && node scripts/contrast-pairs.mjs && node scripts/agents-md-check.mjs && npm run audit:visual && npm run brain:check && npm run brain:test",
+    "brain:build": "node scripts/brain.mjs build",
+    "brain:check": "node scripts/brain.mjs check",
+    "brain:test": "node --test scripts/brain.test.mjs",
+    "brain:mcp": "node scripts/brain-mcp.mjs",
+    "brain:health": "node scripts/storybook-health.mjs",
     "build:dsds": "node scripts/build-dsds.mjs",
     "story-ui": "story-ui start --port 4001",
     "storybook-with-ui": "concurrently \"npm run storybook\" \"npm run story-ui\""

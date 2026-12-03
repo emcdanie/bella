@@ -38,7 +38,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof TextStack> = {
-  title: 'Components/Layout/TextStack',
+  title: 'Components/Layout and navigation/TextStack',
   component: TextStack,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -84,6 +84,7 @@ export const AllLines: Story = {
 
 /** A missing value means the line is off: nothing renders for it. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <TextStack title="Only a title" />,
   play: async ({ canvasElement, step }) => {
     await step('one line rendered', async () => {

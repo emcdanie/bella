@@ -16,7 +16,7 @@ const consumedTokens = Array.from(
 const threadContract = (componentContract as any).component?.['chat-thread']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof ChatThread> = {
-  title: 'Components/Data/ChatThread',
+  title: 'Components/Content/ChatThread',
   component: ChatThread,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -148,6 +148,7 @@ export const TheBarFirstScreenLight: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxWidth: 420 }}>
       <ChatThread label="Test log">

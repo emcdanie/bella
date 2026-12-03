@@ -9,6 +9,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof Swatch> = {
   title: 'Components/Data/Swatch',
+  tags: ['!autodocs'],
   component: Swatch,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -17,6 +18,7 @@ type Story = StoryObj<typeof Swatch>;
 
 /** The four Figma variants: pair true / false, sm and lg (lg carries Copy). */
 export const Variants: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(12.5rem, 1fr))', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)', alignItems: 'start' }}>
       <Swatch color="var(--color-neutral-900)" name="neutral/900" hex="#1D2030" ratio="AAA 16.1" />
@@ -29,6 +31,7 @@ export const Variants: Story = {
 
 /** CHIP Foundations pairs: swatches 156 wide (calc of the 12 step) keep hex and ratio on one line. */
 export const Narrow: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)', alignItems: 'start' }}>
       {[
@@ -58,6 +61,7 @@ export const Narrow: Story = {
  * surface with 12 padding, a 1px border/subtle edge, corner 8, clipped, so a colour close to the page
  * still shows where it ends. */
 export const ChipCard: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)', alignItems: 'start' }}>
       <Swatch style={{ inlineSize: 'calc(var(--spacing-40) * 5)' }} color="var(--color-neutral-900)" name="neutral/900" hex="#1D2030" ratio="AAA 16.1" />

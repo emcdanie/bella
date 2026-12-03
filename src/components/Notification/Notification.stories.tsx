@@ -32,7 +32,7 @@ const Themed = ({ children, width }: { children: React.ReactNode; width?: number
 );
 
 const meta: Meta<typeof Notification> = {
-  title: 'Components/Layout/Notification',
+  title: 'Components/Feedback/Notification',
   component: Notification,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -84,6 +84,7 @@ export const Tones: Story = {
 /** As the Not again page uses it: info, icon on, no action, no close; and
  * the kept state: success with one action. */
 export const OnTheNotAgainPage: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed width={960}>
       <Notification
@@ -128,6 +129,7 @@ export const Narrow: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <Notification tone="danger" title="Publish failed" message="Try again." action={{ label: 'Try again' }} onClose={() => {}} />
   ),

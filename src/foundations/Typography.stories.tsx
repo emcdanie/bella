@@ -6,6 +6,7 @@ import Eyebrow from '../components/Eyebrow/Eyebrow';
 
 const meta: Meta = {
   title: 'Foundations/Typography',
+  parameters: { docs: { description: { component: 'Merge pending: TypeSpecimen moves onto this page. Its page is hidden in this preview.' } } },
 };
 export default meta;
 

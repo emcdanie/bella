@@ -12,7 +12,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 const contract = (componentContract as any).component?.['page-header']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof PageHeader> = {
-  title: 'Components/Layout/PageHeader',
+  title: 'Components/Layout and navigation/PageHeader',
   component: PageHeader,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -75,6 +75,7 @@ export const LongTitle: Story = {
 
 /** Behavioral suite: one h1 at the one title size, the lede held to 70ch. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   args: { ...LongTitle.args },
   play: async ({ canvasElement, step }) => {
     const h1s = canvasElement.querySelectorAll('h1');
@@ -114,6 +115,7 @@ export const WithIcon: Story = {
 /** Figma's CHIP shell use (pick Chip light or Chip dark in the toolbar): meta, a plain title
  * (no dot, no icon), the health line, the story link, the one main action top right, the lede. */
 export const ChipShell: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24) var(--spacing-32)', background: 'var(--color-background-surface)' }}>
       <PageHeader
@@ -160,6 +162,7 @@ export const Sizes: Story = {
 
 /** size bar (CHIP, 23 Nov, "page chrome is small"): one 56 row, the breadcrumb's parents then the title (the one h1, 22 on 28), the action at the right edge. */
 export const Bar: Story = {
+  tags: ['!dev'],
   render: () => (
     <section aria-label="size bar">
       <PageHeader size="bar" meta="CHIP › System" title="Components" actions={<Button variant="primary" size="sm">New</Button>} />

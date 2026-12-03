@@ -25,7 +25,7 @@ It powers:
 - `color.brand.ochre` `#e8a83e` — the single accent, a fill with ink text; `ochre-deep` `#b97a14` is its line and focus ring on light
 - `color.pattern.*` — the brand pattern, in the wordmark and (grey) behind page openings
 
-Type is **Figtree** (500 headings and titles, 400 body at 20px, SemiBold 600 button labels; nothing read below 18px) and **Geist Mono** for code only. The logo is the BrandWordmark: custom E, L, T, A, B strokes filled with the pattern.
+Type is **Figtree** (500 headings and titles, 400 body at 20px, SemiBold 600 button labels; nothing read below 18px) and **Geist Mono** for code only. The logo is the BrandMark: the stacked BELLA and CHIP marks.
 
 ## Install
 
@@ -140,11 +140,11 @@ v0.3: the 2026-07 identity. Tokens complete across all three tiers with verified
 
 Unreleased on top of 0.3.0:
 
-- **React components** in `src/components/`: Avatar, BrandWordmark, Button, Card, Eyebrow, FilterChip, Heading, Icon, Input, Link, PatternField, ResourceCard, ScaledFrame, SectionHeader, SegmentedControl, Select, StatusPill, Tag. Each has a Tier 3 contract in `tokens/component.json`, a Behavior story, and light and dark baselines. `scripts/contract-parity.mjs` fails CI if a contract and its component's API disagree.
+- **React components** in `src/components/`: Avatar, BrandMark, Button, Card, Eyebrow, FilterChip, Heading, Icon, Input, Link, ResourceCard, ScaledFrame, SectionHeader, SegmentedControl, Select, StatusPill, Tag. Each has a Tier 3 contract in `tokens/component.json`, a Behavior story, and light and dark baselines. `scripts/contract-parity.mjs` fails CI if a contract and its component's API disagree.
 - **Storybook is the doc site**, published to [GitHub Pages](https://emcdanie.github.io/bella/) after the gate passes, with foundations, accessibility and governance pages. In dev it serves an MCP endpoint (`@storybook/addon-mcp`) for agents.
 - **One gate**, `npm run gate`: build, drift diff, contract parity, interaction and axe tests, theme integrity, visual snapshots and `audit:quality`.
 - **`bella.dsds.yaml`**: the system described in the Design System Docs Spec, generated and drift-checked.
-- **Brand refresh (2026-09-22)**: ochre replaces the iris / periwinkle accent; the BrandWordmark (ELLETA, BELLA) and PatternField components; a pattern-E favicon; `scripts/contrast-pairs.mjs` in the gate. The style unify the same day moved type to Geist Light / Geist Mono and the palette to neutral light and dark.
+- **Brand refresh (2026-09-22)**: ochre replaces the iris / periwinkle accent; `scripts/contrast-pairs.mjs` in the gate. The style unify the same day moved type to Geist Light / Geist Mono and the palette to neutral light and dark.
 
 Not yet: components for the nav-link, section, modal and callout contracts; a BELLA-native status ladder; Figma library sync; npm publication.
 

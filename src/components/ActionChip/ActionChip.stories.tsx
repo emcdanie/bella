@@ -66,6 +66,7 @@ export const Quiet: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Counter />,
   play: async ({ canvas, step }) => {
     const chip = canvas.getByRole('button', { name: 'Copy as proposal' });
@@ -88,6 +89,7 @@ export const Behavior: Story = {
 /* Figma re-sync (19 Nov 2026): variant x state in Chip light and Chip dark;
  * corner border/radius/lg (8 in Chip), label 600. Hover and focus are live. */
 export const ChipThemes: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {(['chip-light', 'chip-dark'] as const).map((theme) => (

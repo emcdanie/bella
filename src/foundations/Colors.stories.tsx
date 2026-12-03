@@ -4,6 +4,7 @@ import { leavesUnder, primitive, semanticByTheme, walk, SectionTitle, SwatchGrid
 
 const meta: Meta = {
   title: 'Foundations/Colors',
+  parameters: { docs: { description: { component: 'Merge pending: Highlight and Swatch move onto this page. Their pages are hidden in this preview.' } } },
 };
 export default meta;
 

@@ -3,7 +3,7 @@ import styles from './Card.module.css';
 
 export interface CardProps {
   /**
-   * @deprecated No visual effect since the flat surface rules (2026-09-19):
+   * @deprecated No visual effect since the flat surface rules:
    * cards carry no accent border, trace, or halo. Accepted so existing
    * callers keep compiling; slated for removal in the next major.
    */
@@ -27,7 +27,7 @@ export interface CardProps {
    */
   media?: ReactNode;
   /**
-   * @deprecated No effect since the flat surface rules (2026-09-19): media
+   * @deprecated No effect since the flat surface rules: media
    * never carries a scrim. Slated for removal in the next major.
    */
   mediaScrim?: boolean;
@@ -60,8 +60,7 @@ export interface CardProps {
 
 /**
  * The one-card system: every card surface renders through this. At rest
- * it wears shadow.card over surface-card and a faint border (Colour B,
- * 2026-10-04; peek stays flat), theme-aware by
+ * it wears shadow.card over surface-card and a faint border (peek stays flat), theme-aware by
  * construction; only interactive cards lift on hover and focus. The only
  * fixed-light path is Peek, on purpose.
  */

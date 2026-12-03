@@ -20,7 +20,7 @@ const items = [
 ];
 
 const meta: Meta<typeof PageOutline> = {
-  title: 'Components/Layout/PageOutline',
+  title: 'Components/Layout and navigation/PageOutline',
   component: PageOutline,
   parameters: {
     docs: { page: ComponentDocsPage },

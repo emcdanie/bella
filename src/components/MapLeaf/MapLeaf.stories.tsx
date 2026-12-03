@@ -13,7 +13,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['map-leaf']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof MapLeaf> = {
-  title: 'Components/Data/MapLeaf',
+  title: 'Patterns/CHIP app/MapLeaf',
+  tags: ['!autodocs'],
   component: MapLeaf,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { state: { control: 'select' }, onSelect: { control: false }, className: { control: false }, style: { control: false } },
@@ -27,10 +28,11 @@ const meta: Meta<typeof MapLeaf> = {
 export default meta;
 type Story = StoryObj<typeof MapLeaf>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** One status dot and word per state (her review, 24 Nov: one status mark), so colour is never the only cue. */
 export const States: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', inlineSize: '16rem', padding: 'var(--spacing-16)' }}>
       <MapLeaf name="Tokens" state="ok" status="Healthy" detail="407 CSS variables" />
@@ -55,6 +57,7 @@ export const States: Story = {
 
 /** selected is MapNode's look; related is a 1px edge; the target is 44 tall. */
 export const SelectedAndRelated: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', inlineSize: '16rem', padding: 'var(--spacing-16)' }}>
       <MapLeaf name="Contracts" state="attention" status="Needs you" selected />
@@ -74,6 +77,7 @@ export const SelectedAndRelated: Story = {
 
 /** Click, Enter and Space select; Tab reaches it and draws the focus ring. */
 export const Keyboard: Story = {
+  tags: ['!dev'],
   args: { onSelect: fn() },
   play: async ({ canvasElement, args }) => {
     const b = canvasElement.querySelector('button') as HTMLButtonElement;

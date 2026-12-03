@@ -17,7 +17,7 @@ const consumedTokens = Array.from(
 const drawerContract = (componentContract as any).component?.drawer?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Drawer> = {
-  title: 'Components/Layout/Drawer',
+  title: 'Components/Layout and navigation/Drawer',
   component: Drawer,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -93,6 +93,7 @@ export const Default: Story = {
 
 /** Open: the raised panel at the left edge, a hairline edge, the scrim over the page. */
 export const Open: Story = {
+  tags: ['!dev'],
   render: () => <Harness startOpen />,
 };
 
@@ -104,6 +105,7 @@ export const Right: Story = {
 /** Behavioral suite: a modal dialog named by its title; focus moves in and
  * stays in; Esc, Close and the scrim close it; focus returns to the trigger. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Harness />,
   play: async ({ canvas, step }) => {
     const trigger = canvas.getByRole('button', { name: 'Open menu' });
@@ -162,6 +164,7 @@ export const WithFooter: Story = {
 /** footerNote (23 Nov 2026): the helper text at the left of the footer's row, the action at the right edge of the
  * same row, primary last. It wraps under itself, never under the button. */
 export const WithFooterNote: Story = {
+  tags: ['!dev'],
   render: () => {
     const [open, setOpen] = useState(true);
     return (
@@ -232,6 +235,7 @@ const pinned = async () => {
 /** Her pick A (23 Nov 2026): scrolled halfway, the head casts shadow/md over the content and the footer casts
  *  shadow/md-up; at the top, the head has no shadow. */
 export const EdgesWhileScrolled: Story = {
+  tags: ['!dev'],
   render: () => <PinnedFooter rows={60} />,
   play: async () => {
     const dialog = document.querySelector('dialog[open]') as HTMLDialogElement;
@@ -245,13 +249,14 @@ export const EdgesWhileScrolled: Story = {
     await waitFor(() => expect(getComputedStyle(head).boxShadow).not.toBe('none'));
   },
 };
-export const FooterPinnedShort: Story = { render: () => <PinnedFooter rows={3} />, play: pinned };
-export const FooterPinnedLong: Story = { render: () => <PinnedFooter rows={60} />, play: pinned };
+export const FooterPinnedShort: Story = { tags: ['!dev'], render: () => <PinnedFooter rows={3} />, play: pinned };
+export const FooterPinnedLong: Story = { tags: ['!dev'], render: () => <PinnedFooter rows={60} />, play: pinned };
 
 /** Goes as it came (rule "Motion that shows what happened", item 8): Close slides the panel back to
  * its edge and fades the scrim, once, then the dialog closes and focus returns. Reduced motion: it
  * closes at once. */
 export const SlidesOut: Story = {
+  tags: ['!dev'],
   render: () => <Harness />,
   play: async ({ canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -306,6 +311,7 @@ export const Large: Story = {
 /** A long title (CHIP's fix drawer): Close lines up with the title's first line, and the first group
  * starts 24 under the title block (rule 10), as between groups. */
 export const LongTitle: Story = {
+  tags: ['!dev'],
   render: () => (
     <Drawer open onClose={() => {}} side="right" label="Give agents BELLA's component list (llms.txt)" status="Needs you · opened 2 min ago">
       <NavList label="Sections" groups={GROUPS} onToggle={() => {}} />
@@ -365,6 +371,7 @@ function HeadHarness() {
  * the Action ("New chat") before Close, 12 apart. Back, Action and Close together need size="lg": at sm
  * (320) they leave the title about 32 wide. */
 export const FullHead: Story = {
+  tags: ['!dev'],
   render: () => <HeadHarness />,
   play: async ({ canvasElement, step }) => {
     const dialog = await waitFor(() => within(document.body).getByRole('dialog', { name: 'Ask BELLA' }));
@@ -449,6 +456,7 @@ export const Bottom: Story = {
 
 /** side="bottom", size lg: 720 tall (or the window less 48), with a footer and no divider above it. */
 export const BottomLarge: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => (
     <SheetHarness startOpen size="lg" withFooter />
@@ -468,6 +476,7 @@ export const BottomLarge: Story = {
 /** Behavior of the sheet: the full width at the bottom edge, top corners 24 and bottom square, the handle
  * 36 x 4 and hidden from screen readers; the same modal dialog, focus trap, Esc and Close as the side drawer. */
 export const BottomBehavior: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => (
     <SheetHarness />
@@ -530,6 +539,7 @@ export const BottomBehavior: Story = {
 /** side="bottom", size md (25 Nov 2026, the approved amendment): the half sheet. Half the window, not modal (no
  * scrim, the page above stays usable), the grab handle, and its foot clear of the home indicator. */
 export const BottomHalf: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <SheetHarness startOpen size="md" withFooter />,
   play: async ({ canvas, step }) => {
@@ -572,6 +582,7 @@ function SizeSwitch() {
 
 /** A half sheet can grow to lg and back while open: it reopens as modal, then not, and no close is reported. */
 export const BottomHalfToFull: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <SizeSwitch />,
   play: async ({ canvas, step }) => {
@@ -611,6 +622,7 @@ function LongSheet() {
 /** The phone sheet scrolled (26 Nov 2026): the head with its grabber, Back, a three-line title and Close stays put and
  * whole while only the body scrolls under it; its shadow shows only while content is under it. */
 export const BottomScrolledHead: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <LongSheet />,
   play: async ({ step }) => {
@@ -737,6 +749,7 @@ export const SheetWithSwitcher: Story = {
 /** `top` with a long body: the switcher stays put while the rows scroll under it, and the shadow is under the switcher,
  * not under the title. */
 export const SheetSwitcherScrolled: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <SwitcherSheet tall />,
   play: async ({ step }) => {
@@ -776,6 +789,7 @@ function SheetAndOver() {
 /** Esc closes the drawer opened last (1 Dec 2026): with a drawer over the half sheet, Esc closes that drawer and the sheet
  *  stays; the next Esc closes the sheet. */
 export const EscClosesTheTopDrawer: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <SheetAndOver />,
   play: async ({ step }) => {
@@ -808,6 +822,7 @@ function CompactSheet() {
 /** compactHead and sheetTop (CHIP Components on a phone, her pick A, 25 Nov 2026): the sheet's top where the page asks,
  *  the head the state line alone, the title read but not shown, and the grabber the button that closes it. */
 export const BottomCompactHead: Story = {
+  tags: ['!dev'],
   globals: PHONE,
   render: () => <CompactSheet />,
   play: async ({ canvas, step }) => {

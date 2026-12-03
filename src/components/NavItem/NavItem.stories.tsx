@@ -38,7 +38,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof NavItem> = {
-  title: 'Components/Layout/NavItem',
+  title: 'Components/Layout and navigation/NavItem',
   component: NavItem,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -87,6 +87,7 @@ export const IconOnly: Story = {
 
 /** Behavior: current is in the tree, not only paint; iconOnly is named by its label; 44 targets. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-8)', inlineSize: 240 }}>
       <NavItem label="Projects" icon="Folder" current href="#projects" />

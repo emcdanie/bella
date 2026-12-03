@@ -6,6 +6,8 @@ Its job: keep that work editorial, deliberate and recognisably not AI-generic.
 
 ## Using BELLA (read this first)
 
+Ask the BELLA brain first, before building (bella-brain MCP, `node scripts/brain-mcp.mjs`: find, get_part, get_token, check_file), and run check_file on every file you touched before calling anything done.
+
 1. Use a BELLA component before writing any UI. CHIP imports each component by path, `import Button from '@bella/components/Button/Button'` (`@bella/components/<Name>/<Name>`); every other consumer imports from the package:
    ```ts
    import { Button, Card, Input } from 'bella'
@@ -90,7 +92,7 @@ Its job: keep that work editorial, deliberate and recognisably not AI-generic.
 | A message that stays, with its actions | `Notification` |
 | The head of a section card: icon, title, info, description | `SectionHead` |
 | CHIP app shell | `SideMenu`, `IconRail`, `NavItem`, `ProjectPanel`, `TreeItem`, `ClientSwitcher`, `TopBar`, `SearchField` |
-| Brand art (not for product UI) | `BrandWordmark`, `PatternField` |
+| Brand art (not for product UI) | `BrandMark` |
 
 Props, variants and examples: each component's `.tsx` types and Storybook stories. Machine-readable contracts: `bella.dsds.yaml`.
 

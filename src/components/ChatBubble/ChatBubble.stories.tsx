@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const bubbleContract = (componentContract as any).component?.['chat-bubble']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof ChatBubble> = {
-  title: 'Components/Data/ChatBubble',
+  title: 'Components/Content/ChatBubble',
   component: ChatBubble,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -79,6 +79,7 @@ export const ImageBubble: Story = {
 
 /** Tapback sits above the bubble corner. */
 export const Tapback: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', maxWidth: 320 }}>
       <ChatBubble side="sent" tapback="❤️">Nice work!</ChatBubble>
@@ -89,6 +90,7 @@ export const Tapback: Story = {
 
 /** AAA on both fills. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)', maxWidth: 320 }}>
       <ChatBubble side="sent" tail>Sent message</ChatBubble>
@@ -138,6 +140,7 @@ export const AskAndDraft: Story = {
  * corner and six dots in the reaction colours burst out once and fade. Reduced motion: no burst, the
  * reaction is simply there. No Replay. */
 export const ReactionLands: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', maxWidth: 320 }}>
       <ChatBubble side="received" tail tapback="👍">
@@ -200,6 +203,7 @@ export const Reactions: Story = {
 /** Received in Chip dark (library round 6): the bubble takes background/subtle, so it and its tail
  * stand off the panel; the speaker is an initial disc ("B" for BELLA) readable in every theme. */
 export const ReceivedOnPanel: Story = {
+  tags: ['!dev'],
   render: () => (
     <div data-panel="" style={{ display: 'grid', gap: 'var(--spacing-8)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)', maxInlineSize: 'calc(var(--spacing-80) * 6)' }}>
       <ChatBubble side="received" tail disc="B" senderName="BELLA">

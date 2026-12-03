@@ -6,9 +6,9 @@ export interface DisclosureProps {
   /** Sits inside a row that already has its own rule: no hairline, the row's type size. */
   flush?: boolean;
   /**
-   * Outlined (CHIP right panel, her yes 26 Nov 2026): each section in its own outline, a 48 header in one line,
-   * the open header the light blue wash with a line under it, hover a paler wash, the focus ring round the whole
-   * section. Stack them 8 apart. Missing = the hairline look, unchanged where it is used.
+   * Outlined (CHIP right panel): each section in its own outline, a 48 header in one line,
+   * a line under the open header, the focus ring round the whole section. Stack them 8 apart. The header's states
+   * are the same in every look. Missing = the hairline look.
    */
   outlined?: boolean;
   /**
@@ -20,6 +20,11 @@ export interface DisclosureProps {
   title: ReactNode;
   /** A short summary beside the title, so a closed section still says something ("5 of 5 pass"). */
   summary?: ReactNode;
+  /**
+   * One quieter line under the title, shown open or closed ("Is there a visible ring?"), so a stack of closed
+   * sections still says what each one is.
+   */
+  description?: ReactNode;
   /** Open on first render (uncontrolled). */
   defaultOpen?: boolean;
   /** Controlled open state; pair with onToggle. */
@@ -34,11 +39,13 @@ export interface DisclosureProps {
 
 /**
  * One open/close section: a native details/summary. The whole header row is
- * the 44px target; a chevron turns when it opens (no motion under reduced
+ * the touch target; a chevron turns when it opens (no motion under reduced
  * motion). Stack several for a card that fits the screen. Not a tab set and
- * not navigation.
+ * not navigation. The header's states are the side menu's group row: hover the menu's hover wash, open the turned chevron and no fill, so
+ * the only blue inside is the picked row; the same in the hairline, flush and
+ * outlined looks.
  */
-export default function Disclosure({ flush, outlined, action, title, summary, defaultOpen, open, onToggle, children, id, className }: DisclosureProps) {
+export default function Disclosure({ flush, outlined, action, title, summary, description, defaultOpen, open, onToggle, children, id, className }: DisclosureProps) {
   const controlled = open !== undefined;
   // uncontrolled: report real changes only (a details that starts open fires
   // a toggle on mount, which is not the person's choice)
@@ -75,7 +82,14 @@ export default function Disclosure({ flush, outlined, action, title, summary, de
       data-bella-component="disclosure"
     >
       <summary className={styles.summary} onClick={onSummaryClick}>
-        <span className={styles.title}>{title}</span>
+        {description != null ? (
+          <span className={styles.text}>
+            <span className={styles.title}>{title}</span>
+            <span className={styles.description}>{description}</span>
+          </span>
+        ) : (
+          <span className={styles.title}>{title}</span>
+        )}
         {summary != null ? <span className={styles.meta}>{summary}</span> : null}
         <Icon name="NavArrowDown" size="sm" className={styles.chevron} />
       </summary>

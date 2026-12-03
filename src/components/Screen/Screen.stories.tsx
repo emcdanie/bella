@@ -39,7 +39,8 @@ const content = (
 );
 
 const meta: Meta<typeof Screen> = {
-  title: 'Components/Layout/Screen',
+  title: 'Patterns/CHIP app/Screen',
+  tags: ['!autodocs'],
   component: Screen,
   parameters: {
     layout: 'fullscreen',
@@ -60,10 +61,11 @@ export default meta;
 type Story = StoryObj<typeof Screen>;
 
 /** The side menu, the one top row and the content. */
-export const Default: Story = {};
+export const Default: Story = { tags: ['!dev'] };
 
 /** With tabs under the row: the content is the selected tab's panel. */
 export const WithTabs: Story = {
+  tags: ['!dev'],
   args: {
     title: 'Components',
     tabs: {
@@ -82,11 +84,13 @@ export const WithTabs: Story = {
 
 /** The menu hidden (or stepped out into a Drawer below 1024): the main column takes the whole width. */
 export const NoMenu: Story = {
+  tags: ['!dev'],
   args: { menu: undefined },
 };
 
 /** Behavioral suite: one h1, one main landmark, the menu after the page in the source, each tab's panel present. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   args: { ...WithTabs.args },
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector('[data-bella-component="screen"]') as HTMLElement;

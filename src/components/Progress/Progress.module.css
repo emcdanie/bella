@@ -29,13 +29,15 @@
 
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--spacing-12);
 }
 
 .label {
   flex: 1 1 auto;
-  min-inline-size: 0;
+  /* never narrower than its words: a long value moves to the next line instead of covering the label (2 Dec 2026) */
+  min-inline-size: fit-content;
   /* words, not numbers: the reading face (Lexend in Chip; 21 Nov publish) */
   font-family: var(--typography-body-default-font-family);
   font-size: var(--typography-font-size-16);

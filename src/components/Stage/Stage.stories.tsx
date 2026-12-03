@@ -17,7 +17,7 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.stage?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Stage> = {
-  title: 'Components/Layout/Stage',
+  title: 'Patterns/Annotating a picture/Stage',
   component: Stage,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -59,6 +59,7 @@ export const Caption: Story = {
 /** outline and readout (CHIP Components right panel, 1 Dec 2026): the picked piece outlined in the selection blue with its
  *  tag, in the part's own pixels from the centre (here the whole 2x Button), and the zoom shown in the bottom-right corner. */
 export const OutlineAndReadout: Story = {
+  tags: ['!dev'],
   render: () => {
     const scale = 2;
     return (
@@ -94,6 +95,7 @@ export const OutlineAndReadout: Story = {
  *  its caption top left, light or dark and Fit top right, numbered pins standing off the part with a leader to the piece
  *  each names (the names sit in a legend under the stage), the picked pin ringed in the selection blue. */
 export const PhonePins: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 'calc(var(--spacing-80) * 4)', padding: 'var(--spacing-16)', background: 'var(--color-background-default)' }}>
       <Stage
@@ -204,16 +206,17 @@ function Framed({ width, start = 'fit', markup = false }: { width: number; start
 export const FrameFit: Story = { render: () => <Framed width={1440} /> };
 
 /** The same page at 100%: wider than the stage, so it scrolls sideways inside it. */
-export const FrameActual: Story = { render: () => <Framed width={1440} start="actual" /> };
+export const FrameActual: Story = { tags: ['!dev'], render: () => <Framed width={1440} start="actual" /> };
 
 /** A phone-width frame (375) at 100%. */
-export const FramePhone: Story = { render: () => <Framed width={375} start="actual" /> };
+export const FramePhone: Story = { tags: ['!dev'], render: () => <Framed width={375} start="actual" /> };
 
 /** Mark up: a crosshair over the frame; each click drops the next numbered Pin. */
-export const FrameMarkup: Story = { render: () => <Framed width={1440} markup /> };
+export const FrameMarkup: Story = { tags: ['!dev'], render: () => <Framed width={1440} markup /> };
 
 /** Not a control: no tab stop of its own; named as a group only when given a label. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <Stage label="Button on the stage" style={{ blockSize: 'calc(var(--spacing-80) * 2)' }}>
       <Button variant="primary">Push</Button>
@@ -229,6 +232,7 @@ export const Behavior: Story = {
 
 /** The frame names itself with its size; Fit / 100% is the SegmentedControl (buttons, the current one marked). */
 export const FrameBehavior: Story = {
+  tags: ['!dev'],
   render: () => <Framed width={1440} start="actual" />,
   play: async ({ canvas, step }) => {
     await step('named by its size and zoom', async () => {
@@ -313,6 +317,7 @@ function AnatomyHoverDemo() {
  * its chip, both popping on the motion tokens; a click on either opens that part. Reduced motion: the
  * lit look at once, no movement. */
 export const AnatomyHover: Story = {
+  tags: ['!dev'],
   render: () => <AnatomyHoverDemo />,
   play: async ({ canvasElement, step }) => {
     const chip = (n: number) => canvasElement.querySelectorAll('[data-bella-component="pin-label"]')[n - 1] as HTMLElement;
@@ -346,6 +351,7 @@ export const AnatomyHover: Story = {
 
 /** Leader colour (23 Nov): neutral as published; red for CHIP's anatomy, where the leaders are red. */
 export const RedLeaders: Story = {
+  tags: ['!dev'],
   render: () => (
     <Stage
       grid="dots"
@@ -420,6 +426,7 @@ export const LeadersDrawIn: Story = {
 };
 
 export const LeadersDrawInOnFirstShow: Story = {
+  tags: ['!dev'],
   render: () => <DrawStage leaderDraw="map" />,
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(canvasElement.querySelectorAll('[data-bella-component="leader"][data-draw="map"]').length).toBeGreaterThan(1));
@@ -428,6 +435,7 @@ export const LeadersDrawInOnFirstShow: Story = {
 
 /** Reduced motion: leaders are drawn at once. */
 export const LeadersReducedMotion: Story = {
+  tags: ['!dev'],
   render: () => (
     <ReducedFrame>
       <DrawStage leaderDraw="map" />

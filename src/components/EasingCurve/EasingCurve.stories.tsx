@@ -9,6 +9,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof EasingCurve> = {
   title: 'Components/Data/EasingCurve',
+  tags: ['!autodocs'],
   component: EasingCurve,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -28,6 +29,7 @@ const DURATIONS: { d: 150 | 200 | 250 | 400 | 450 | 900 | 3400; use?: string }[]
 
 /** CHIP Foundations · Motion: durations to scale, then every easing as its curve. */
 export const Motion: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-surface)' }}>
       <div style={{ display: 'grid', gap: 'var(--spacing-16)', flex: '1 1 20rem' }}>
@@ -58,6 +60,7 @@ export const Motion: Story = {
 
 /** A 320 phone: each DurationBar keeps its ms on the bar's line, and names break only after a slash. */
 export const Phone: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxInlineSize: 'calc(var(--spacing-80) * 4)', boxSizing: 'border-box', padding: 'var(--spacing-16)', display: 'grid', gap: 'var(--spacing-16)', background: 'var(--color-background-surface)' }}>
       <DurationBar duration={450} use="pop-in" />

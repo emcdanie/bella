@@ -4,6 +4,9 @@ All notable changes to BELLA. Format follows [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### The old brand is gone (2026-12-02)
+- **BREAKING removal:** `BrandWordmark` and `PatternField`, the Brand/Wordmark and Brand/Pattern pages, the dog lockups and marks, and the pattern-E favicon. ClientSwitcher and IconRail show `BrandMark` by default; the favicon is the stacked BELLA mark. Brand is Logo, Marks and Favicon.
+
 ### Switching clients (2026-11-30)
 - **Icon: `Lock` and `Plus`** (Iconoir regular).
 - **MenuItem: `current`, `note`, `noteIcon`.** `current` makes the item a choice (menuitemradio, read as checked or not): a check on the chosen one, the check's room kept on the others. `note` and `noteIcon` are a trailing word with its icon ("Private"). Items without them are unchanged.

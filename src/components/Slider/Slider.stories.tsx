@@ -75,6 +75,7 @@ export const Disabled: Story = {
 
 /** Behavioral suite: 44px target, arrow keys, the unit read out, the value field in sync. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Live label="Ring width" unit="px" min={1} max={6} start={3} marks={[{ value: 2, label: 'visible minimum' }]} />,
   play: async ({ canvas, canvasElement, step }) => {
     const range = canvas.getByRole('slider', { name: 'Ring width' }) as HTMLInputElement;

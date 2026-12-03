@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const dotsContract = (componentContract as any).component?.['typing-dots']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof TypingDots> = {
-  title: 'Components/Data/TypingDots',
+  title: 'Components/Content/TypingDots',
   component: TypingDots,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -40,6 +40,7 @@ export const AllLanes: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <TypingDots name="Frankie" />,
   play: async ({ canvas, step }) => {
     const root = canvas.getByRole('status');

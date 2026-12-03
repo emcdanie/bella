@@ -4,18 +4,18 @@ import styles from './StatusPill.module.css';
 export interface StatusPillProps {
   /**
    * The state tint. `"accent"` is the pink fill with a near-black label (the
-   * portfolio's "Current focus"; shared look, 8 Nov 2026). `"success"` and `"info"` wear the carried sage and
+   * portfolio's "Current focus"; shared look). `"success"` and `"info"` wear the carried sage and
    * steel tints, non-text roles only per the recorded decision. `"neutral"`
    * has no tint: the inset fill and a hairline.
    *
-   * Status-ladder variants (Elleta, 14 Oct 2026): `"attention"` = warning /
+   * Status-ladder variants: `"attention"` = warning /
    * waiting (yellow fill); `"danger"` = failed (dot + wash on raised surface);
    * `"quiet"` = parked / inactive (muted fill); `"serving"` = success outline.
    */
   variant?: 'accent' | 'success' | 'info' | 'neutral' | 'attention' | 'danger' | 'quiet' | 'serving';
   /**
    * `"dot"` shows only a coloured mark in the state's colour; the word stays
-   * the accessible name, visually hidden (CHIP's Today, Elleta 7 Nov 2026).
+   * the accessible name, visually hidden (CHIP's Today).
    */
   shape?: 'pill' | 'dot';
   /** Extra classes on the pill. */

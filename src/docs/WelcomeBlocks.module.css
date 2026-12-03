@@ -1,0 +1,754 @@
+/* Welcome page blocks (2 Dec 2026). Tokens only, both themes. Each block is
+ * its own size container, so it lays out by the docs column it sits in,
+ * not the window. Stages are the lane stone (one step under the page) with
+ * white BELLA Cards on them; the hero is the one place cards layer. */
+
+.wrap {
+  container-type: inline-size;
+  margin: var(--spacing-24) 0 var(--spacing-48);
+}
+
+/* docs.css styles every link and heading in the docs column (link ink,
+ * underline, the page h1 size, with !important); these blocks carry their
+ * own, so they reset here with a stronger selector. */
+:global(#storybook-docs) :global(.sbdocs-content) .wrap a:not(.keep) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- the page: CHIP's look, light or dark ---------- */
+
+.page {
+  background: var(--color-background-default);
+  color: var(--color-content-default);
+  font-family: var(--typography-font-family-lexend);
+  border-radius: var(--border-radius-card);
+  padding: var(--spacing-8) 0;
+}
+
+/* ---------- hero: the blend (2 Dec 2026) ----------
+ * Matched to C-welcome-mix-1440.png, measured: the stage card 716 × 456 with
+ * the tile 32 in, Pick at 32% across, Press at 8%, Flip at 46%; the Tokens card
+ * 280 wide over the stage's bottom right and the strip; three tiles 160 tall,
+ * 16 apart. Look, voice and motion from the brand book: tilted real parts on
+ * soft shadows, pink numbered callouts beside each part on dashed leaders,
+ * the blue highlighter on the one phrase that matters. */
+
+.blend {
+  display: grid;
+  gap: var(--spacing-48);
+}
+
+/* two columns only when the stage still gets its wide layout (560 or more) */
+@container (min-width: 960px) {
+  .blend {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--spacing-48);
+  }
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+:global(#storybook-docs) :global(.sbdocs-content) .wrap h1.title,
+:global(#storybook-docs) :global(.sbdocs-content) .wrap h2.sectionTitle {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--typography-font-family-lexend);
+  font-weight: var(--typography-font-weight-700);
+  letter-spacing: var(--typography-letter-spacing-minus-2);
+  color: var(--color-content-default);
+}
+
+:global(#storybook-docs) :global(.sbdocs-content) .wrap h1.title {
+  font-size: var(--typography-font-size-display-page) !important;
+  line-height: var(--typography-line-height-110) !important;
+}
+
+@container (min-width: 960px) {
+  :global(#storybook-docs) :global(.sbdocs-content) .wrap h1.title {
+    font-size: var(--typography-font-size-display-hero) !important;
+  }
+}
+
+:global(#storybook-docs) :global(.sbdocs-content) .wrap h2.sectionTitle {
+  font-size: var(--typography-font-size-display-section) !important;
+  line-height: var(--typography-line-height-115) !important;
+}
+
+/* the pink full stop is the brand mark, drawn as decoration (aria-hidden):
+ * pink on the ground measures under the AAA text ratio, so it carries no
+ * meaning the words don't already carry (Welcome lock, 2 Dec 2026) */
+.stop {
+  color: var(--color-background-accent-1);
+}
+
+.lede {
+  margin: 0 !important;
+  max-width: var(--layout-measure-body);
+  font-family: var(--typography-font-family-lexend) !important;
+  font-size: var(--typography-font-size-20) !important;
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-body);
+}
+
+@container (min-width: 960px) {
+  .lede {
+    font-size: var(--typography-font-size-22) !important;
+  }
+}
+
+.mono {
+  margin: 0 !important;
+  font-family: var(--typography-font-family-geist-mono) !important;
+  font-weight: var(--typography-font-weight-600);
+  font-size: var(--typography-font-size-16) !important;
+  color: var(--color-content-subtle);
+}
+
+/* the right column: its own size container, so the stage lays out by its width */
+.stageCol {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  min-width: 0;
+}
+
+/* ---------- the Playground: narrow first, stacked and centred ---------- */
+
+.playground {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-24);
+  padding: var(--spacing-32) var(--spacing-16);
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+}
+
+.playground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1)),
+    linear-gradient(90deg, var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1));
+  background-size: var(--spacing-24) var(--spacing-24);
+  background-position: center;
+  mask-image: radial-gradient(ellipse at 55% 50%, black 25%, transparent 75%);
+  pointer-events: none;
+}
+
+.tile {
+  line-height: 0;
+}
+
+.tile img {
+  width: var(--spacing-80);
+  height: var(--spacing-80);
+}
+
+/* narrow: each callout beside its part, wrapping under only when the
+ * row is wider than the card */
+.spec {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12) var(--spacing-24);
+}
+
+.specFlip {
+  flex-direction: row-reverse;
+}
+
+.flipLabel {
+  display: none;
+}
+
+.flip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.flipLabel {
+  font-family: var(--typography-font-family-lexend);
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-default);
+  white-space: nowrap;
+}
+
+.pin {
+  line-height: 0;
+}
+
+/* a real part, tilted a little; it straightens and lifts on hover, gives on press */
+.part {
+  display: inline-block;
+  transform: rotate(var(--r, 0deg));
+  transition: transform var(--motion-duration-150) var(--motion-easing-standard);
+}
+
+.part:hover {
+  transform: rotate(0deg) translateY(calc(var(--spacing-4) * -1));
+}
+
+.part:active {
+  transform: rotate(0deg) scale(0.97);
+}
+
+.tag {
+  display: inline-block;
+}
+
+.tagNew { opacity: 0.85; }
+.tagPassing { opacity: 0.55; }
+
+.leader {
+  z-index: 2;
+}
+
+/* wide stage: her Playground, parts placed loosely, callouts beside them */
+@container (min-width: 560px) {
+  .playground {
+    display: block;
+    height: calc(var(--spacing-80) * 5.7);
+    padding: 0;
+  }
+
+  .tile,
+  .spec,
+  .tag {
+    position: absolute;
+  }
+
+  .tile {
+    left: var(--spacing-32);
+    top: var(--spacing-32);
+  }
+
+  .tile img {
+    width: calc(var(--spacing-40) * 3);
+    height: calc(var(--spacing-40) * 3);
+  }
+
+  .spec,
+  .specFlip {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: var(--spacing-40);
+    z-index: 1;
+  }
+
+  .flipLabel {
+    display: inline;
+  }
+
+  /* Pick's three tiers are wide, so its row sits under the tile, where it
+   * fits the card at every wide width; New takes the space beside the tile */
+  .specPick { left: var(--spacing-32); top: calc(var(--spacing-80) * 2.2); }
+  .tagNew { left: 62%; top: calc(var(--spacing-80) * 1.5); }
+  .specPress { left: 8%; top: calc(var(--spacing-80) * 3.25); }
+  .tagPassing { left: 8.5%; top: calc(var(--spacing-80) * 4.4); }
+  .specFlip { right: var(--spacing-24); top: calc(var(--spacing-80) * 3.9); }
+
+}
+
+/* ---------- CHIP tile, colour strip, Tokens card: side by side ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+}
+
+@container (min-width: 560px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+
+.brandCard,
+.strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-16);
+  min-height: calc(var(--spacing-80) * 2);
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  overflow: hidden;
+}
+
+.wmChip {
+  display: block;
+  flex-shrink: 1;
+  min-width: 0;
+  width: var(--spacing-64);
+  line-height: 0;
+}
+
+.wmChip svg {
+  width: 100%;
+  height: auto;
+}
+
+.strip {
+  justify-content: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+.strip span {
+  flex: 1;
+  align-self: stretch;
+}
+
+.swInk { background: var(--color-content-default); }
+.swBlue { background: var(--color-background-accent-3); }
+.swYellow { background: var(--color-background-accent-2); }
+.swPink { background: var(--color-background-accent-1); }
+.swRed { background: var(--color-background-accent-4); }
+
+/* the Tokens card: a solid surface card in the row, over nothing */
+.tokens {
+  display: flex;
+}
+
+.tokens > * {
+  flex: 1;
+}
+
+.tokenName {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-default);
+}
+
+.cardTitle {
+  margin: 0 0 var(--spacing-12) !important;
+  font-family: var(--typography-font-family-lexend) !important;
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-20) !important;
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-default);
+}
+
+.tokenRows,
+.tokenList,
+.meaning,
+.doList {
+  display: grid;
+  gap: var(--spacing-8);
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.tokenRows li,
+.tokenList li,
+.meaning li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.tokenList li {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-body);
+  flex-wrap: wrap;
+}
+
+.meaning li {
+  justify-content: flex-start;
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-body);
+}
+
+.tokenValue {
+  font-family: var(--typography-font-family-geist-mono);
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-default);
+  font-variant-numeric: tabular-nums;
+}
+
+/* colour roles: one ListRow per role, two columns when there is room */
+.swatchList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--spacing-24);
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.swatchList li {
+  margin: 0 !important;
+}
+
+@container (min-width: 560px) {
+  .swatchList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- the one row of links ---------- */
+
+.links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+
+.links li {
+  display: flex;
+  margin: 0 !important;
+}
+
+.links li > * {
+  flex: 1;
+}
+
+@container (min-width: 560px) {
+  .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@container (min-width: 960px) {
+  .links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.linkText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.linkTitle {
+  font-family: var(--typography-font-family-lexend);
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-18);
+  color: var(--color-content-default);
+}
+
+.linkLine {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-body);
+}
+
+/* ---------- the brand sections (from the brand book) ---------- */
+
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-24);
+}
+
+.grid2 {
+  display: grid;
+  gap: var(--spacing-24);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 560px) {
+  .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+.say {
+  margin: 0 0 var(--spacing-8) !important;
+  font-family: var(--typography-font-family-lexend) !important;
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-22) !important;
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-default);
+}
+
+.cap,
+.body {
+  margin: 0 !important;
+  font-family: var(--typography-font-family-lexend) !important;
+  font-size: var(--typography-font-size-16) !important;
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-subtle);
+}
+
+.body {
+  margin-top: var(--spacing-16) !important;
+  font-size: var(--typography-font-size-18) !important;
+  color: var(--color-content-body);
+}
+
+.specBig {
+  margin: 0 0 var(--spacing-8) !important;
+  font-family: var(--typography-font-family-lexend) !important;
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-display-section) !important;
+  line-height: var(--typography-line-height-115);
+  letter-spacing: var(--typography-letter-spacing-minus-2);
+  color: var(--color-content-default);
+}
+
+.specMono {
+  margin: 0 0 var(--spacing-8) !important;
+  font-family: var(--typography-font-family-geist-mono) !important;
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-40) !important;
+  line-height: var(--typography-line-height-115);
+  color: var(--color-content-default);
+}
+
+.doList {
+  list-style: disc;
+  padding-left: var(--spacing-24) !important;
+}
+
+.doList li {
+  margin: 0 !important;
+  font-size: var(--typography-font-size-18);
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-body);
+  max-width: var(--layout-measure-body);
+}
+
+/* templates, at their design size inside ScaledFrame */
+.tplCover,
+.tplVideo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  width: 100%;
+  height: 100%;
+  padding: var(--spacing-48);
+  box-sizing: border-box;
+  background: var(--color-background-default);
+  font-family: var(--typography-font-family-lexend);
+}
+
+.tplTitle {
+  margin: 0 !important;
+  font-family: var(--typography-font-family-lexend) !important;
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-display-page) !important;
+  line-height: var(--typography-line-height-110);
+  letter-spacing: var(--typography-letter-spacing-minus-2);
+  color: var(--color-content-default);
+}
+
+.tplRow {
+  display: flex;
+  gap: var(--spacing-32);
+  align-items: flex-start;
+  margin-top: var(--spacing-32);
+}
+
+.tplRow > * {
+  flex: 1;
+}
+
+.tplCallouts {
+  display: flex;
+  gap: var(--spacing-16);
+  margin-top: auto;
+}
+
+/* ---------- motion: play once, then hold (brand book) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .spec,
+  .tile,
+  .tag {
+    animation: bl-rise var(--motion-duration-900) var(--motion-easing-pop) both;
+    animation-delay: calc(var(--motion-stagger-120) * var(--i, 0));
+  }
+
+  .tokens {
+    animation: bl-rise var(--motion-duration-900) var(--motion-easing-out) both;
+    animation-delay: calc(var(--motion-stagger-120) * 6);
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: bl-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes bl-rise {
+  from { opacity: 0; translate: 0 var(--spacing-16); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* ---------- how BELLA is built ---------- */
+
+.chain {
+  --gap-x: calc(var(--spacing-64) * 2);
+  display: grid;
+  gap: var(--spacing-64);
+  margin: 0 !important;
+  padding: var(--spacing-32) var(--spacing-24) !important;
+  list-style: none;
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-lane);
+}
+
+.link {
+  position: relative;
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-16) var(--spacing-20);
+  border-radius: var(--border-radius-card);
+  border: var(--border-width-1) solid var(--color-border-subtle);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  color: var(--color-content-default);
+}
+
+.node:hover {
+  background: var(--color-background-brand-subtle);
+}
+
+.node:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.nodeName {
+  font-family: var(--typography-font-family-lexend);
+  font-weight: var(--typography-font-weight-700);
+  font-size: var(--typography-font-size-18);
+}
+
+.nodeJob {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-subtle);
+}
+
+/* narrow: one column; each connector runs down from its node */
+.connector {
+  position: absolute;
+  top: 100%;
+  left: var(--spacing-32);
+  height: var(--spacing-64);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.curve {
+  width: var(--spacing-48);
+  height: var(--spacing-32);
+  overflow: visible;
+  transform: rotate(90deg);
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: var(--border-width-2);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.connectorLabel {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-subtle);
+  white-space: nowrap;
+}
+
+/* wide: a snake of two rows, as Brad's layers: made by people on top,
+ * read by agents underneath, right to left */
+@container (min-width: 990px) {
+  .chain {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap-x);
+    row-gap: var(--spacing-80);
+  }
+
+  .link:nth-child(5) { grid-row: 2; grid-column: 4; }
+  .link:nth-child(6) { grid-row: 2; grid-column: 3; }
+  .link:nth-child(7) { grid-row: 2; grid-column: 2; }
+
+  /* across, left to right (rows one) */
+  .link:nth-child(-n + 3) .connector {
+    top: 50%;
+    left: 100%;
+    width: var(--gap-x);
+    height: auto;
+    transform: translateY(-50%);
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: var(--spacing-4);
+  }
+
+  .link:nth-child(-n + 3) .curve,
+  .link:nth-child(n + 5) .curve {
+    transform: none;
+  }
+
+  /* across, right to left (row two) */
+  .link:nth-child(n + 5) .connector {
+    top: 50%;
+    left: auto;
+    right: 100%;
+    width: var(--gap-x);
+    height: auto;
+    transform: translateY(-50%);
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: var(--spacing-4);
+  }
+
+  .link:nth-child(n + 5) .curve {
+    transform: scaleX(-1);
+  }
+
+  /* down, from the last of row one to the first of row two */
+  .link:nth-child(4) .connector {
+    left: auto;
+    right: calc(50% - var(--spacing-24));
+    height: var(--spacing-80);
+    flex-direction: row-reverse;
+  }
+}

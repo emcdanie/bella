@@ -12,7 +12,8 @@ const consumedTokens = Array.from(
 ).sort();
 
 const meta: Meta<typeof SystemHealth> = {
-  title: 'Components/Data/SystemHealth',
+  title: 'Patterns/CHIP app/SystemHealth',
+  tags: ['!autodocs'],
   component: SystemHealth,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -42,6 +43,7 @@ const FAILING = [
 
 /** As the published Figma instance: 95% healthy, the blue target tick at 90%, three failing checks. */
 export const Healthy: Story = {
+  tags: ['!dev'],
   render: () => (
     <Ground>
       <SystemHealth
@@ -77,6 +79,7 @@ export const Healthy: Story = {
 
 /** Under the target: fewer ticks lit, the target tick still marks 90%. */
 export const BelowTarget: Story = {
+  tags: ['!dev'],
   render: () => (
     <Ground>
       <SystemHealth value={72} status="Needs work" passed="190 of 264 pass" why="Healthy means 90% or more pass (the blue tick). 74 checks still fail:" failing={FAILING} />
@@ -86,6 +89,7 @@ export const BelowTarget: Story = {
 
 /** One column (a window under about 700): the card runs wide, the gauge stops at 320 and centres. */
 export const OneColumn: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ padding: 'var(--spacing-24)', background: 'var(--color-background-default)', maxInlineSize: '42rem', boxSizing: 'border-box' }}>
       <SystemHealth value={95} status="Healthy" passed="251 of 264 pass" why="Healthy means 90% or more pass (the blue tick). 13 checks still fail:" failing={FAILING} />
@@ -99,6 +103,7 @@ export const OneColumn: Story = {
 
 /** The gauge reads as a meter: value, range and words. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <Ground>
       <SystemHealth value={95} status="Healthy" passed="251 of 264 pass" failing={FAILING} />
@@ -139,6 +144,7 @@ function NewScoreDemo() {
  * to 91 and "+7" shows once beside the number. aria-valuenow is the real score throughout. Reduced
  * motion: the new score at once, no difference mark. */
 export const NewScore: Story = {
+  tags: ['!dev'],
   render: () => <NewScoreDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,6 +169,7 @@ export const NewScore: Story = {
 /** A long check name in a narrow card (Health's gauge card at 1100, 21 Nov): "Parts that need work" keeps
  * word groups and its count sits beside it, or under it when there is no room; never one word a line. */
 export const LongName: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', alignItems: 'start', padding: 'var(--spacing-24)', background: 'var(--color-background-default)' }}>
       {[3, 4, 5].map((n) => (
@@ -205,6 +212,7 @@ const litTicks = (root: HTMLElement) =>
  * score while the number counts up from 0, over motion/duration/450 on motion/easing/out; no difference
  * mark for that first count. The meter says the real score from the start. */
 export const FirstShow: Story = {
+  tags: ['!dev'],
   render: () => (
     <Ground>
       <SystemHealth value={95} status="Healthy" passed="251 of 264 pass" />
@@ -224,6 +232,7 @@ export const FirstShow: Story = {
 
 /** Reduced motion (matchMedia mocked to "reduce"): the score and its ticks at once. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   render: () => (
     <Ground>
@@ -238,6 +247,7 @@ export const ReducedMotion: Story = {
 
 /** The scale ends carry numbers and the number does not count up through other states (23 Nov second pass). */
 export const NumberedScaleNoCountUp: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxInlineSize: '24rem' }}>
       <SystemHealth subtitle="Component checks that pass" value={92} status="Healthy" target={90} passed="564 of 612 pass" lowLabel="0%" highLabel="100%" countUp={false} />

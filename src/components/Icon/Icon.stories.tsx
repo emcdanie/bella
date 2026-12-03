@@ -10,6 +10,7 @@ const iconContract =
 
 const meta: Meta<typeof Icon> = {
   title: 'Components/Data/Icon',
+  tags: ['!autodocs'],
   component: Icon,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -33,6 +34,7 @@ type Story = StoryObj<typeof Icon>;
 
 /** The registry at the three token sizes, in the context ink. */
 export const Registry: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
@@ -49,6 +51,7 @@ export const Registry: Story = {
 
 /** Decorative by default; a label makes it meaningful. Always currentColor. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-16)', alignItems: 'center' }}>
       <Icon name="Map" size="md" />
@@ -76,6 +79,7 @@ export const Behavior: Story = {
 
 /** Tool marks: Storybook, Figma, GitHub, Notion and Claude, the official one-colour shapes, filled in the context ink beside a link's label. */
 export const ToolMarks: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-24)', alignItems: 'center' }}>
       {(['Storybook', 'Figma', 'GitHub', 'Notion', 'Claude'] as const).map((name) => (
@@ -101,6 +105,7 @@ export const ToolMarks: Story = {
 
 /** Lock and Plus (CHIP's client switcher, 30 Nov 2026): a private client and "Add a client", each beside its word. */
 export const LockAndPlus: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-24)', alignItems: 'center' }}>
       <span style={{ display: 'inline-flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>

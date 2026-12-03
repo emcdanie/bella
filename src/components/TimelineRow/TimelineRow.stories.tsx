@@ -14,7 +14,8 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof TimelineRow> = {
-  title: 'Components/Data/TimelineRow',
+  title: 'Patterns/CHIP app/TimelineRow',
+  tags: ['!autodocs'],
   component: TimelineRow,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { state: { control: 'inline-radio' }, onOpen: { control: false }, className: { control: false }, style: { control: false } },
@@ -23,10 +24,11 @@ const meta: Meta<typeof TimelineRow> = {
 export default meta;
 type Story = StoryObj<typeof TimelineRow>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Done, running, queued and did not land. */
 export const AllStates: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <TimelineRow state="done" title="Check again · Work" line="09:23 · 2 s · nothing new" />
@@ -39,6 +41,7 @@ export const AllStates: Story = {
 
 /** A row with onOpen is one button that opens the run. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   args: { onOpen: fn() },
   play: async ({ canvas, args, step }) => {
     await step('the state is a word as well as a ring', async () => {

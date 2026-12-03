@@ -406,7 +406,7 @@ else {
 // ---------- not applicable ----------
 const notApplicable = [];
 if (!sizes.length) notApplicable.push({ section: 'Sizes', why: 'no size prop in ' + rel(tsxPath) });
-else if ((priorGuidance?.noFigmaVariant || []).includes('size')) notApplicable.push({ section: 'Sizes', why: 'size is the container width, not a drawn variant (guidance.noFigmaVariant)' }); // 13 Nov BrandWordmark
+else if ((priorGuidance?.noFigmaVariant || []).includes('size')) notApplicable.push({ section: 'Sizes', why: 'size is the container width, not a drawn variant (guidance.noFigmaVariant)' });
 if (!motion.transitions.length) notApplicable.push({ section: 'Behaviour and motion', why: 'no transition or animation in ' + rel(cssPath) });
 if (!codeExample && !priorGuidance?.codeExample) notApplicable.push({ section: 'Code', why: 'no usage in the stories' });
 if (!props.length) notApplicable.push({ section: 'Properties', why: 'no props interface' });

@@ -8,7 +8,8 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof ScoreTile> = {
-  title: 'Components/Data/ScoreTile',
+  title: 'Patterns/CHIP app/ScoreTile',
+  tags: ['!autodocs'],
   component: ScoreTile,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
   args: { label: 'All 10 jobs · AGENTS.md', value: 79.3, tone: 'attention', word: 'behind by 6.2' },
@@ -16,11 +17,12 @@ const meta: Meta<typeof ScoreTile> = {
 export default meta;
 type Story = StoryObj<typeof ScoreTile>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Audit reports' four scores, two by two: the base neutral, AGENTS.md tinted by ahead or behind with its word.
  * A tile is a toggle; picking one marks it with the brand edge and announces it as pressed. */
 export const Scores: Story = {
+  tags: ['!dev'],
   render: () => {
     const [pick, setPick] = useState<string | null>(null);
     const tile = (k: string, label: string, value: number, tone: 'neutral' | 'success' | 'attention', word: string) => (

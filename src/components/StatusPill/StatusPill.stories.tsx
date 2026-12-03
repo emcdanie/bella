@@ -3,23 +3,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import Button from '../Button/Button';
 import StatusPill from './StatusPill';
-import pillCssRaw from './StatusPill.module.css?raw';
-import componentContract from '../../../tokens/contracts.json';
-import { ComponentDocsPage } from '../../docs/DocBlocks';
-
-const consumedTokens = Array.from(
-  new Set((pillCssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))
-).sort();
-
-const pillContract =
-  (componentContract as any).component?.['status-pill']?.$extensions?.bella ?? {};
+import statuspillSpec from '../../../specs/components/StatusPill.spec.yaml?raw';
+import { SpecDocsPage } from '../../docs/DocBlocks';
 
 const meta: Meta<typeof StatusPill> = {
-  title: 'Components/Data/StatusPill',
+  title: 'Components/Status and progress/StatusPill',
   component: StatusPill,
   parameters: {
-    docs: { page: ComponentDocsPage },
-    bellaDocs: { tokens: consumedTokens, a11y: pillContract.a11y },
+    docs: { page: SpecDocsPage, toc: { headingSelector: 'h2' } },
+    bellaDocs: { spec: statuspillSpec },
   },
   argTypes: {
     variant: { control: 'inline-radio' },
@@ -62,8 +54,9 @@ export const Variants: Story = {
 };
 
 /** The chip theme sets each variant's tokens: a soft wash, a same-hue label
- * that holds AAA on it, no border, Geist Mono at 16px (Elleta, 7 Nov 2026). */
+ * that holds AAA on it, no border, Geist Mono at the label size. */
 export const ChipTheme: Story = {
+  tags: ['!dev'],
   render: () => (
     <div
       data-theme="chip-light"
@@ -86,7 +79,7 @@ export const ChipTheme: Story = {
 };
 
 /** shape="dot": the state's mark only; the word is the accessible name
- * (CHIP's Today, Elleta 7 Nov 2026). */
+ * (CHIP's Today). */
 export const Dot: Story = {
   render: () => (
     <div data-theme="chip-light" style={{ display: 'flex', gap: 'var(--spacing-12)', alignItems: 'center' }}>
@@ -100,8 +93,7 @@ export const Dot: Story = {
 
 /** Status-ladder: all eight variants across all four themes.
  * Attention = waiting on you; info = working; success = done;
- * serving = success outline; danger = failed; quiet = parked.
- * (Elleta, 14 Oct 2026) */
+ * serving = success outline; danger = failed; quiet = parked. */
 export const StatusLadder: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-20)' }}>
@@ -135,6 +127,7 @@ export const StatusLadder: Story = {
 /** Non-interactive: no role, no tab stop; the state is readable from the
  * word alone. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <StatusPill variant="accent">Current focus</StatusPill>,
   play: async ({ canvas, step }) => {
     await step('non-interactive: no control roles, no tab stop', async () => {

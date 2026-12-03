@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const sectionHeaderContract = (componentContract as any).component?.['section-header']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof SectionHeader> = {
-  title: 'Components/Layout/SectionHeader',
+  title: 'Components/Layout and navigation/SectionHeader',
   component: SectionHeader,
   parameters: {
     docs: { page: ComponentDocsPage },

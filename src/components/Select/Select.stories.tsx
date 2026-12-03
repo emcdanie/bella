@@ -58,6 +58,7 @@ function SortHarness() {
 /** Behavioral suite: it IS a native select (labelled by containment, the
  * platform owns the popup), change flows through, focus ring, target. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <SortHarness />,
   play: async ({ canvas, step }) => {
     const select = canvas.getByLabelText(/sort/i) as HTMLSelectElement;

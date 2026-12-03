@@ -191,7 +191,7 @@ const themeValues = {
   darkControl: D('color.border.strong'),
   darkInk: D('color.content.default'),
   darkMuted: D('color.content.subtle'),
-  fontBody: L('typography.font-family.dm-sans'),
+  fontBody: L('typography.font-family.lexend'),
   fontMono: L('typography.font-family.geist-mono'),
   radiusMd: L('border.radius.8'),
   radiusLg: L('border.radius.12'),

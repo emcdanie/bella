@@ -21,7 +21,8 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof RunIndicator> = {
-  title: 'Components/Data/RunIndicator',
+  title: 'Patterns/CHIP app/RunIndicator',
+  tags: ['!autodocs'],
   component: RunIndicator,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { state: { control: 'inline-radio' }, className: { control: false }, style: { control: false }, onOpen: { control: false } },
@@ -30,10 +31,11 @@ const meta: Meta<typeof RunIndicator> = {
 export default meta;
 type Story = StoryObj<typeof RunIndicator>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** All four states in Chip light and Chip dark. */
 export const AllStates: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <RunIndicator state="idle" />
@@ -47,6 +49,7 @@ export const AllStates: Story = {
 
 /** The pill opens the list of runs and says whether it is open. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => {
     const [open, setOpen] = React.useState(false);
     return <RunIndicator state="running" title="Fix CheckRow's drift" stepDone={2} stepTotal={7} elapsed="2:41" onOpen={() => setOpen((o) => !o)} expanded={open} />;
@@ -65,6 +68,7 @@ export const Behavior: Story = {
 
 /** At the app pane's width (685) and narrower the count's words stay whole; only the title shortens (25 Nov). */
 export const NarrowKeepsTheCount: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {[42.8, 30, 24].map((rem) => (

@@ -14,7 +14,7 @@ const headingContract =
   (componentContract as any).component?.heading?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Heading> = {
-  title: 'Components/Layout/Heading',
+  title: 'Components/Layout and navigation/Heading',
   component: Heading,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -60,6 +60,7 @@ export const WithAccent: Story = {
 /** Semantic level decouples from the visual tier via `as`; the type never
  * drops below the display floor. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-24)' }}>
       <Heading tier="section" as="h3" id="sub">

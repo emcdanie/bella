@@ -15,6 +15,7 @@ const contract = (componentContract as any).component?.['progress-target']?.$ext
 
 const meta: Meta<typeof ProgressTarget> = {
   title: 'Components/Data/ProgressTarget',
+  tags: ['!autodocs'],
   component: ProgressTarget,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -31,12 +32,13 @@ export default meta;
 
 type Story = StoryObj<typeof ProgressTarget>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Figma Progress target 1168:72541 (22 Nov publish, her pick B · dashed marker and label):
  * a 1.5 dashed line in border/brand at target %, from the label down to 8 below
  * the 8 bar, and a "Target n%" Tag in the number face above the bar. Shown on every tone. */
 export const OnEveryTone: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', inlineSize: 'calc(var(--spacing-80) * 4)' }}>
       {(['info', 'success', 'attention', 'danger'] as const).map((tone) => (
@@ -78,6 +80,7 @@ export const OnEveryTone: Story = {
 
 /** The label is centred on the line; near 0 and 100 it stops at the end of the bar, so it never sticks out of it. */
 export const LabelSide: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', inlineSize: 'calc(var(--spacing-80) * 4)' }}>
       {[0, 25, 50, 75, 100].map((t) => (
@@ -99,6 +102,7 @@ export const LabelSide: Story = {
 
 /** Own unit (22 Nov): the label reads in the value's own unit; the dash still sits at its place on the track. */
 export const OwnUnit: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', inlineSize: 'calc(var(--spacing-80) * 4)' }}>
       <Progress label="Lowest contrast" value="7.06:1" fill={70} target={70} targetLabel="Target 7:1" showTarget />

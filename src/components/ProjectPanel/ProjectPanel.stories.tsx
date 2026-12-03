@@ -16,7 +16,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['project-panel']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof ProjectPanel> = {
-  title: 'Components/Layout/ProjectPanel',
+  title: 'Patterns/CHIP app/ProjectPanel',
+  tags: ['!autodocs'],
   component: ProjectPanel,
   parameters: {
     layout: 'fullscreen',
@@ -58,6 +59,7 @@ const Filled = () => (
 /** In the template's 264 column (story frame only). One panel, one landmark;
  * the theme toolbar picks the theme (audit:visual shoots all four). */
 export const Default: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 264, blockSize: 780, background: 'var(--color-background-surface)' }}>
       <Filled />
@@ -67,6 +69,7 @@ export const Default: Story = {
 
 /** Behavior: one complementary landmark, two labelled sections. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 264, blockSize: 780 }}>
       <Filled />
@@ -82,6 +85,7 @@ export const Behavior: Story = {
 /** flush in the phone Projects drawer (21 Nov: "this is broken.."): no grey box inside the white
  * drawer, "Projects" said once (the drawer's title), the plain one-line client switcher on top. */
 export const InDrawer: Story = {
+  tags: ['!dev'],
   render: () => (
     <Drawer open onClose={() => {}} label="Projects">
       <ProjectPanel
@@ -122,6 +126,7 @@ export const InDrawer: Story = {
 
 /** Show heading (published 21 Nov): in a drawer titled "Menu" the panel shows its headings at the drawer title's size, 18. */
 export const InMenuDrawer: Story = {
+  tags: ['!dev'],
   render: () => (
     <Drawer open onClose={() => {}} label="Menu">
       <ProjectPanel

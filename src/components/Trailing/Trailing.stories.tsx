@@ -38,7 +38,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof Trailing> = {
-  title: 'Components/Data/Trailing',
+  title: 'Components/Content/Trailing',
   component: Trailing,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -86,6 +86,7 @@ export const AllIcons: Story = {
 
 /** Decorative by default; the row is the target. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Trailing />,
   play: async ({ canvas, step }) => {
     await step('no role, no tab stop', async () => {

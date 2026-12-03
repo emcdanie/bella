@@ -10,6 +10,7 @@ import Button from '../components/Button/Button';
 
 const meta: Meta = {
   title: 'Foundations/Chart draw-in',
+  tags: ['!autodocs'],
   parameters: { layout: 'padded' },
 };
 export default meta;
@@ -52,6 +53,7 @@ function Demo() {
  * to the new one on the same tokens, and the gained stretch shows once. (3) Reduced motion: the end
  * state, no movement. No loop, no bounce; round caps stay. */
 export const ChartDrawIn: Story = {
+  tags: ['!dev'],
   render: () => <Demo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

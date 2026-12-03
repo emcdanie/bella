@@ -35,7 +35,8 @@ const Cell = ({ children, label }: { children: React.ReactNode; label: string })
 );
 
 const meta: Meta<typeof MapLine> = {
-  title: 'Components/Data/MapLine',
+  title: 'Patterns/CHIP app/MapLine',
+  tags: ['!autodocs'],
   component: MapLine,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -64,7 +65,7 @@ export default meta;
 
 type Story = StoryObj<typeof MapLine>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 const ENDS = ['arrow', 'none'] as const;
 const STYLES = ['solid', 'dashed'] as const;
@@ -73,6 +74,7 @@ const CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'] as cons
 
 /** Every straight variant (direction × end × style × tone). */
 export const Straight: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))', gap: 'var(--spacing-24)' }}>
@@ -101,6 +103,7 @@ export const Straight: Story = {
 
 /** The four turns in each style and tone; and a ┌ path joining straight pieces. */
 export const Turns: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)' }}>
@@ -123,6 +126,7 @@ export const Turns: Story = {
 
 /** Decorative: hidden from assistive tech. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement, step }) => {
     await step('aria-hidden', async () => {
       const el = canvasElement.querySelector('[data-bella-component="map-line"]');
@@ -133,6 +137,7 @@ export const Behavior: Story = {
 
 /** direction="curve" (22 Nov, Processes): one S-curve that scales with its box, in every tone, solid or dashed, no arrow. */
 export const Curves: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(10rem, 1fr))', gap: 'var(--spacing-24)' }}>
@@ -168,6 +173,7 @@ export const Curves: Story = {
 
 /** from and to place and size the curve between two points of the board and flip it when the next step is to the left. */
 export const FollowsTwoPoints: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ position: 'relative', inlineSize: '20rem', blockSize: '10rem' }}>
       <MapLine direction="curve" tone="selected" from={{ x: 40, y: 8 }} to={{ x: 200, y: 120 }} />
@@ -188,6 +194,7 @@ export const FollowsTwoPoints: Story = {
 
 /** weight="thin" (curve only): 1px in a lighter tone, for the lines of steps that are not picked. */
 export const ThinWeight: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--spacing-24)' }}>
@@ -226,6 +233,7 @@ const motionOf = (el: Element) => el.getAnimations().map((a) => (a as CSSAnimati
 
 /** draw="map": the first draw of a map runs 900ms along the line, ease-out; draw="pick" runs 250ms. */
 export const DrawIn: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--spacing-24)' }}>
@@ -246,6 +254,7 @@ export const DrawIn: Story = {
 
 /** travel: a soft highlight runs the line once in its direction, then rests; it is in the page only while travel is on. */
 export const Travel: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <Cell label="travel · picked step's line"><MapLine direction="curve" tone="selected" draw="pick" travel /></Cell>
@@ -262,6 +271,7 @@ export const Travel: Story = {
 
 /** Reduced motion: fully drawn, no draw-in and no travelling highlight. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   render: () => (
     <ReducedFrame>
       <Themed>

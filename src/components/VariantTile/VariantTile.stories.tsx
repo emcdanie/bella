@@ -9,7 +9,8 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof VariantTile> = {
-  title: 'Components/Data/VariantTile',
+  title: 'Patterns/CHIP app/VariantTile',
+  tags: ['!autodocs'],
   component: VariantTile,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -23,6 +24,7 @@ const Ground = ({ children }: { children: React.ReactNode }) => (
 /** A strip of thumbnails that picks one: here the Button's variants, Primary selected. Her states strip
  * (Default, Hover, Pressed, Focus) needs each preview drawn in that state, which Button cannot be told yet. */
 export const Strip: Story = {
+  tags: ['!dev'],
   render: () => {
     const [state, setState] = useState('Primary');
     const tiles: [string, React.ReactNode][] = [
@@ -55,6 +57,7 @@ export const Strip: Story = {
 
 /** Figma "Show check badge": a copied or done state. Not clickable: a plain figure. */
 export const Checked: Story = {
+  tags: ['!dev'],
   render: () => (
     <Ground>
       <div style={{ inlineSize: '12rem' }}>

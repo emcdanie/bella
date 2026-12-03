@@ -47,7 +47,7 @@ const TerminalBody = () => {
 /* Stories start at the 16 edge the panel never goes inside: under a loaded full run the panel is sometimes pulled
  * to that edge by a transient resize, and a start at 40 then made its pictures differ run to run. */
 const meta: Meta<typeof FloatingPanel> = {
-  title: 'Components/Layout/FloatingPanel',
+  title: 'Components/Layout and navigation/FloatingPanel',
   component: FloatingPanel,
   /* the entrance lift is timing: every story renders under reduced motion, so its pictures are taken at rest */
   beforeEach: reduceMotion,

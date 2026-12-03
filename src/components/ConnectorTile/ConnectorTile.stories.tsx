@@ -10,7 +10,8 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof ConnectorTile> = {
-  title: 'Components/Data/ConnectorTile',
+  title: 'Patterns/CHIP app/ConnectorTile',
+  tags: ['!autodocs'],
   component: ConnectorTile,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -19,6 +20,7 @@ type Story = StoryObj<typeof ConnectorTile>;
 
 /** The Connectors row: GitHub CI, git, Claude and the local model, all one height. */
 export const Row: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(15rem, 1fr))', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)' }}>
       <ConnectorTile appTile={<AppTile tone="inverse" brand="github" />} status="Live" name="GitHub CI" value="4 to push" detail="CI hasn't run" action={<Button variant="secondary" size="sm">Push</Button>} />
@@ -46,6 +48,7 @@ function GlowDemo() {
 /** A changed value glows once (rule "Motion that shows what happened", item 1): Test reads the
  * service again and its new value glows, once. Nothing glows on first paint; reduced motion: none. */
 export const ValueGlow: Story = {
+  tags: ['!dev'],
   render: () => <GlowDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

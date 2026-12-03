@@ -4,20 +4,23 @@ import FlowDiagram from './FlowDiagram';
 
 const meta: Meta<typeof FlowDiagram> = {
   title: 'Patterns/Diagrams/FlowDiagram',
+  tags: ['!autodocs'],
   component: FlowDiagram,
 };
 export default meta;
 type Story = StoryObj<typeof FlowDiagram>;
 
 /** Tokens become components become pages. Plays once in view, then holds. */
-export const Default: Story = {};
+export const Default: Story = { tags: ['!dev'] };
 
 /** With a caption under the panel. */
 export const WithCaption: Story = {
+  tags: ['!dev'],
   args: { caption: 'One blue token travels the whole way. Recreated concept.' },
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, canvasElement, step }) => {
     await step('a labelled image that tells the story', async () => {
       const img = canvas.getByRole('img');

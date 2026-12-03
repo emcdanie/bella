@@ -36,7 +36,8 @@ const card = (title: string, line: string, status: string, tone: 'danger' | 'att
 );
 
 const meta: Meta<typeof BoardLane> = {
-  title: 'Components/Data/BoardLane',
+  title: 'Patterns/CHIP app/BoardLane',
+  tags: ['!autodocs'],
   component: BoardLane,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -63,11 +64,12 @@ export default meta;
 
 type Story = StoryObj<typeof BoardLane>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** The Work board's four lanes as published 21 Nov ("A, light tints"): a light tint per lane, the count plate
  * filled in the lane's tone (gate outlined), no lane numbers. */
 export const WorkBoard: Story = {
+  tags: ['!dev'],
   render: () => (
     <Board>
       <BoardLane name="Needs you" lane="needs-you" order="Failures first, then what blocks a push.">
@@ -89,6 +91,7 @@ export const WorkBoard: Story = {
 
 /** Figma "state=drop-target" while a card is dragged: the drop space marks where it lands and where it left. */
 export const Dragging: Story = {
+  tags: ['!dev'],
   render: () => (
     <Board>
       <BoardLane name="Needs you" lane="needs-you" order="Failures first, then what blocks a push." count={1}>
@@ -103,6 +106,7 @@ export const Dragging: Story = {
 
 /** Figma's set: each lane default and drop-target (needs-you, agent, gate, ready). */
 export const FigmaSet: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, calc(var(--spacing-80) * 3 + var(--spacing-24)))', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', background: 'var(--color-background-default)' }}>
       {(['needs-you', 'needs-you', 'agent', 'agent', 'gate', 'gate', 'ready', 'ready'] as const).map((lane, i) => (
@@ -118,6 +122,7 @@ export const FigmaSet: Story = {
 /** Figma "Show empty" (21 Nov publish): a lane with no cards shows the Empty state (size=lane), centred
  * under the head, in the lane's tint. */
 export const Empty: Story = {
+  tags: ['!dev'],
   render: () => (
     <Board>
       <BoardLane
@@ -157,6 +162,7 @@ export const Empty: Story = {
  * shadow or a ring: the foot fades out while there is more to scroll, and a focused "Move to…" scrolls into the
  * clear area with its whole ring in view (CHIP wiring sweep, 22 Nov). */
 export const FullLane: Story = {
+  tags: ['!dev'],
   render: () => (
     <Board>
       <BoardLane name="Needs you" lane="needs-you" order="Failures first." style={{ blockSize: 'calc(var(--spacing-80) * 6)' }}>
@@ -200,6 +206,7 @@ export const FullLane: Story = {
 
 /** Drop space kinds on their own. */
 export const DropSpace: Story = {
+  tags: ['!dev'],
   render: () => (
     <Board>
       <BoardLaneDropSpace kind="target" />
@@ -210,6 +217,7 @@ export const DropSpace: Story = {
 
 /** A list with a heading: the lane is a region named by its Name; the count reads "2 cards". */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxInlineSize: '16.5rem' }}>
       <BoardLane name="Needs you" lane="needs-you" order="Failures first.">
@@ -253,6 +261,7 @@ function OpenCloseDemo() {
  * opens the drop space from nothing, and after the drop it closes up, so the cards under it slide.
  * Reduced motion: it appears and goes at once. */
 export const OpensAndClosesUp: Story = {
+  tags: ['!dev'],
   render: () => <OpenCloseDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -288,6 +297,7 @@ function CountDemo() {
 /** A new card in Needs you (rule "Motion that shows what happened", item 4): the card pops in once and
  * the count bumps once. Nothing moves on first paint; reduced motion: no movement. */
 export const NewCard: Story = {
+  tags: ['!dev'],
   render: () => <CountDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,6 +318,7 @@ export const NewCard: Story = {
 
 /** The roadmap lanes (23 Nov, "light brand washes"): ideas ochre, next navy, now blue, shipped green, not doing pink. Each is a wash, never a grey lane. */
 export const RoadmapLanes: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: 'var(--spacing-16)', padding: 'var(--spacing-16)' }}>
       {([['Ideas', 'ideas'], ['Next', 'next'], ['Now', 'agent'], ['Shipped', 'ready'], ['Not doing', 'not-doing']] as const).map(([name, lane]) => (
@@ -337,6 +348,7 @@ export const RoadmapLanes: Story = {
 
 /** Cards in the new lanes: the count plate reads the number, and the empty text sits on its wash. */
 export const RoadmapLanesWithCards: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(14rem, 1fr))', gap: 'var(--spacing-16)', padding: 'var(--spacing-16)' }}>
       {([['Ideas', 'ideas'], ['Next', 'next'], ['Not doing', 'not-doing']] as const).map(([name, lane]) => (

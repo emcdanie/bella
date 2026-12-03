@@ -39,7 +39,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof StatusDot> = {
-  title: 'Components/Data/StatusDot',
+  title: 'Components/Status and progress/StatusDot',
   component: StatusDot,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -86,6 +86,7 @@ export const AllTones: Story = {
 
 /** Not a control; the word stays the accessible name when hidden. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <StatusDot tone="danger" label="Broken" showLabel={false} />,
   play: async ({ canvas, step }) => {
     await step('non-interactive, word still readable by assistive tech', async () => {

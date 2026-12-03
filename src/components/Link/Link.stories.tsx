@@ -69,6 +69,7 @@ export const StateMatrix: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, step }) => {
     const link = canvas.getByRole('link', { name: 'Read the case' });
     await step('ink with a 1px underline at rest', async () => {

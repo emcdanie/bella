@@ -18,7 +18,7 @@ const cell = (text: string, extra?: string) => (
 );
 
 const meta: Meta<typeof Columns> = {
-  title: 'Components/Layout/Columns',
+  title: 'Components/Layout and navigation/Columns',
   component: Columns,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -45,6 +45,7 @@ export const WideStart: Story = {
 
 /** Behavioral suite: cards in a row line up; three collapse to two, then one. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div>
       <div data-testid="w1240" style={{ width: 1240 }}>

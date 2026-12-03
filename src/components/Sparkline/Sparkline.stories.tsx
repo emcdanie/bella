@@ -16,7 +16,7 @@ const SERIES = [79, 79, 81, 90, 93];
 const NAMES = ['21 Nov', '21 Nov', '22 Nov', '23 Nov', '23 Nov'];
 
 const meta: Meta<typeof Sparkline> = {
-  title: 'Components/Data/Sparkline',
+  title: 'Components/Charts/Sparkline',
   component: Sparkline,
   parameters: {
     docs: { page: ComponentDocsPage },

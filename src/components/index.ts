@@ -7,8 +7,8 @@ export type { AvatarProps } from './Avatar/Avatar';
 export { default as AvatarStack } from './AvatarStack/AvatarStack';
 export type { AvatarStackProps, AvatarStackMember } from './AvatarStack/AvatarStack';
 
-export { default as BrandWordmark } from './BrandWordmark/BrandWordmark';
-export type { BrandWordmarkProps } from './BrandWordmark/BrandWordmark';
+export { default as BrandMark } from './BrandMark/BrandMark';
+export type { BrandMarkProps, BrandMarkProduct } from './BrandMark/BrandMark';
 
 export { default as ChatBubble } from './ChatBubble/ChatBubble';
 export type { ChatBubbleProps } from './ChatBubble/ChatBubble';
@@ -70,9 +70,6 @@ export type { NavListProps, NavListItem, NavListGroup } from './NavList/NavList'
 
 export { default as PageHeader } from './PageHeader/PageHeader';
 export type { PageHeaderProps } from './PageHeader/PageHeader';
-
-export { default as PatternField } from './PatternField/PatternField';
-export type { PatternFieldProps } from './PatternField/PatternField';
 
 export { default as ResourceCard } from './ResourceCard/ResourceCard';
 export type { ResourceCardProps } from './ResourceCard/ResourceCard';

@@ -7,7 +7,7 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof SizeTag> = {
-  title: 'Components/Layout/SizeTag',
+  title: 'Patterns/Annotating a picture/SizeTag',
   component: SizeTag,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };

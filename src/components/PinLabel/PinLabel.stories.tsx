@@ -8,6 +8,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof PinLabel> = {
   title: 'Components/Layout/PinLabel',
+  tags: ['!autodocs'],
   component: PinLabel,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -16,6 +17,7 @@ type Story = StoryObj<typeof PinLabel>;
 
 /** Both kinds: a pin with its token name, and the stage chip passing, with a finding, and selected. */
 export const Kinds: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-16)', alignItems: 'center', padding: 'var(--spacing-24)', background: 'var(--color-background-highlight)' }}>
       <PinLabel number="01" tone="pink">--radius-full</PinLabel>

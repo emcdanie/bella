@@ -2,7 +2,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import SideMenu, { type SideMenuItem } from './SideMenu';
-import BrandWordmark from '../BrandWordmark/BrandWordmark';
+import BrandMark from '../BrandMark/BrandMark';
 import SearchField from '../SearchField/SearchField';
 import Button from '../Button/Button';
 import Tooltip from '../Tooltip/Tooltip';
@@ -40,7 +40,8 @@ const FOOT: SideMenuItem[] = [
 ];
 
 const meta: Meta<typeof SideMenu> = {
-  title: 'Components/Layout/SideMenu',
+  title: 'Patterns/CHIP app/SideMenu',
+  tags: ['!autodocs'],
   component: SideMenu,
   parameters: {
     layout: 'fullscreen',
@@ -78,6 +79,7 @@ const Column = (props: React.ComponentProps<typeof SideMenu>) => (
 /** The published Side menu over the page ground, in the toolbar theme (the visual audit shoots every theme): the plain switcher, Go to,
  * Pinned, Projects, and Team and Settings at the foot. "Needs you" is the page you are on: bold ink, no fill. */
 export const Default: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ background: 'var(--color-background-default)', paddingInlineEnd: 'var(--spacing-32)' }}>
       <Column {...args} />
@@ -88,7 +90,8 @@ export const Default: Story = {
 /** clientLogo (CHIP, 23 Nov 2026, "BELLA has a logo too"): the client's own logo stands where the name stood; `client` stays the
  * switcher's accessible name. */
 export const WithLogo: Story = {
-  args: { clientLogo: <BrandWordmark word="BELLA" variant="ink" size="nav" /> },
+  tags: ['!dev'],
+  args: { clientLogo: <BrandMark product="bella" size={40} /> },
   render: (args) => (
     <div style={{ background: 'var(--color-background-default)', paddingInlineEnd: 'var(--spacing-32)' }}>
       <Column {...args} />
@@ -106,6 +109,7 @@ export const WithLogo: Story = {
  * filter button after it; the Search row leaves `items`. The slot is the search landmark; field and button are 44 targets
  * that end on the rows' right edge, 16 above the first row (the gap between the menu's groups). */
 export const WithSearch: Story = {
+  tags: ['!dev'],
   args: {
     items: ITEMS.filter((it) => it.label !== 'Search'),
     search: (
@@ -166,6 +170,7 @@ export const WithSearch: Story = {
 /** A row's sub-list (CHIP, 23 Nov 2026): System's components open under System, a find field first, then the parts
  *  grouped by her task (Needs work open, Pinned, All). The group's name says the state, so its rows carry no mark. */
 export const WithSub: Story = {
+  tags: ['!dev'],
   args: {
     items: [
       { label: 'Home', href: '#home', icon: 'Home' },
@@ -216,6 +221,7 @@ export const WithSub: Story = {
 
 /** Show pinned and Show projects off: Go to, then the foot. */
 export const GroupsOff: Story = {
+  tags: ['!dev'],
   args: { showPinned: false, showProjects: false },
   render: (args) => (
     <div style={{ background: 'var(--color-background-default)', paddingInlineEnd: 'var(--spacing-32)' }}>
@@ -233,6 +239,7 @@ export const GroupsOff: Story = {
 /** Behavior: a nav landmark named "Main" with lists; the current row is aria-current="page", bold with no
  * fill; Tab runs top to bottom; every row is a 44 target; labels never break; the foot sits at the bottom. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ background: 'var(--color-background-default)', paddingInlineEnd: 'var(--spacing-32)' }}>
       <Column {...args} />
@@ -327,6 +334,7 @@ export const Behavior: Story = {
 /** clientList (CHIP, 30 Nov 2026): the open client list lies over the rows, 4 under the switcher, so the client's name
  * stays in view; nothing below it moves. */
 export const ClientListOpen: Story = {
+  tags: ['!dev'],
   args: {
     clientExpanded: true,
     clientList: (
@@ -364,6 +372,7 @@ export const ClientListOpen: Story = {
 /** scroll="menu" (CHIP Components, option A, 1 Dec 2026): a long sub-list under System makes the whole menu scroll as one
  *  in the box it sits in; the rows have no scroll box of their own, and the foot follows the rows. */
 export const ScrollsAsOne: Story = {
+  tags: ['!dev'],
   args: {
     scroll: 'menu',
     items: [

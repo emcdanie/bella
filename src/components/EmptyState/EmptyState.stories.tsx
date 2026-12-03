@@ -35,7 +35,7 @@ const Card = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof EmptyState> = {
-  title: 'Components/Layout/EmptyState',
+  title: 'Components/Feedback/EmptyState',
   component: EmptyState,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -142,6 +142,7 @@ export const Page: Story = {
 
 /** Behavior: the mark is decorative (hidden), the title and line are read in order. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <EmptyState mark="🤷" title="Nothing here yet" line="Say what fills this space." />,
   play: async ({ canvasElement, canvas }) => {
     expect(canvas.getByText('Nothing here yet')).toBeInTheDocument();
@@ -196,6 +197,7 @@ export const AnimatedMark: Story = {
 
 /** On a page the image takes the 64 box. */
 export const AnimatedMarkPage: Story = {
+  tags: ['!dev'],
   args: { size: 'page', title: 'Nothing here yet', line: 'Say what fills this space.', markSrc: ANIMATED, markStill: STILL },
   play: async ({ canvasElement }) => {
     await expect((canvasElement.querySelector('[data-mark="image"]') as HTMLElement).getBoundingClientRect().width).toBe(64);
@@ -214,6 +216,7 @@ export const LabelledMark: Story = {
 
 /** Reduced motion: the still is shown, never the animation. */
 export const AnimatedMarkReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   args: { title: 'Nothing here yet', line: 'Say what fills this space.', markSrc: ANIMATED, markStill: STILL },
   play: async ({ canvasElement }) => {
@@ -224,6 +227,7 @@ export const AnimatedMarkReducedMotion: Story = {
 
 /** A mark that fails to load falls back to the emoji. */
 export const AnimatedMarkFallback: Story = {
+  tags: ['!dev'],
   args: { title: 'Nothing here yet', markSrc: 'data:image/webp;base64,AAAA', mark: '🤷' },
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(canvasElement.querySelector('[data-mark="image"]')).toBeNull());

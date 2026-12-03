@@ -28,7 +28,7 @@ const Frame = ({ children, w = '64rem' }: { children: React.ReactNode; w?: strin
 
 
 const meta: Meta<typeof GapChart> = {
-  title: 'Components/Data/GapChart',
+  title: 'Components/Charts/GapChart',
   component: GapChart,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { rows: { control: false }, className: { control: false }, style: { control: false } },
@@ -63,6 +63,7 @@ export const AllStates: Story = {
 
 /** Why opens the reason under its row and says Hide; the track names both values and the gap; the table holds the same data. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const track = canvasElement.querySelector('[data-testid="gap-chart-track"]') as HTMLElement;

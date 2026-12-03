@@ -24,7 +24,7 @@ const THE_BAR = [
 ];
 
 const meta: Meta<typeof AvatarStack> = {
-  title: 'Components/Data/AvatarStack',
+  title: 'Components/Content/AvatarStack',
   component: AvatarStack,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -61,6 +61,7 @@ export const WithOverflow: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <AvatarStack members={THE_BAR.slice(0, 3)} size="sm" />,
   play: async ({ canvas, step }) => {
     const root = canvas.getByRole('group');

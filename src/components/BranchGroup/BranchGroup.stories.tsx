@@ -14,7 +14,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['branch-group']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof BranchGroup> = {
-  title: 'Components/Data/BranchGroup',
+  title: 'Patterns/CHIP app/BranchGroup',
+  tags: ['!autodocs'],
   component: BranchGroup,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { hue: { control: 'inline-radio' }, onToggle: { control: false }, children: { control: false }, className: { control: false }, style: { control: false } },
@@ -23,7 +24,7 @@ const meta: Meta<typeof BranchGroup> = {
 export default meta;
 type Story = StoryObj<typeof BranchGroup>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 const Steps = () => (
   <>
@@ -34,6 +35,7 @@ const Steps = () => (
 
 /** Stages on a phone: one open at a time, a plus or minus at the right, a colour bar at the left. */
 export const OneOpenAtATime: Story = {
+  tags: ['!dev'],
   render: () => {
     const [open, setOpen] = useState(0);
     const names = [['Sources', 'pink'], ['Checks', 'navy'], ['Gate', 'ochre'], ['Ship', 'stone']] as const;

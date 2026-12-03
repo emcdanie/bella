@@ -7,7 +7,7 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof TourStep> = {
-  title: 'Components/Layout/TourStep',
+  title: 'Patterns/Annotating a picture/TourStep',
   component: TourStep,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };

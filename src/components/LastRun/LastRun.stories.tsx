@@ -21,7 +21,8 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof LastRun> = {
-  title: 'Components/Data/LastRun',
+  title: 'Patterns/CHIP app/LastRun',
+  tags: ['!autodocs'],
   component: LastRun,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { tone: { control: 'inline-radio' }, className: { control: false }, style: { control: false } },
@@ -30,10 +31,11 @@ const meta: Meta<typeof LastRun> = {
 export default meta;
 type Story = StoryObj<typeof LastRun>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Ran, found something, did not land, never run. */
 export const AllStates: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <LastRun when="09:24" took="2 s" result="nothing new" />
@@ -46,6 +48,7 @@ export const AllStates: Story = {
 
 /** A failed stamp says so in words, not only in colour. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   args: { tone: 'failed', when: '09:31', result: 'the gate refused the commit' },
   play: async ({ canvas }) => {
     await expect(canvas.getByText(/Did not land/)).toBeInTheDocument();

@@ -30,7 +30,8 @@ const Card = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof CheckRow> = {
-  title: 'Components/Data/CheckRow',
+  title: 'Patterns/CHIP app/CheckRow',
+  tags: ['!autodocs'],
   component: CheckRow,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -42,7 +43,7 @@ const meta: Meta<typeof CheckRow> = {
     style: { control: false },
     onAction: { control: false },
   },
-  args: { status: 'pass', title: 'Story', subtitle: 'Missing: BrandWordmark, PatternField', value: '42/44', fill: 95, target: 90, as: 'div' },
+  args: { status: 'pass', title: 'Story', subtitle: 'Missing: BrandMark, Avatar', value: '42/44', fill: 95, target: 90, as: 'div' },
   render: (args) => (
     <Card>
       <CheckRow {...args} onAction={() => {}} />
@@ -53,16 +54,17 @@ export default meta;
 
 type Story = StoryObj<typeof CheckRow>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Figma's set: pass, then fail with the text button underneath. Counts say what they count. */
 export const ComponentChecks: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card>
       <CheckListHeader title="Component checks" count={3} legend="Target 90%" />
       <ListRowGroup ariaLabel="Component checks">
         <CheckRow status="pass" title="Story" subtitle="Above the 90% target" value="44/44" fill={100} target={90} />
-        <CheckRow status="fail" title="Contrast pairs" subtitle="Missing: BrandWordmark, PatternField" value="35/44" fill={80} target={90} onAction={() => {}} actionLabel="Add pairs" />
+        <CheckRow status="fail" title="Contrast pairs" subtitle="Missing: BrandMark, Avatar" value="35/44" fill={80} target={90} onAction={() => {}} actionLabel="Add pairs" />
         <CheckRow status="fail" title="Docs" subtitle="Missing: Menu, TaskCard" value="40/44" fill={91} target={95} onAction={() => {}} actionLabel="Add docs" />
       </ListRowGroup>
     </Card>
@@ -71,10 +73,11 @@ export const ComponentChecks: Story = {
 
 /** The bar is named by the check and reads its amount; the action is a real button. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card>
       <ListRowGroup ariaLabel="Checks">
-        <CheckRow status="fail" title="Story" subtitle="Missing: BrandWordmark" value="42/44" fill={95} target={90} onAction={() => {}} />
+        <CheckRow status="fail" title="Story" subtitle="Missing: BrandMark" value="42/44" fill={95} target={90} onAction={() => {}} />
       </ListRowGroup>
     </Card>
   ),
@@ -102,6 +105,7 @@ const WEATHER = [
 /** layout=weather (Figma, 22 Nov, her pick C · Weather rows): one 56 row per check, a pip per 5
  * parts, the dashed target at 90%, the count on the right; no divider under the last row. */
 export const Weather: Story = {
+  tags: ['!dev'],
   render: () => (
     <Card>
       <ListRowGroup ariaLabel="Component checks">

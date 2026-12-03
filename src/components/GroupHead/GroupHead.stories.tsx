@@ -13,7 +13,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['group-head']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof GroupHead> = {
-  title: 'Components/Data/GroupHead',
+  title: 'Patterns/CHIP app/GroupHead',
+  tags: ['!autodocs'],
   component: GroupHead,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -30,10 +31,11 @@ export default meta;
 
 type Story = StoryObj<typeof GroupHead>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** The lanes in order, then a group with no order (no index). */
 export const Groups: Story = {
+  tags: ['!dev'],
   render: () => (
     <div
       style={{
@@ -55,6 +57,7 @@ export const Groups: Story = {
 
 /** Not a control: no role beyond the heading it is given, no tab stop. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <GroupHead as="h3" index="1" name="Needs you" />,
   play: async ({ canvas, step }) => {
     await step('a heading when asked', async () => {

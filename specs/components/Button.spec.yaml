@@ -1606,7 +1606,13 @@ mismatch:
     figma: https://emcdanie.github.io/bella/?path=/docs/components-button--docs
 notApplicable: []
 guidance:
-  lead: Starts an action. Three tiers, one primary per view.
+  lead: Starts an action, in three tiers with one primary per view.
+  keyWords:
+    - one primary per view
+    - main action
+    - what happens
+    - Enter or Space
+    - ariaLabel
   whenToUse:
     - task: The main action in a view
       answer: ✓ Use Button
@@ -1625,23 +1631,30 @@ guidance:
       answer: → Use Link
       visual: Link
       kind: Instead
+  doDontIntro: One primary; say what happens.
   doDont:
     - do:
-        rule: Say what happens
-        text: Send message
-        state: default
+        rule: One primary per view.
+        row:
+          - vp: { variant: secondary, state: default, iconOnly: false, shape: default, size: default }
+            text: Cancel
+          - vp: { variant: primary, state: default, iconOnly: false, shape: default, size: default }
+            text: Send message
       dont:
-        rule: Never a vague label
-        text: Click here
-        state: default
+        rule: Two primaries compete.
+        row:
+          - vp: { variant: primary, state: default, iconOnly: false, shape: default, size: default }
+            text: Save draft
+          - vp: { variant: primary, state: default, iconOnly: false, shape: default, size: default }
+            text: Send message
     - do:
-        rule: Sentence case
-        text: Save changes
-        state: default
+        rule: Say what happens.
+        vp: { variant: primary, state: default, iconOnly: false, shape: default, size: default }
+        text: Send message
       dont:
-        rule: Never all capitals
-        text: SAVE CHANGES
-        state: default
+        rule: Make people guess.
+        vp: { variant: primary, state: default, iconOnly: false, shape: default, size: default }
+        text: OK
   anatomyParts:
     - name: Button
       layer: root

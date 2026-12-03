@@ -8,36 +8,20 @@ import {
 } from '../../testing/behavioral';
 import Button from './Button';
 import Icon from '../Icon/Icon';
-import buttonCssRaw from './Button.module.css?raw';
-import componentContract from '../../../tokens/contracts.json';
-import { ComponentDocsPage } from '../../docs/DocBlocks';
+import buttonSpec from '../../../specs/components/Button.spec.yaml?raw';
+import { SpecDocsPage } from '../../docs/DocBlocks';
 
-/* Tokens consumed: extracted live from the committed stylesheet, so the
- * docs list cannot drift from the code. Buttons carry no trace ring (Card
- * only), so the trace recipe is no longer part of this list. */
-const consumedTokens = Array.from(
-  new Set(
-    (buttonCssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) =>
-      m.slice('var('.length)
-    )
-  )
-)
-  .sort();
-
-const buttonContract = (componentContract as any).component?.button?.$extensions?.bella ?? {};
-
-/* The autodocs page follows the Card template: description verbatim from
- * the committed TSDoc via docgen, curated controls, tokens consumed and
- * a11y notes from the contract. */
+/* The docs page is the spec-driven template (2 Dec 2026): summary, when to
+ * use, do and don't, keyboard and role from specs/components/Button.spec.yaml,
+ * the props table from the code, then at most six stories. The rest stay as
+ * tested stories, kept off the docs page with the '!autodocs' tag. */
+const docsHidden = { tags: ['!autodocs'] };
 const meta: Meta<typeof Button> = {
   title: 'Components/Actions/Button',
   component: Button,
   parameters: {
-    docs: { page: ComponentDocsPage },
-    bellaDocs: {
-      tokens: consumedTokens,
-      a11y: buttonContract.a11y,
-    },
+    docs: { page: SpecDocsPage, toc: { headingSelector: 'h2' } },
+    bellaDocs: { spec: buttonSpec },
   },
   argTypes: {
     variant: { control: 'inline-radio' },
@@ -78,10 +62,7 @@ export const Tiers: Story = {
   ),
 };
 
-/** Every tier in default and disabled. Hover and focus-visible roll the
- * label (never lift); active presses the primary down a little; reduced motion is
- * colour only. Live states, exercised by the Behavior story and the
- * rest-state assertions. */
+/** Every tier at rest and disabled. Hover and focus roll the label (a button never lifts); pressing pushes the primary down a little; reduced motion keeps only the colour change. */
 export const States: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-20)' }}>
@@ -106,6 +87,7 @@ export const States: Story = {
  * rounds the ends fully. The label still reads once: the rolling copy is
  * aria-hidden. */
 export const Shape: Story = {
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-20)' }}>
       {(['default', 'pill'] as const).map((shape) => (
@@ -148,6 +130,8 @@ export const Shape: Story = {
  * one row (2026-10-05: tertiary rendered 50, secondary and Combobox 46 in
  * Figma). Contract test: rest, hover, focus and disabled, both shapes. */
 export const OneHeight: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-20)' }}>
       {(['default', 'pill'] as const).map((shape) => (
@@ -189,7 +173,7 @@ export const OneHeight: Story = {
   },
 };
 
-/** Anchor rendering: one link, external opens a new tab. */
+/** With `href` it renders one link; an external address opens a new tab. */
 export const AsLink: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-20)', alignItems: 'center' }}>
@@ -218,6 +202,8 @@ function BehaviorHarness() {
 /** Behavioral suite from src/testing/behavioral.ts: keyboard, focus,
  * touch target, states. */
 export const Behavior: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => <BehaviorHarness />,
   play: async ({ canvas, step }) => {
     const button = canvas.getByRole('button', { name: 'Send message' });
@@ -253,6 +239,8 @@ export const Behavior: Story = {
 /** Brand refresh (2026-09-22): the ring means focus only, hover is a
  * small shift per tier, and there is no accent colour at rest. */
 export const RingAndHover: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-20)', alignItems: 'center', flexWrap: 'wrap' }}>
       <Button variant="primary" onClick={() => {}}>Let's talk</Button>
@@ -301,6 +289,8 @@ function focusPrimary(): Story['play'] {
 }
 
 export const FocusedPrimary: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   parameters: { bella: { snapshotClip: 'focused' } },
   render: () => (
     <Button variant="primary" onClick={() => {}}>
@@ -311,6 +301,8 @@ export const FocusedPrimary: Story = {
 };
 
 export const FocusedPrimaryPill: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   parameters: { bella: { snapshotClip: 'focused' } },
   render: () => (
     <Button variant="primary" shape="pill" onClick={() => {}}>
@@ -324,6 +316,8 @@ export const FocusedPrimaryPill: Story = {
  * flat near-white plate in dark; secondary outline = ink in light/warm,
  * near-white in dark. (Elleta, 14 Oct 2026) */
 export const AllThemes: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-20)' }}>
       {(['bella-light', 'bella-dark', 'chip-light', 'chip-dark'] as const).map((theme) => (
@@ -350,8 +344,8 @@ export const AllThemes: Story = {
   ),
 };
 
-/** iconOnly (BellaComponents, 11 Nov 2026): a 44px circle holding one Icon,
- * named by ariaLabel, the focus ring round. Pair it with a Tooltip. */
+// History: iconOnly arrived with the BellaComponents re-sync, 11 Nov 2026.
+/** `iconOnly`: one Icon on a 44 plate, named by `ariaLabel`. Pair it with a Tooltip that says the same words. */
 export const IconOnly: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center' }}>
@@ -378,6 +372,8 @@ export const IconOnly: Story = {
 
 /** iconOnly focused: the 3px ring follows the circle. */
 export const IconOnlyFocused: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   parameters: { bella: { snapshotClip: 'focused' } },
   render: () => (
     <Button variant="secondary" iconOnly ariaLabel="Read everything again" onClick={() => {}}>
@@ -394,11 +390,11 @@ export const IconOnlyFocused: Story = {
   },
 };
 
-/** size="sm": the box height is the Figma token component/button/sm/min-height
- * (44 since the 17 Nov export, "44 tall at every size"; was 36 on 11 Nov), sides
- * spacing/20, every tier, plus an icon circle. The label stays 16px and the tap
- * area stays 44. The test reads the token, so it follows Figma. */
+// History: the sm box height followed the Figma token component/button/sm/min-height
+// (36 on 11 Nov, 44 after the 17 Nov export); the test reads the token, so it follows Figma.
+/** `size="sm"`: a smaller plate for dense rows, every tier plus an icon button. The label keeps its size and the tap area stays 44. */
 export const Small: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-4)', alignItems: 'center', flexWrap: 'wrap' }}>
       <Button variant="primary" size="sm" onClick={() => {}}>
@@ -430,6 +426,8 @@ export const Small: Story = {
 
 /** size="sm" focused: the same 3px ring, 3px offset. */
 export const SmallFocused: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   parameters: { bella: { snapshotClip: 'focused' } },
   render: () => (
     <Button variant="secondary" size="sm" onClick={() => {}}>
@@ -449,6 +447,8 @@ export const SmallFocused: Story = {
 const CHIP_THEMES = ['chip-light', 'chip-dark'] as const;
 
 export const ChipMatrix: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {CHIP_THEMES.map((theme) => (
@@ -496,8 +496,8 @@ function BusyDemo() {
   );
 }
 
-/** busy (rule "Motion that shows what happened", item 1): the job it started is running, so its icon
- * turns and clicks wait. The label stays and never rolls. Reduced motion: the icon holds still. */
+// Rule: "Motion that shows what happened", item 1.
+/** `busy`: the job it started is running, so its icon turns and clicks wait. The label stays. Reduced motion: the icon holds still. */
 export const Busy: Story = {
   render: () => <BusyDemo />,
   play: async ({ canvas, step }) => {
@@ -520,6 +520,8 @@ export const Busy: Story = {
 /** Small = 32 plate with a 44 tap area (her rule, 21 Nov), with text or icon only: the invisible target
  * reaches 44 tall and at least 44 wide, centred on the plate, so even "Go" keeps a 44 square. */
 export const SmallTapArea: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-24)', alignItems: 'center', padding: 'var(--spacing-24)' }}>
       <Button variant="secondary" size="sm">Go</Button>
@@ -544,6 +546,8 @@ export const SmallTapArea: Story = {
 
 /** Tertiary in Chip (her pick E, 22 Nov): blue text only at rest; BELLA's own themes keep the ink text. */
 export const TertiaryBlue: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-20)', alignItems: 'center', flexWrap: 'wrap', padding: 'var(--spacing-16)' }}>
       <Button variant="tertiary" onClick={() => {}}>Show table</Button>
@@ -564,6 +568,8 @@ export const TertiaryBlue: Story = {
 
 /** Focus (and hover): the pale blue wash and a blue underline under the label, in Chip. */
 export const TertiaryBlueFocus: Story = {
+  tags: ['!dev'],
+  ...docsHidden,
   render: () => (
     <div style={{ padding: 'var(--spacing-16)' }}>
       <Button variant="tertiary" onClick={() => {}}>Show table</Button>

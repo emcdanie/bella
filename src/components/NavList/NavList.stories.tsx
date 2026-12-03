@@ -14,7 +14,7 @@ const consumedTokens = Array.from(
 const navContract = (componentContract as any).component?.['nav-list']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof NavList> = {
-  title: 'Components/Layout/NavList',
+  title: 'Components/Layout and navigation/NavList',
   component: NavList,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -99,6 +99,7 @@ export const Collapsible: Story = {
 /** Behavioral suite: a named landmark, aria-current, in-app routing, the
  * toggle's expanded state and accessible name, 44px rows. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <CollapsibleHarness />,
   play: async ({ canvas, step }) => {
     await step('a named nav landmark; groups with a heading are labelled lists', async () => {

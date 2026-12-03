@@ -47,7 +47,7 @@ const Pipeline = ({ states }: { states: StepState[] }) => (
 );
 
 const meta: Meta<typeof Step> = {
-  title: 'Components/Data/Step',
+  title: 'Components/Status and progress/Step',
   component: Step,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -120,6 +120,7 @@ export const Vertical: Story = {
 
 /** History row: the whole row is a button, aria-pressed follows selected. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => {
     const Demo = () => {
       const [sel, setSel] = useState(false);
@@ -143,6 +144,7 @@ export const Behavior: Story = {
 
 /** Figma 20 Nov: Show number (Not again's four steps): done = check, current = the number in a ring, pending = the number. Step day heads a day with the line running through; a hidden tag keeps the row height. */
 export const NumbersAndDays: Story = {
+  tags: ['!dev'],
   render: () => (
     <ol style={{ margin: 0, padding: 0, inlineSize: 'calc(var(--spacing-48) * 8)', background: 'var(--color-background-surface)' }}>
       <StepDay>14 Nov</StepDay>
@@ -158,6 +160,7 @@ export const NumbersAndDays: Story = {
 /** History kinds (CHIP History flow, 21 Nov): one deeper wash per kind with an
  * ink glyph, so the list is not all green; green only for Merged. */
 export const HistoryKinds: Story = {
+  tags: ['!dev'],
   render: () => (
     <ol style={{ margin: 0, padding: 0, inlineSize: 'calc(var(--spacing-48) * 12)', background: 'var(--color-background-surface)' }}>
       <StepDay>18 Nov</StepDay>
@@ -180,6 +183,7 @@ export const HistoryKinds: Story = {
  * takes the dot and time with it; timeUnderTitle puts the time on its own
  * line. Time is a meta line: Geist Mono 14 on a 20 line. */
 export const TimeUnderTitle: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-24)', alignItems: 'flex-start' }}>

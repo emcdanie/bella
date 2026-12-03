@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const tagContract = (componentContract as any).component?.tag?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Tag> = {
-  title: 'Components/Data/Tag',
+  title: 'Components/Content/Tag',
   component: Tag,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -56,6 +56,7 @@ export const Variants: Story = {
 
 /** A Tag is not a control: no role, no tab stop, no pointer affordance. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Tag>Metadata only</Tag>,
   play: async ({ canvas, step }) => {
     await step('non-interactive: no button or link role, no tab stop', async () => {
@@ -75,6 +76,7 @@ const FIGMA_TONES = ['default', 'count', 'success', 'info', 'attention', 'danger
  * lane pins (count, attention); flat for missing items (18 Nov, "B, flat"); line on a List row's right
  * stack (21 Nov). */
 export const ChipTones: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {(['chip-light', 'chip-dark'] as const).map((theme) => (

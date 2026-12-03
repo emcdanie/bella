@@ -16,7 +16,7 @@ const consumedTokens = Array.from(
 const statContract = (componentContract as any).component?.stat?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Stat> = {
-  title: 'Components/Data/Stat',
+  title: 'Components/Status and progress/Stat',
   component: Stat,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -87,6 +87,7 @@ export const Trend: Story = {
 
 /** A term-description pair; the trend is spoken, the arrow is hidden. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Stat label="Failures" value={4} delta="3 fewer" trend="down" />,
   play: async ({ canvasElement, step }) => {
     const root = canvasElement.querySelector('[data-bella-component="stat"]') as HTMLElement;
@@ -119,6 +120,7 @@ export const Behavior: Story = {
 
 /** The sparkline is one spoken sentence, drawn in ink. */
 export const TrendBehavior: Story = {
+  tags: ['!dev'],
   render: () => <Stat label="Components" value={24} delta="3 since last sync" trend="up" series={[18, 21, 24]} />,
   play: async ({ canvasElement, step }) => {
     const root = canvasElement.querySelector('[data-bella-component="stat"]') as HTMLElement;
@@ -181,6 +183,7 @@ function ChangeDemo() {
  * to 41 and "+3" shows once beside it; the bar moves with it; a changed word glows once. Nothing
  * moves on first paint. Reduced motion: the new value at once, no difference mark. */
 export const NewValue: Story = {
+  tags: ['!dev'],
   render: () => <ChangeDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -294,6 +297,7 @@ function RangeDemo() {
 /** D/W/M/Y, handled by the parent: a new range brings a new series, and the line morphs point by point
  * from the old one over motion/duration/450, never redrawn from zero. */
 export const RangeSwitch: Story = {
+  tags: ['!dev'],
   render: () => <RangeDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -316,6 +320,7 @@ export const RangeSwitch: Story = {
 
 /** Reduced motion (matchMedia mocked to "reduce"): the line and dot drawn at once, a new range jumps. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   render: () => <RangeDemo />,
   play: async ({ canvasElement, canvas }) => {

@@ -72,6 +72,7 @@ export const WithStatus: Story = {
 /** Behavioral suite: one tab stop, arrows and Home/End move and select,
  * aria-selected and aria-controls in the tree, panels follow, 44px targets. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Harness tabs={TERMINALS} idBase="beh" label="Terminals" />,
   play: async ({ canvas, step }) => {
     const [bella, chip, site] = canvas.getAllByRole('tab');
@@ -147,6 +148,7 @@ const SHELL = [
 
 /** Figma's Tab variants in Chip light and Chip dark: selected, status running and idle, count, icon. Hover and focus are CSS. */
 export const ChipThemes: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {THEMES.map((theme) => (

@@ -38,7 +38,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof IconWell> = {
-  title: 'Components/Data/IconWell',
+  title: 'Components/Content/IconWell',
   component: IconWell,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -72,6 +72,7 @@ export const AllTones: Story = {
 
 /** Decorative by default: no role, hidden from assistive tech. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <IconWell icon="Activity" />,
   play: async ({ canvas, step }) => {
     await step('no role, no tab stop', async () => {

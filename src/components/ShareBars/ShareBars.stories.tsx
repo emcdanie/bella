@@ -23,7 +23,7 @@ const Frame = ({ children, w = '56rem' }: { children: React.ReactNode; w?: strin
 
 
 const meta: Meta<typeof ShareBars> = {
-  title: 'Components/Data/ShareBars',
+  title: 'Components/Charts/ShareBars',
   component: ShareBars,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: { rows: { control: false }, className: { control: false }, style: { control: false } },
@@ -55,6 +55,7 @@ export const AllStates: Story = {
 
 /** A negative share grows left of the zero line, a positive one right, zero draws no bar; the sign is the real minus. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const tracks = Array.from(canvasElement.querySelectorAll<HTMLElement>('[data-testid="share-bars-track"]'));

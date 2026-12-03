@@ -1,5 +1,5 @@
 import React, { type CSSProperties, type ReactNode } from 'react';
-import BrandWordmark from '../BrandWordmark/BrandWordmark';
+import BrandMark from '../BrandMark/BrandMark';
 import Trailing from '../Trailing/Trailing';
 import Icon from '../Icon/Icon';
 import styles from './ClientSwitcher.module.css';
@@ -19,7 +19,7 @@ export interface ClientSwitcherProps {
   variant?: 'tile' | 'plain';
   /**
    * plain only (CHIP, 23 Nov 2026, "BELLA has a logo too"): the client's own logo drawn in place of the visible
-   * name, e.g. <BrandWordmark word="BELLA" variant="ink" />. The name stays in the button's accessible name.
+   * name, e.g. <BrandMark product="bella" size={40} />. The name stays in the button's accessible name.
    */
   logo?: ReactNode;
   /** Opens the client list. */
@@ -70,7 +70,7 @@ export default function ClientSwitcher({ name, caption, mark, logo, variant = 't
         aria-expanded={expanded}
         data-bella-component="client-switcher"
       >
-        {plain ? null : <span className={styles.tile} aria-hidden="true">{mark ?? <BrandWordmark word="BELLA" variant="mark" />}</span>}
+        {plain ? null : <span className={styles.tile} aria-hidden="true">{mark ?? <BrandMark product="bella" size={40} />}</span>}
         <span className={styles.text}>
           <span className={styles.srOnly}>Switch client: </span>
           {plain && logo != null ? (

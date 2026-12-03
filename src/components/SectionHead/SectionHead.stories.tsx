@@ -24,7 +24,7 @@ const Cards = ({ children, width = 720 }: { children: React.ReactNode; width?: n
 );
 
 const meta: Meta<typeof SectionHead> = {
-  title: 'Components/Layout/SectionHead',
+  title: 'Components/Layout and navigation/SectionHead',
   component: SectionHead,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -64,6 +64,7 @@ export const CardSize: Story = {
 
 /** The Not again page: suggested (action), your call (no action), library (info). */
 export const OnTheNotAgainPage: Story = {
+  tags: ['!dev'],
   render: () => (
     <Cards>
       <SectionHead
@@ -102,6 +103,7 @@ export const Narrow: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <SectionHead title="Library" number="8" words="playbooks" />,
   play: async ({ canvas }) => {
     expect(canvas.getByRole('heading', { level: 2, name: 'Library' })).toBeInTheDocument();

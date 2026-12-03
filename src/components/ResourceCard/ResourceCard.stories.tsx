@@ -80,7 +80,7 @@ const FileWindow = ({ filename = 'SKILL.md' }: { filename?: string }) => (
 );
 
 const meta: Meta<typeof ResourceCard> = {
-  title: 'Components/Layout/ResourceCard',
+  title: 'Components/Layout and navigation/ResourceCard',
   component: ResourceCard,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -178,6 +178,7 @@ export const LongDescription: Story = {
  * in the dark card.
  */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxWidth: 360 }}>
       <ResourceCard

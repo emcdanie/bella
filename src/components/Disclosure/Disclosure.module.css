@@ -1,6 +1,10 @@
 /* Disclosure (Atlas v4, 2026-10-03, decided). Tokens only. A hairline between sections, a 44px header row
  * that is the whole target, the title in ink, the summary quieter, a chevron
- * that turns on open. Focus is the shared ring. */
+ * that turns on open. Focus is the shared ring.
+ * One header look (2 Dec 2026): the states are the side menu's group row (TreeItem group, NavItem), in every look:
+ * hover nav-list/hover-background on a border/radius/md row padded 12 at the sides, open the turned chevron with no
+ * fill, so the only blue inside an open section is the picked row (nav-list/current-background, ListRow selected).
+ * The hairline and flush rows let that padding hang into the gutter, so the title stays on the content edge. */
 
 .disclosure {
   border-block-start: var(--border-width-1) solid var(--color-border-default);
@@ -20,7 +24,9 @@
   gap: var(--spacing-12);
   min-height: var(--spacing-44);
   box-sizing: border-box;
-  padding: var(--spacing-8) 0;
+  margin-inline: calc(var(--spacing-12) * -1);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--border-radius-md);
   cursor: pointer;
   list-style: none;
   color: var(--color-content-default);
@@ -33,9 +39,8 @@
   display: none;
 }
 
-.summary:hover .title {
-  text-decoration: underline;
-  text-underline-offset: var(--spacing-4);
+.summary:hover {
+  background: var(--nav-list-hover-background);
 }
 
 .summary:focus-visible {
@@ -65,8 +70,25 @@
   transition: transform var(--motion-duration-150) var(--motion-easing-standard);
 }
 
-.title + .chevron {
+.title + .chevron,
+.text + .chevron {
   margin-inline-start: auto;
+}
+
+/* title with its one line under it (description) */
+.text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-inline-size: 0;
+}
+
+.description {
+  color: var(--color-content-subtle);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-400);
+  line-height: var(--typography-line-height-px-24);
 }
 
 .disclosure[open] > .summary .chevron {
@@ -90,9 +112,9 @@
 }
 
 /* outlined (CHIP right panel, her yes 26 Nov 2026; the 19 Nov chat and terminal mock): each section its own
-   outline (border/strong, 3:1 or more on surface), a 48 header in one line, the title 16 semibold, the open
-   header background/brand-subtle-hover with a line under it, hover background/brand-subtle, the ring round the
-   whole section. Existing tokens only. */
+   outline (border/strong, 3:1 or more on surface), a 48 header in one line, the title 16 semibold, a line under the
+   open header, the ring round the whole section. Hover and open are the shared header states above (2 Dec 2026: the
+   open header's light blue wash went, it matched the picked row so you could not tell what you chose). */
 .outlined,
 .outlined:first-child {
   position: relative;
@@ -106,7 +128,9 @@
 .outlined > .summary {
   gap: var(--spacing-8);
   min-height: var(--spacing-48);
+  margin-inline: 0;
   padding: 0 var(--spacing-12);
+  border-radius: 0;
   white-space: nowrap;
 }
 
@@ -127,16 +151,7 @@
   gap: var(--spacing-4);
 }
 
-.outlined > .summary:hover {
-  background: var(--color-background-brand-subtle);
-}
-
-.outlined > .summary:hover .title {
-  text-decoration: none;
-}
-
 .outlined[open] > .summary {
-  background: var(--color-background-brand-subtle-hover);
   border-block-end: var(--border-width-1) solid var(--color-border-strong);
 }
 

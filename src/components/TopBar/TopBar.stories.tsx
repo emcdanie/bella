@@ -17,7 +17,8 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.['top-bar']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof TopBar> = {
-  title: 'Components/Layout/TopBar',
+  title: 'Patterns/CHIP app/TopBar',
+  tags: ['!autodocs'],
   component: TopBar,
   parameters: {
     layout: 'fullscreen',
@@ -55,6 +56,7 @@ const Bar = (props: React.ComponentProps<typeof TopBar>) => (
 
 /** "CHIP › Work" on the left; search beside the bell on the right, over the page ground, in the toolbar theme (the visual audit shoots every theme). */
 export const Default: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ background: 'var(--color-background-default)', paddingBlockEnd: 'var(--spacing-24)' }}>
       <Bar {...args} />
@@ -64,6 +66,7 @@ export const Default: Story = {
 
 /** Show place off: the right group alone, still at the right edge. */
 export const NoPlace: Story = {
+  tags: ['!dev'],
   args: { showPlace: false },
   render: Default.render,
 };
@@ -71,6 +74,7 @@ export const NoPlace: Story = {
 /** Behavior: 56 tall (CHIP, 23 Nov, was 68); Place is a breadcrumb nav with the current page marked; search is a search landmark
  * on the right, beside the bell, no wider than 420; Tab runs parent, search, bell; 44 targets. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: (args) => <Bar {...args} />,
   play: async ({ canvasElement, step }) => {
     const c = within(canvasElement);

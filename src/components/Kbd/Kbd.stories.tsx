@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const kbdContract = (componentContract as any).component?.kbd?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Kbd> = {
-  title: 'Components/Data/Kbd',
+  title: 'Components/Content/Kbd',
   component: Kbd,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -68,6 +68,7 @@ export const Legend: Story = {
 
 /** Not a control: no role, no tab stop. A label replaces symbol glyphs in the tree. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <p style={{ margin: 0 }}>
       Press <Kbd keys={['⌘', 'K']} label="Command K" /> or <Kbd keys={['Esc']} />.

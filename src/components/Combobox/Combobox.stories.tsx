@@ -78,6 +78,7 @@ export const Open: Story = {
 
 /** Behavioral suite: the ARIA combobox pattern. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Harness />,
   play: async ({ canvas, step }) => {
     const box = canvas.getByRole('combobox', { name: 'Ask OBI or jump to' });

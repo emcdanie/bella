@@ -10,20 +10,8 @@ import ScaledFrame from '../ScaledFrame/ScaledFrame';
 import { LiveSpecimen } from '../../patterns/fixtures';
 import Card from './Card';
 import Button from '../Button/Button';
-import cardCssRaw from './Card.module.css?raw';
-import componentContract from '../../../tokens/contracts.json';
-import { ComponentDocsPage } from '../../docs/DocBlocks';
-
-/* Tokens consumed: extracted live from the committed stylesheet, so the
- * docs list cannot drift from the code. */
-const consumedTokens = Array.from(
-  new Set(
-    (cardCssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length))
-  )
-)
-  .sort();
-
-const cardContract = (componentContract as any).component?.card?.$extensions?.bella ?? {};
+import cardSpec from '../../../specs/components/Card.spec.yaml?raw';
+import { SpecDocsPage } from '../../docs/DocBlocks';
 
 /* A self-contained SVG cover (data URI) so the media stories need no network
  * and no binary fixtures, ochre-to-ink, the brand's own colours. */
@@ -92,20 +80,15 @@ function Body({ children }: { children: React.ReactNode }) {
  * comes from the CardProps TSDoc, and controls are curated: token-valued
  * props offer token choices, wiring/slot props stay out of the panel. */
 const meta: Meta<typeof Card> = {
-  title: 'Components/Layout/Card',
+  title: 'Components/Layout and navigation/Card',
   component: Card,
   parameters: {
-    docs: { page: ComponentDocsPage },
-    /* a11y notes come from the component contract in tokens/contracts.json;
-       the docs page renders whatever is committed there */
-    bellaDocs: {
-      tokens: consumedTokens,
-      a11y: cardContract.a11y,
-    },
+    docs: { page: SpecDocsPage, toc: { headingSelector: 'h2' } },
+    bellaDocs: { spec: cardSpec },
   },
   argTypes: {
-    accent: { control: false },
-    mediaScrim: { control: false },
+    accent: { table: { disable: true } },
+    mediaScrim: { table: { disable: true } },
     variant: { control: 'inline-radio' },
     href: { control: 'text' },
     ariaLabel: { control: 'text' },
@@ -145,7 +128,7 @@ export const Default: Story = {
   ),
 };
 
-/** Whole card is one link: the only kind of card that lifts (2px plus
+/** Whole card is one link: the only kind of card that lifts (a small lift plus
  * shadow.hover) on hover and focus, with a visible focus ring. */
 export const InteractiveLink: Story = {
   render: (args) => (
@@ -253,6 +236,7 @@ export const Cover: Story = {
  * The one recorded exception to theme-aware surfaces; light-on-dark is
  * legitimate; a fixed-dark variant does not exist. */
 export const Peek: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ maxWidth: 420 }}>
       <Card {...args} variant="peek">
@@ -312,6 +296,7 @@ function BehaviorHarness() {
 
 /** Behavioral suite from src/testing/behavioral.ts: keyboard, focus, states. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <BehaviorHarness />,
   play: async ({ canvas, step }) => {
     const card = canvas.getByRole('button', { name: 'Activatable card' });
@@ -334,7 +319,7 @@ export const Behavior: Story = {
   },
 };
 
-/** Figma "Show footer" (_Card footer, 19 Nov 2026): footer text left, a small
+/** Figma "Show footer" (_Card footer): footer text left, a small
  * secondary action right, pinned to the bottom, so a row of cards lines up. */
 export const WithFooter: StoryObj<typeof Card> = {
   render: () => (
@@ -352,6 +337,7 @@ export const WithFooter: StoryObj<typeof Card> = {
 /** Stretched (21 Nov publish, Card Body fills and centres; rule 15): in a row of cards that share a
  * height, the shorter card's content sits in its middle, and a footer stays pinned to the bottom. */
 export const Stretched: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(calc(var(--spacing-80) * 3), 1fr))', gap: 'var(--spacing-24)', padding: 'var(--spacing-24)', alignItems: 'stretch' }}>
       <Card>

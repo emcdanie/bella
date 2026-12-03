@@ -31,7 +31,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof TreeItem> = {
-  title: 'Components/Layout/TreeItem',
+  title: 'Components/Layout and navigation/TreeItem',
   component: TreeItem,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -142,6 +142,7 @@ export const ProjectTree: Story = {
 
 /** group and item, the older kinds: chevron, bold label, count; needs work as the attention StatusDot. */
 export const GroupAndItem: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <TreeItem kind="group" label="Data" count={4} open needsWork />
@@ -154,6 +155,7 @@ export const GroupAndItem: Story = {
 
 /** Behavior: current and expanded are in the tree, statuses are spoken, rows are 44. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 232, display: 'grid' }}>
       <TreeItem kind="folder" label="CHIP" open current />
@@ -179,6 +181,7 @@ export const Behavior: Story = {
 /** A branch name that wraps (batch 4, published 22 Nov; rule 20): the Status square and the tree tick stay on
  * the first line, the spine runs down the whole row, and a one-line branch is still 44 tall. */
 export const WrappedBranch: Story = {
+  tags: ['!dev'],
   render: () => (
     <Themed>
       <TreeItem kind="branch" label="main" status="passed" />

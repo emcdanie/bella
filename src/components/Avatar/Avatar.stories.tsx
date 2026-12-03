@@ -13,7 +13,7 @@ const consumedTokens = Array.from(
 const avatarContract = (componentContract as any).component?.avatar?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Avatar> = {
-  title: 'Components/Data/Avatar',
+  title: 'Components/Content/Avatar',
   component: Avatar,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -136,6 +136,7 @@ export const WithName: Story = {
  * says the person and not two stray letters.
  */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Avatar name="Elleta McDaniel" size="lg" ring />,
   play: async ({ canvas, step }) => {
     const el = canvas.getByRole('img', { name: 'Elleta McDaniel' });

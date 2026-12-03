@@ -8,17 +8,21 @@ import { join } from 'node:path';
  * GitHub Pages) leave them out: they would publish a dead panel, and its
  * third-party chrome is not BELLA content for audit:quality to judge. */
 const isDev = !process.argv.includes('build');
+/* Sidebar preview (2 Dec 2026): pages the plan removes or merges away are left
+ * out of the build here, files kept. Story UI (src/stories) is out in dev too.
+ * Stories-file pages are hidden with tags instead ('!dev', '!autodocs'). */
+const HIDDEN_MDX = ['Identity', 'Changelog', 'Governance', 'Favicon'];
 const srcDirs = readdirSync(join(process.cwd(), 'src'), { withFileTypes: true })
-  .filter((d) => d.isDirectory() && (isDev || d.name !== 'stories'))
+  .filter((d) => d.isDirectory() && d.name !== 'stories')
   .map((d) => d.name);
 
 const config: StorybookConfig = {
-  stories: srcDirs.flatMap((d) => [`../src/${d}/**/*.mdx`, `../src/${d}/**/*.stories.@(ts|tsx)`]),
+  stories: srcDirs.flatMap((d) => [`../src/${d}/**/!(${HIDDEN_MDX.join('|')}).mdx`, `../src/${d}/**/*.stories.@(ts|tsx)`]),
   /* CHIP's own Storybook (templates and pages, locked to Chip), composed into
    * this sidebar under "CHIP" when running locally: `npm run storybook` in the
-   * CHIP repo serves it on :6122 (Elleta, 19 Nov 2026). Never in the built,
+   * CHIP repo serves it on :6131 (19 Nov 2026). Never in the built,
    * public Storybook, which cannot reach a local server. */
-  ...(isDev ? { refs: { chip: { title: 'CHIP', url: process.env.CHIP_STORYBOOK_URL ?? 'http://localhost:6122' } } } : {}),
+  ...(isDev ? { refs: { chip: { title: 'CHIP (its own Storybook)', url: process.env.CHIP_STORYBOOK_URL ?? 'http://localhost:6131' } } } : {}),
   /* addon-mcp serves an MCP endpoint at /mcp in dev mode (agent access;
      see the Agent access note on the Welcome docs page) */
   addons: [

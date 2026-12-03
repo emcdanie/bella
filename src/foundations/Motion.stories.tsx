@@ -8,6 +8,7 @@ import styles from './Motion.module.css';
 
 const meta: Meta = {
   title: 'Foundations/Motion',
+  parameters: { docs: { description: { component: 'Merge pending: EasingCurve moves onto this page. Its page is hidden in this preview.' } } },
 };
 export default meta;
 

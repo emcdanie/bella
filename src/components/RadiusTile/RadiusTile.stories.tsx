@@ -9,6 +9,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof RadiusTile> = {
   title: 'Components/Data/RadiusTile',
+  tags: ['!autodocs'],
   component: RadiusTile,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -19,6 +20,7 @@ const RADII = ['0', '4', '8', '12', '16', '20', '24', 'round'] as const;
 
 /** The radius ramp, as on CHIP Foundations · Shape and space: each tile's corner is its token. */
 export const Ramp: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-8)', padding: 'var(--spacing-24)', background: 'var(--color-background-surface)' }}>
       {RADII.map((r) => (

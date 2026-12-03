@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import IconRail from './IconRail';
 import NavItem from '../NavItem/NavItem';
-import BrandWordmark from '../BrandWordmark/BrandWordmark';
+import BrandMark from '../BrandMark/BrandMark';
 import cssRaw from './IconRail.module.css?raw';
 import componentContract from '../../../tokens/contracts.json';
 import { ComponentDocsPage } from '../../docs/DocBlocks';
@@ -16,7 +16,8 @@ const contract = (componentContract as any).component?.['icon-rail']?.$extension
 
 
 const meta: Meta<typeof IconRail> = {
-  title: 'Components/Layout/IconRail',
+  title: 'Patterns/CHIP app/IconRail',
+  tags: ['!autodocs'],
   component: IconRail,
   parameters: {
     layout: 'fullscreen',
@@ -44,6 +45,7 @@ const Places = () => (
 /** The rail in the template's 72 column (story frame only). One rail, one
  * "Main" landmark; the theme toolbar picks the theme (audit:visual shoots all four). */
 export const Default: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 72, blockSize: 640, background: 'var(--color-background-default)' }}>
       <IconRail end={<NavItem iconOnly label="Settings" icon="Settings" />}>
@@ -55,6 +57,7 @@ export const Default: Story = {
 
 /** Behavior: one navigation landmark, the CHIP mark named once, every place named by its label. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 72, blockSize: 640 }}>
       <IconRail end={<NavItem iconOnly label="Settings" icon="Settings" />}>
@@ -71,13 +74,13 @@ export const Behavior: Story = {
   },
 };
 
-/** logo (CHIP, 24 Nov 2026): the whole CHIP logotype at the top, in the rail's width less 8 a side, where CHIP's rule
- * is the logotype, never the mark alone. Still one CHIP image, named once. */
-export const WithLogotype: Story = {
+/** logo: the app passes its own mark at the top, in the rail's width less 8 a side. Still one CHIP image, named once. */
+export const WithLogo: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ inlineSize: 72, blockSize: 640, background: 'var(--color-background-default)' }}>
       <IconRail
-        logo={<span style={{ display: 'block', inlineSize: 'calc(var(--spacing-48) + var(--spacing-8))' }}><BrandWordmark word="CHIP" variant="logotype" size="full-bleed" /></span>}
+        logo={<BrandMark product="chip" size={56} />}
         end={<NavItem iconOnly label="Settings" icon="Settings" />}
       >
         <Places />
@@ -88,6 +91,6 @@ export const WithLogotype: Story = {
     expect(canvas.getByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     const logo = canvasElement.querySelector('[data-bella-component="icon-rail"] > span') as HTMLElement;
     expect(Math.round(logo.getBoundingClientRect().width)).toBeLessThanOrEqual(72);
-    expect(canvasElement.querySelectorAll('[data-bella-logotype]')).toHaveLength(1);
+    expect(canvas.getAllByRole('img', { name: 'CHIP' })).toHaveLength(1);
   },
 };

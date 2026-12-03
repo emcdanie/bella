@@ -28,7 +28,7 @@ const Frame = ({ children, w = '32rem' }: { children: React.ReactNode; w?: strin
 );
 
 const meta: Meta<typeof LineChart> = {
-  title: 'Components/Data/LineChart',
+  title: 'Components/Charts/LineChart',
   component: LineChart,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: {
@@ -85,6 +85,7 @@ export const Tones: Story = {
 
 /** The scale starts at zero by default; auto fits the data and prints why. */
 export const Baseline: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', padding: 'var(--spacing-16)' }}>
       <Frame><LineChart points={score} label="From zero" unit="%" /></Frame>
@@ -120,6 +121,7 @@ export const Compact: Story = {
 
 /** Arrow keys move the scrubber, Home and End jump, Escape clears; the words are spoken through a live region. */
 export const Keyboard: Story = {
+  tags: ['!dev'],
   args: { defaultSelectedIndex: null },
   play: async ({ canvasElement }) => {
     const slider = canvasElement.querySelector('[role="slider"]') as HTMLElement;
@@ -142,6 +144,7 @@ export const Keyboard: Story = {
 
 /** Controlled: the caller holds the index; pointer and keys report through onSelectedIndexChange. */
 export const Controlled: Story = {
+  tags: ['!dev'],
   render: () => {
     const [i, setI] = useState<number | null>(1);
     return (
@@ -161,6 +164,7 @@ export const Controlled: Story = {
 
 /** The change is against the previous point, or against a number you give (a target). */
 export const AgainstReference: Story = {
+  tags: ['!dev'],
   args: { points: [{ label: 'Mon', value: 40 }, { label: 'Tue', value: 54 }, { label: 'Wed', value: 54 }], defaultSelectedIndex: 1, onSelectedIndexChange: fn() },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('[data-testid="line-chart-callout"]')).toHaveTextContent('+35%');
@@ -196,6 +200,7 @@ export const NotEnoughData: Story = {
 
 /** draw: the line draws left to right, the area fades in (map 900ms, pick 250ms). */
 export const DrawIn: Story = {
+  tags: ['!dev'],
   args: { draw: 'map' },
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector('[data-bella-component="line-chart"]') as HTMLElement;
@@ -207,6 +212,7 @@ export const DrawIn: Story = {
 };
 
 export const DrawPick: Story = {
+  tags: ['!dev'],
   args: { draw: 'pick' },
   play: async ({ canvasElement }) => {
     const line = canvasElement.querySelector('path[class*="line"]') as SVGElement;
@@ -216,6 +222,7 @@ export const DrawPick: Story = {
 
 /** Reduced motion: static, fully drawn; the scrubber and pill still work. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   args: { draw: 'map' },
   play: async ({ canvasElement }) => {
@@ -244,6 +251,7 @@ const filesOnly = [
 
 /** Points placed by x on a shared time scale (xRange), with a dashed target line; the summary and table caption say the target. */
 export const OnATimeScaleWithATarget: Story = {
+  tags: ['!dev'],
   name: 'On a time scale with a target',
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)', gridTemplateColumns: 'repeat(auto-fit, minmax(18rem, 1fr))', padding: 'var(--spacing-16)' }}>

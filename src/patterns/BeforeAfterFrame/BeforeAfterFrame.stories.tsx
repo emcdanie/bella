@@ -5,7 +5,8 @@ import BeforeAfterFrame from './BeforeAfterFrame';
 import { filterCaption, filterStudy } from '../fixtures';
 
 const meta: Meta<typeof BeforeAfterFrame> = {
-  title: 'Patterns/BeforeAfterFrame',
+  title: 'Patterns/Portfolio site/BeforeAfterFrame',
+  tags: ['!autodocs'],
   component: BeforeAfterFrame,
   args: { states: filterStudy, label: 'Filters study: screen state', caption: filterCaption, fit: 'auto' },
   argTypes: { states: { control: false }, caption: { control: 'text' }, fit: { control: 'inline-radio' } },
@@ -28,6 +29,7 @@ async function expectMarkersUnclipped(root: HTMLElement) {
 /** Auto (the default): the whole screen fits while the frame is wide; on a
  * phone it keeps a legible width in a scrolling 16:10 window with a cue. */
 export const Auto: Story = {
+  tags: ['!dev'],
   play: ({ canvasElement }) => expectSharpImages(canvasElement),
 };
 
@@ -35,6 +37,7 @@ export const Auto: Story = {
  * the very edge (1.5% and 98.5%) still draw whole; the notes carry the
  * meaning. */
 export const Fit: Story = {
+  tags: ['!dev'],
   args: { fit: 'fit' },
   play: async ({ canvas, canvasElement, step }) => {
     await step('before: sharp, markers whole', async () => {
@@ -53,6 +56,7 @@ export const Fit: Story = {
  * window, with a cue. While it scrolls, the window is a focusable region,
  * so the keyboard can scroll it. */
 export const Scroll: Story = {
+  tags: ['!dev'],
   args: { fit: 'scroll' },
   /* the recreated screens are light-only captures; at scroll size they fill
      most of the frame in dark mode: content, not a surface leak */
@@ -61,6 +65,7 @@ export const Scroll: Story = {
 
 /** A third state: the tabs take up to three. */
 export const ThreeStates: Story = {
+  tags: ['!dev'],
   args: {
     states: [
       ...filterStudy,

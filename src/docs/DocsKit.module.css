@@ -1,0 +1,141 @@
+/* Docs Kit "Do / Don't" section, a React copy of the Figma Docs Kit card
+ * (Button doc page, measured at 1x from figma-dodont.png, 2 Dec 2026).
+ * Tokens only. What each value copies:
+ * Section: white surface, border/default edge, card corner (20), 32 in.
+ * Title 28/40 Lexend, the one line 4 under it in content/subtle, the stage 24 below.
+ * Stage: background/default, border/default edge, corner 12, 48 in, a 1px
+ * border/subtle grid line every 24. Pairs: two columns, 16 apart.
+ * Card: surface, border/default edge, corner 12; the picture 32 in, parts
+ * 12 apart; a 4 rule in border/utility/success or error across the card;
+ * then the mark (16/24 semibold, content/utility/success or error), 4 above
+ * the caption (16/24, content/default), 12 in on top, 16 at the sides and bottom.
+ * Narrower than Figma's 1280 frame (Figma has no phone frame for it): the pairs
+ * stack to one column, and below 560 the padding steps down (section 16,
+ * stage 8, picture 12) so the widest label still fits at 320. */
+
+.section {
+  container-type: inline-size;
+  margin: var(--spacing-32) 0;
+}
+
+.panel {
+  box-sizing: border-box;
+  padding: var(--spacing-16);
+  background: var(--color-background-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-card);
+  font-family: var(--typography-font-family-lexend); /* Storybook pages are Lexend in every theme (one type family, 2 Dec 2026) */
+}
+
+.title,
+:global(#storybook-docs .sbdocs-content) .title {
+  margin: 0;
+  font-family: var(--typography-font-family-lexend);
+  /* the docs page sets every h2 to the display size with !important; this one is the Docs Kit section title */
+  font-size: var(--typography-font-size-28) !important;
+  font-weight: var(--typography-font-weight-400); /* regular, as the Figma section title */
+  line-height: var(--typography-line-height-px-40);
+  letter-spacing: var(--typography-letter-spacing-0);
+  color: var(--color-content-default);
+}
+
+.intro {
+  margin: var(--spacing-4) 0 0;
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  color: var(--color-content-subtle);
+}
+
+.stage {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-16);
+  margin-top: var(--spacing-24);
+  padding: var(--spacing-8);
+  background-color: var(--color-background-default);
+  background-image:
+    linear-gradient(to right, var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1)),
+    linear-gradient(to bottom, var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1));
+  background-size: var(--spacing-24) var(--spacing-24);
+  background-position: calc(var(--spacing-24) - var(--border-width-1)) calc(var(--spacing-24) - var(--border-width-1));
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-12);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--color-background-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-12);
+}
+
+.picture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  white-space: nowrap; /* a label never breaks; parts wrap to a new line instead */
+}
+
+/* Figma's padding once there is room */
+@container (min-width: 560px) {
+  .panel,
+  .picture {
+    padding: var(--spacing-32);
+  }
+
+  .stage {
+    padding: var(--spacing-48);
+  }
+}
+
+/* two columns once each card has room for its widest picture (two buttons side by side) */
+@container (min-width: 880px) {
+  .stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rule {
+  block-size: var(--border-width-4);
+}
+
+.do .rule {
+  background: var(--color-border-utility-success);
+}
+
+.dont .rule {
+  background: var(--color-border-utility-error);
+}
+
+.words {
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-16);
+}
+
+.mark {
+  margin: 0;
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--typography-line-height-px-24);
+}
+
+.do .mark {
+  color: var(--color-content-utility-success);
+}
+
+.dont .mark {
+  color: var(--color-content-utility-error);
+}
+
+.caption {
+  margin: var(--spacing-4) 0 0;
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  color: var(--color-content-default);
+}

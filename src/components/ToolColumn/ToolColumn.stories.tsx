@@ -99,6 +99,7 @@ export const ZoomSteps: Story = {
 
 /** One tab stop; the arrow keys, Home and End move focus between the tools (roving tabindex). */
 export const RovingFocus: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement, step }) => {
     const tb = bar(canvasElement);
     const buttons = Array.from(tb.querySelectorAll('button'));
@@ -168,6 +169,7 @@ export const Tooltips: Story = {
 
 /** The readout can be left out. */
 export const NoReadout: Story = {
+  tags: ['!dev'],
   args: { showZoom: false },
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('[role="status"]')).toBeNull();
@@ -187,6 +189,7 @@ export const ViewOnly: Story = {
 /** A stage that shows one part (CHIP Components, right panel, 26 Nov 2026): zoom in, the readout, zoom out and fit (1 Dec:
  *  the readout inside the column, as the mock), then light or dark and mark up; no compare, since there is no second pane. */
 export const StageTools: Story = {
+  tags: ['!dev'],
   args: { tools: 'stage', defaultZoom: 200 },
   play: async ({ canvasElement }) => {
     const names = Array.from(canvasElement.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'));

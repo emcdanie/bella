@@ -101,6 +101,7 @@ function FilterRowHarness() {
 
 /** Behavioral suite: keyboard, focus, aria-pressed flips, touch target. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <FilterRowHarness />,
   play: async ({ canvas, step }) => {
     const chip = canvas.getByRole('button', { name: 'Systems' });

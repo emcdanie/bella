@@ -3,22 +3,24 @@ import Icon, { type IconName } from '../Icon/Icon';
 import styles from './Button.module.css';
 
 export interface ButtonProps {
+  // History: tertiary in BELLA themes follows Figma Button 26:320; Chip tertiary is picked E (22 Nov 2026);
+  // the neutral tier is retired, so there is no fourth tier.
   /**
-   * Tier. `"primary"` is the flat ink plate, no shadow, never lifts;
-   * render at most ONE per view. `"secondary"` is the flat accent outline.
-   * `"tertiary"` is the text tier: no plate. BELLA themes: an ink label, hover lays a fill under it (Figma 26:320). Chip (her pick E, 22 Nov): dark brand blue text only, and hover, pressed and focus lay a pale blue wash under it and underline the label in blue.
-   * The neutral tier is retired; there is no fourth tier.
+   * Tier. `"primary"` is the filled plate for the one main action in a view; it never lifts.
+   * `"secondary"` is the outline. `"tertiary"` is text only, with no plate: hover lays a fill
+   * under it, and in Chip the text is blue with a pale blue wash and underline on hover, press and focus.
    */
   variant?: 'primary' | 'secondary' | 'tertiary';
   /**
-   * Outline shape. `"default"` is border/radius/lg every tier shares (8 in Chip, the pill in BELLA);
-   * `"pill"` rounds the ends fully (e.g. a nav call to action).
+   * Outline shape. `"default"` is the corner every tier shares (border/radius/lg);
+   * `"pill"` rounds the ends fully, for example a nav call to action.
    */
   shape?: 'default' | 'pill';
+  // Figma Button 26:320.
   /**
-   * `"sm"` is a 32 plate with 12px sides (Figma Button 26:320) for dense
-   * rows and tool bars. The label stays 16px and the 44px tap area stays,
-   * extended invisibly around the plate. With `iconOnly` it is a 32 square.
+   * `"sm"` is a smaller plate for dense rows and tool bars. The label keeps its
+   * size and the tap area stays, extended invisibly around the plate.
+   * With `iconOnly` it is a square.
    */
   size?: 'default' | 'md' | 'sm';
   /** Figma "Label". The words on the button; `children` still works and wins when both are set. */
@@ -29,9 +31,9 @@ export interface ButtonProps {
   showIcon?: boolean;
   /** Figma "Leading icon". Puts the icon before the label instead of after it. */
   leadingIcon?: boolean;
+  // Figma Button 26:320.
   /**
-   * A 44 square (32 at sm) holding one Icon, corner border/radius/lg, ring
-   * following the corner (Figma Button 26:320).
+   * A square holding one Icon, its corner and focus ring following border/radius/lg.
    * Needs `ariaLabel`, and a Tooltip with the same words.
    */
   iconOnly?: boolean;
@@ -70,7 +72,7 @@ export interface ButtonProps {
 
 /**
  * Buttons with real hierarchy: two colour treatments, three tiers, one
- * primary per view. Labels are DM Sans 16px, sentence case, never Unique. One job per
+ * primary per view. Labels are in the theme's body face, sentence case, never Unique. One job per
  * state: hover and focus-visible roll the label, active presses the
  * primary down a little; a button never lifts on hover (lift is for cards).
  */

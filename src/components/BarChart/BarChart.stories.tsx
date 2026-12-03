@@ -52,7 +52,7 @@ const Surface = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof BarChart> = {
-  title: 'Components/Data/BarChart',
+  title: 'Components/Charts/BarChart',
   component: BarChart,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -183,6 +183,7 @@ export const Scrub: Story = {
 
 /** Pointer scrubbing: moving over the plot picks the nearest bar (the whole plot is the target, not the 18-wide bar). */
 export const PointerScrub: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const card = root(canvasElement);
     const area = card.querySelector('[class*="area"]') as HTMLElement;
@@ -219,6 +220,7 @@ export const TableView: Story = {
 
 /** The way to the table for everyone: a button under the chart swaps chart and table. */
 export const ShowTableControl: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const card = root(canvasElement);
     await userEvent.click(Array.from(card.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Show table'))!);
@@ -285,6 +287,7 @@ const ReducedFrame = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <ReducedFrame>
       <Surface>
@@ -303,6 +306,7 @@ export const ReducedMotion: Story = {
 
 /** With motion on, bars grow from the base. */
 export const GrowsFromTheBase: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement }) => {
     const card = root(canvasElement);
     const bar = card.querySelector('[data-bar]') as HTMLElement;
@@ -313,6 +317,7 @@ export const GrowsFromTheBase: Story = {
 
 /** 320 wide: a long unit goes under the number, nothing runs past the card (23 Nov). */
 export const NarrowNumberRow: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <div style={{ inlineSize: '20rem', maxInlineSize: '100%', padding: 'var(--spacing-16)', background: 'var(--color-background-subtle)' }}>
       <BarChart {...args} unit="Commits this half hour" />
@@ -330,6 +335,7 @@ export const NarrowNumberRow: Story = {
 
 /** axisUnit prints what the axis counts once; an empty slot never prints a number over it. */
 export const AxisUnitAndEmptySlot: Story = {
+  tags: ['!dev'],
   args: { axisUnit: 'Runs per half hour', slots: [...DAY.slice(0, 14), { label: '15:15', range: '15:15-15:30', passed: 0, failed: 0 }] },
   render: (args) => (
     <Surface>
@@ -348,6 +354,7 @@ export const AxisUnitAndEmptySlot: Story = {
 
 /** calloutText: the callout says what the caller words from the data. */
 export const CalloutFromData: Story = {
+  tags: ['!dev'],
   args: { calloutText: (s: BarChartSlot) => `${s.passed + s.failed} runs · ${s.failed} failed · ${s.passed} passed` },
   render: (args) => (
     <Surface>
@@ -365,6 +372,7 @@ export const CalloutFromData: Story = {
 
 /** onSlotSelect: slots with failures are buttons (click, Enter, Space) with a spoken action; the others stay plain. */
 export const SlotsWithFailuresOpen: Story = {
+  tags: ['!dev'],
   args: { onSlotSelect: fn() },
   render: (args) => (
     <Surface>

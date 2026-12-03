@@ -30,7 +30,7 @@ const Surface = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof ProgressRing> = {
-  title: 'Components/Data/ProgressRing',
+  title: 'Components/Status and progress/ProgressRing',
   component: ProgressRing,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -59,6 +59,7 @@ const STATES = ['running', 'done', 'waiting', 'failed'] as const;
 
 /** The Figma set: four states in sm (20) and md (36). */
 export const FigmaSet: Story = {
+  tags: ['!dev'],
   render: () => (
     <Surface>
       {(['sm', 'md'] as const).map((size) => (
@@ -162,6 +163,7 @@ const ReducedFrame = ({ children }: { children: React.ReactNode }) => {
 };
 
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   render: () => (
     <ReducedFrame>
       <Surface>

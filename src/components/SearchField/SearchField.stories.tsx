@@ -67,6 +67,7 @@ export const Fill: Story = {
 
 /** Behavior: a searchbox named by its placeholder, ⌘K focuses it, 44 tall. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <SearchField />,
   play: async ({ canvas, step }) => {
     const box = canvas.getByRole('searchbox', { name: 'Search' });

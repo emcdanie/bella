@@ -98,6 +98,7 @@ function FormHarness() {
 /** Behavioral suite: real label wiring, honest error semantics, focus
  * ring, touch target. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <FormHarness />,
   play: async ({ canvas, step }) => {
     const field = canvas.getByLabelText(/name/i) as HTMLInputElement;
@@ -325,6 +326,7 @@ export const Suggestion: Story = {
 /** labelPosition=inline (Figma Input 149:135, 21 Nov publish): label, field and hint on one line,
  * 8 apart, all centred on the 44 field; the error takes the hint's place. */
 export const LabelInline: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-24)', maxInlineSize: 'calc(var(--spacing-80) * 9)' }}>
       <Input label="Email" labelPosition="inline" value="" placeholder="you@studio.com" hint="We reply within two days." onChange={() => {}} />

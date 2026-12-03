@@ -4,6 +4,7 @@ import ProcessSteps from './ProcessSteps';
 
 const meta: Meta<typeof ProcessSteps> = {
   title: 'Patterns/Diagrams/ProcessSteps',
+  tags: ['!autodocs'],
   component: ProcessSteps,
   args: {
     label: 'How I work, in five steps',
@@ -21,10 +22,11 @@ export default meta;
 type Story = StoryObj<typeof ProcessSteps>;
 
 /** Five steps: a row once the container is 768px wide, stacked below. */
-export const FiveSteps: Story = {};
+export const FiveSteps: Story = { tags: ['!dev'] };
 
 /** Three steps: the columns follow the count. */
 export const ThreeSteps: Story = {
+  tags: ['!dev'],
   args: {
     label: 'Three steps',
     steps: [
@@ -36,6 +38,7 @@ export const ThreeSteps: Story = {
 };
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvas, canvasElement, step }) => {
     await step('an ordered, labelled list with real step headings', async () => {
       const list = canvas.getByRole('list', { name: /five steps/i });

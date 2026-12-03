@@ -15,11 +15,11 @@ const consumedTokens = Array.from(
 const contract = (componentContract as any).component?.leader?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Leader> = {
-  title: 'Components/Layout/Leader',
+  title: 'Patterns/Annotating a picture/Leader',
   component: Leader,
   parameters: {
     docs: { page: ComponentDocsPage },
-    bellaDocs: { tokens: consumedTokens, a11y: contract.a11y },
+    bellaDocs: { mergePointer: 'Merge pending: PinLabel moves onto this page. Its page is hidden in this preview.', tokens: consumedTokens, a11y: contract.a11y },
   },
   argTypes: {
     variant: { control: 'inline-radio' },
@@ -124,6 +124,7 @@ const ReducedFrame = ({ children }: { children: React.ReactNode }) => {
 
 /** Reduced motion: drawn at once, no reveal. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <ReducedFrame>
       <div style={{ position: 'relative', display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: 'var(--spacing-64)', paddingBlock: 'var(--spacing-32)' }}>

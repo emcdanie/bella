@@ -8,6 +8,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 
 const meta: Meta<typeof TypeSpecimen> = {
   title: 'Components/Data/TypeSpecimen',
+  tags: ['!autodocs'],
   component: TypeSpecimen,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -16,6 +17,7 @@ type Story = StoryObj<typeof TypeSpecimen>;
 
 /** The whole ramp, as on CHIP Foundations (the 368 card Figma draws). */
 export const Ramp: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-24)', maxInlineSize: '20rem', padding: 'var(--spacing-24)', background: 'var(--color-background-surface)' }}>
       <TypeSpecimen size="display-page" sizeLabel="44 to 60px" />

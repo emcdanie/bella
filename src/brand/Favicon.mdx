@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { PageIntro, DoDont, TokenChip } from '../docs/DocBlocks';
+import { PageIntro, DoDont } from '../docs/DocBlocks';
 import { AssetGrid, AssetTile } from '../docs/BrandBlocks';
 import faviconSvg from '../assets/brand/favicon/favicon.svg';
 import favicon32 from '../assets/brand/favicon/favicon-32.png';
@@ -11,22 +11,17 @@ import ico from '../assets/brand/favicon/favicon.ico';
 <Meta title="Brand/Favicon" />
 
 <PageIntro title="Favicon">
-  The wordmark's E, cut through with the pattern, on a cream rounded square.
-  A 1px <TokenChip token="color.brand.ochre-deep" /> edge keeps it from
-  melting into light tabs.
+  The stacked BELLA mark, used as drawn. One file feeds the tab, the app icons
+  and the Marks page, so they never drift apart.
 </PageIntro>
 
 ## The files
 
-One generator, one fixed seed (189), so the pattern never changes between
-builds. The seed was picked by measurement, not by eye:
-`scripts/score-favicon-seeds.mjs` renders seeds 1 to 200 at 32px and keeps
-the one with no cream and mostly ochre, blue or pink under every bar and the
-stem (the middle bar counts double). `npm run build` writes the SVG (and the gate checks it has not
+`npm run build` copies the mark to the SVG (and the gate checks it has not
 drifted); `npm run build:favicons` rasterises the PNGs and packs the ICO.
 
 <AssetGrid>
-  <AssetTile src={faviconSvg} alt="Favicon, the pattern E on cream" ground="light" label="favicon.svg" height={96} download="favicon.svg" />
+  <AssetTile src={faviconSvg} alt="Favicon, the stacked BELLA mark" ground="light" label="favicon.svg" height={96} download="favicon.svg" />
   <AssetTile src={icon512} alt="Favicon at 512px" ground="panel" label="icon-512.png" height={128} download="icon-512.png" format="PNG" />
   <AssetTile src={touch} alt="Apple touch icon at 180px" ground="light" label="apple-touch-icon.png (180)" height={96} download="apple-touch-icon.png" format="PNG" />
   <AssetTile src={favicon32} alt="Favicon at 32px" ground="light" label="favicon-32.png" height={32} download="favicon-32.png" format="PNG" />
@@ -50,12 +45,10 @@ drifted); `npm run build:favicons` rasterises the PNGs and packs the ICO.
 <DoDont
   doItems={[
     'Regenerate with the script; never edit the files by hand',
-    'Keep the seed fixed at 7',
     'Ship the SVG and the ICO together: older browsers take the ICO',
   ]}
   dontItems={[
-    "Don't drop the ochre-deep edge: without it the square melts into light tabs",
-    "Don't swap the letter or the ground colour",
-    "Don't reroll the favicon pattern",
+    "Don't redraw the mark for the tab",
+    "Don't swap the ground colour",
   ]}
 />

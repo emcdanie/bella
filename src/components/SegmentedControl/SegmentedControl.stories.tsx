@@ -88,6 +88,7 @@ function SwitcherHarness() {
 /** Behavioral suite: Tab between segments, Enter/Space select, the
  * selection lives in aria-current, focus ring, touch target. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <SwitcherHarness />,
   play: async ({ canvas, step }) => {
     const cards = canvas.getByRole('button', { name: 'Cards' });

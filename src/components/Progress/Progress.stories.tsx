@@ -3,16 +3,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import Button from '../Button/Button';
 import Progress, { TargetMark } from './Progress';
-import cssRaw from './Progress.module.css?raw';
-import componentContract from '../../../tokens/contracts.json';
-import { ComponentDocsPage } from '../../docs/DocBlocks';
+import progressSpec from '../../../specs/components/Progress.spec.yaml?raw';
+import { SpecDocsPage } from '../../docs/DocBlocks';
 import reduceMotion from '../shared/reduceMotion';
 
-const consumedTokens = Array.from(
-  new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))
-).sort();
-
-const contract = (componentContract as any).component?.progress?.$extensions?.bella ?? {};
 
 /** One surface; dark comes from the token modes, never a variant. The theme
  * toolbar picks the theme (audit:visual shoots all four). */
@@ -33,11 +27,11 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof Progress> = {
-  title: 'Components/Data/Progress',
+  title: 'Components/Status and progress/Progress',
   component: Progress,
   parameters: {
-    docs: { page: ComponentDocsPage },
-    bellaDocs: { tokens: consumedTokens, a11y: contract.a11y },
+    docs: { page: SpecDocsPage, toc: { headingSelector: 'h2' } },
+    bellaDocs: { spec: progressSpec },
   },
   argTypes: {
     shape: { control: 'inline-radio' },
@@ -110,6 +104,7 @@ export const TargetLegend: Story = {
 
 /** A progressbar with its amount; not a control. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Progress label="Coverage" value="60%" fill={60} />,
   play: async ({ canvas, step }) => {
     await step('progressbar with value and name', async () => {
@@ -139,6 +134,7 @@ function NewAmountDemo() {
  * to 93, and on the bar the stretch gained shows once as a light band that fades (a loss is a dashed
  * outline). Nothing moves on first paint. Reduced motion: the new amount at once, no band. */
 export const NewAmount: Story = {
+  tags: ['!dev'],
   render: () => <NewAmountDemo />,
   play: async ({ canvasElement, canvas, step }) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -227,6 +223,7 @@ export const Callout: Story = {
 /** Reduced motion (matchMedia mocked to "reduce"): the end state at once, no draw-in, no slide; the
  * callout still shows. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   render: () => (
     <Themed>
@@ -248,6 +245,7 @@ export const ReducedMotion: Story = {
 
 /** A bar in parts (23 Nov): each a share of the track with what it is; the target as a thin tick with no tag. */
 export const PartsAndTick: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-24)', maxInlineSize: '24rem' }}>
       <Progress label="Gaps" value="20 parts" showLabel parts={[{ value: 60, label: 'specified, not in code', tone: 'attention' }, { value: 40, label: 'not in BELLA yet', tone: 'info' }]} />

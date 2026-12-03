@@ -7,7 +7,7 @@ import { ComponentDocsPage } from '../../docs/DocBlocks';
 const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) ?? []).map((m) => m.slice('var('.length)))).sort();
 
 const meta: Meta<typeof DeckBar> = {
-  title: 'Components/Layout/DeckBar',
+  title: 'Patterns/Presentations/DeckBar',
   component: DeckBar,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens } },
 };
@@ -48,6 +48,7 @@ export const NotesOpen: Story = {
 
 /** Behavior: Next and Back call their handlers; the first slide's Back is disabled. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => {
     const [n, setN] = React.useState(1);
     return (

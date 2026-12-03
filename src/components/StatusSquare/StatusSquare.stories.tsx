@@ -38,7 +38,7 @@ const Themed = ({ children }: { children: React.ReactNode }) => (
 );
 
 const meta: Meta<typeof StatusSquare> = {
-  title: 'Components/Data/StatusSquare',
+  title: 'Components/Status and progress/StatusSquare',
   component: StatusSquare,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -72,6 +72,7 @@ export const AllStatuses: Story = {
 
 /** The status is the accessible name. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <StatusSquare status="waiting" />,
   play: async ({ canvas, step }) => {
     await step('named image, not a control', async () => {

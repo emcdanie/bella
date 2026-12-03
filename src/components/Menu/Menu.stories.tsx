@@ -75,6 +75,7 @@ function Opener() {
 }
 
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Opener />,
   play: async ({ canvas, step }) => {
     const trigger = canvas.getByRole('button', { name: 'More actions' });

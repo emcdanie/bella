@@ -23,7 +23,7 @@ const items = [
 ];
 
 const meta: Meta<typeof SectionNav> = {
-  title: 'Components/Layout/SectionNav',
+  title: 'Components/Layout and navigation/SectionNav',
   component: SectionNav,
   parameters: {
     docs: { page: ComponentDocsPage },

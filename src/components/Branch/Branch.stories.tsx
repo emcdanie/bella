@@ -18,7 +18,8 @@ const Frame = ({ children, h = 160 }: { children: React.ReactNode; h?: number })
 );
 
 const meta: Meta<typeof Branch> = {
-  title: 'Components/Data/Branch',
+  title: 'Patterns/CHIP app/Branch',
+  tags: ['!autodocs'],
   component: Branch,
   parameters: { docs: { page: ComponentDocsPage }, bellaDocs: { tokens: consumedTokens, a11y: contract.a11y } },
   argTypes: {
@@ -41,10 +42,11 @@ const meta: Meta<typeof Branch> = {
 export default meta;
 type Story = StoryObj<typeof Branch>;
 
-export const Playground: Story = {};
+export const Playground: Story = { tags: ['!dev'] };
 
 /** Five brand colours by name; the colour names a stage only. */
 export const Hues: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       {(['pink', 'navy', 'ochre', 'stone', 'blue'] as const).map((hue) => (
@@ -62,6 +64,7 @@ export const Hues: Story = {
 
 /** regular is 3 wide, thin is 2; both round-capped. */
 export const Weights: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       <Frame h={72}><Branch from={{ x: 16, y: 12 }} to={{ x: 300, y: 60 }} /></Frame>
@@ -78,6 +81,7 @@ export const Weights: Story = {
 
 /** It runs up, or leftwards, when the end is above or left of the start. */
 export const Flips: Story = {
+  tags: ['!dev'],
   render: () => (
     <Frame>
       <Branch hue="navy" from={{ x: 16, y: 136 }} to={{ x: 150, y: 24 }} />
@@ -96,6 +100,7 @@ export const Flips: Story = {
 
 /** draw: map is 900ms and pick 250ms, start to end, ease-out. */
 export const DrawIn: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ display: 'grid', gap: 'var(--spacing-16)' }}>
       <Frame h={72}><Branch draw="map" from={{ x: 16, y: 12 }} to={{ x: 300, y: 60 }} /></Frame>
@@ -114,6 +119,7 @@ export const DrawIn: Story = {
 
 /** travel: one soft highlight along the branch, then it rests. */
 export const Travel: Story = {
+  tags: ['!dev'],
   render: () => (
     <Frame>
       <Branch draw="pick" travel from={{ x: 16, y: 24 }} to={{ x: 300, y: 136 }} />
@@ -128,6 +134,7 @@ export const Travel: Story = {
 
 /** Reduced motion: fully drawn, nothing travels. */
 export const ReducedMotion: Story = {
+  tags: ['!dev'],
   beforeEach: reduceMotion,
   render: () => (
     <Frame>

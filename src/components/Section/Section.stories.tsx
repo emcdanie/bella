@@ -12,7 +12,7 @@ const consumedTokens = Array.from(new Set((cssRaw.match(/var\((--[a-z0-9-]+)/g) 
 const contract = (componentContract as any).component?.section?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof Section> = {
-  title: 'Components/Layout/Section',
+  title: 'Components/Layout and navigation/Section',
   component: Section,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -52,7 +52,7 @@ export const Stack: Story = {
       </Section>
       <Section id="failures" heading="Open failures">
         <Card>
-          <p style={{ margin: 0 }}>BrandWordmark: no story.</p>
+          <p style={{ margin: 0 }}>BrandMark: no story.</p>
         </Card>
       </Section>
     </div>
@@ -61,6 +61,7 @@ export const Stack: Story = {
 
 /** Behavioral suite: a section named by its h2, the h2 at the section floor, the anchor id on the section. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   play: async ({ canvasElement, canvas, step }) => {
     const section = canvasElement.querySelector('section') as HTMLElement;
     await step('a region named by its heading', async () => {

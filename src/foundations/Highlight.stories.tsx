@@ -13,6 +13,7 @@ import styles from './Highlight.module.css';
 
 const meta: Meta = {
   title: 'Foundations/Highlight',
+  tags: ['!autodocs'],
 };
 export default meta;
 type Story = StoryObj;
@@ -22,6 +23,7 @@ const STATES = ['rest', 'hover', 'focus', 'pinned'] as const;
 /** The four states, side by side: a phrase and its picture target. Hover,
  * focus and pinned look the same on purpose: one lit state. */
 export const States: Story = {
+  tags: ['!dev'],
   render: () => (
     <div className={styles.row}>
       {STATES.map((s) => (
@@ -88,6 +90,7 @@ function Live() {
 
 /** Live: the phrase drives the target. Pin toggles with aria-pressed. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <Live />,
   play: async ({ canvas, step }) => {
     const phrase = canvas.getByRole('button', { name: 'the target' });

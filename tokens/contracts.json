@@ -1402,108 +1402,6 @@
         }
       }
     },
-    "brand-wordmark": {
-      "$extensions": {
-        "bella": {
-          "name": "BrandWordmark",
-          "category": "Brand",
-          "description": "The ELLETA / BELLA wordmark (brand refresh, 2026-09-22): custom E, L, T, A, B stroke glyphs at the locked settings (weight 12, width 58, height 130, tracking 16, soft corners; the E, A and B bars on one low line), filled with the seeded brand pattern and a grain, or in plain ink. CHIP also has a logotype (drawn 8 Nov 2026): the blue chip with its ink C and HIP written by the chip's right wall in one ink line, with a pink signal that runs the circuit once and rests as the full stop; still under reduced motion.",
-          "variants": [
-            "pattern",
-            "ink",
-            "mark",
-            "logotype"
-          ],
-          "states": [
-            "default"
-          ],
-          "props": [
-            "word",
-            "variant",
-            "size",
-            "seed",
-            "onReroll",
-            "className"
-          ],
-          "usage": [
-            "The site nav (size nav, 40px tall)",
-            "The footer sign-off (size full-bleed)",
-            "The BELLA name on its own pages"
-          ],
-          "dont": [
-            "Never below 32px tall",
-            "Never recolour the pattern: it only comes from color.pattern.*",
-            "Never as body type or a heading: it is a mark, not a typeface",
-            "Never animate it"
-          ],
-          "a11y": "role=img with the word as its accessible name; the pattern layers are aria-hidden. The ink variant is text-primary (AAA). Static: nothing moves, so reduced motion needs no change.",
-          "restState": {
-            "description": "Entirely static.",
-            "atRest": [
-              "the letters"
-            ],
-            "triggered": [],
-            "invariants": [
-              {
-                "layer": "static",
-                "property": "transform",
-                "expect": "none"
-              },
-              {
-                "layer": "static",
-                "property": "animation-name",
-                "expect": "none"
-              }
-            ]
-          }
-        }
-      }
-    },
-    "pattern-field": {
-      "$extensions": {
-        "bella": {
-          "name": "PatternField",
-          "category": "Brand",
-          "description": "The brand pattern as a hero background (brand refresh, 2026-09-22): greyscale at about 7% (inverted grey at about 6% in dark) with a radial fade. Replaces the dot grid.",
-          "variants": [],
-          "states": [
-            "default"
-          ],
-          "props": [
-            "seed",
-            "className"
-          ],
-          "usage": [
-            "Behind a page opening or hero, first child of a position: relative container"
-          ],
-          "dont": [
-            "Never behind body text at more than its token opacity",
-            "Never in colour: the colour pattern belongs to the wordmark",
-            "Never interactive"
-          ],
-          "a11y": "Decorative: aria-hidden, focusable=false, pointer-events none. At 7% greyscale it does not reduce text contrast measurably; axe checks the text over it.",
-          "restState": {
-            "description": "Entirely static.",
-            "atRest": [
-              "the field"
-            ],
-            "triggered": [],
-            "invariants": [
-              {
-                "layer": "static",
-                "property": "transform",
-                "expect": "none"
-              },
-              {
-                "layer": "static",
-                "property": "animation-name",
-                "expect": "none"
-              }
-            ]
-          }
-        }
-      }
-    },
     "callout": {
       "$extensions": {
         "bella": {
@@ -2201,7 +2099,7 @@
           "name": "Disclosure",
           "category": "Layout",
           "rendersAs": "a native details with its summary",
-          "description": "One open/close section (Atlas v4, 2026-10-03: a stack of open/close sections so a card fits the screen). The header row is the whole 44px target and carries a short summary, so a closed section still says something.",
+          "description": "One open/close section (Atlas v4, 2026-10-03: a stack of open/close sections so a card fits the screen). The header row is the whole 44px target and carries a short summary, so a closed section still says something. One header look in every variant (2 Dec 2026): the side menu's group row, hover its hover wash, open the turned chevron with no fill, so the only blue in an open section is the picked row.",
           "variants": [],
           "states": [
             "default",
@@ -2212,6 +2110,7 @@
           "props": [
             "title",
             "summary",
+            "description",
             "defaultOpen",
             "open",
             "onToggle",
@@ -2225,14 +2124,15 @@
           "usage": [
             "Facts, Checks, Tokens and Notes on the Atlas Facts card",
             "Any long card that should fit the screen closed",
-            "CHIP's right panel on System > Components (outlined): one line per section, several open at once"
+            "CHIP's right panel on System > Components (outlined): one line per section, several open at once",
+            "CHIP's Quality panel: accessibility facts and scorecard rows, one open at a time, each with its one line (description)"
           ],
           "dont": [
             "Do not use it for navigation or to switch views: that is Tabs or SegmentedControl",
             "Do not hide the one thing people came for: keep the main section open by default",
             "Do not nest a disclosure inside another"
           ],
-          "a11y": "Verified 2026-10-03: native details/summary, so the expanded state is announced and Enter or Space toggles it. The header row is at least 44px; title AAA and summary AA on panel in light, warm and dark; the hairline is a divider only; focus is the shared ring; the chevron does not turn under reduced motion. Outlined (26 Nov 2026): the outline is border/strong, 5.2:1 on surface in Chip light and 6.4:1 in Chip dark (3:1 non-text); the open header's label is 12.3:1 light and 7.1:1 dark on its light blue; the focus ring goes round the whole section; the header is 48 tall; the pop-out action is a separate 44 Button beside the toggle, never inside it. No divider above the first section of a group.",
+          "a11y": "Verified 2026-10-03: native details/summary, so the expanded state is announced and Enter or Space toggles it. The header row is at least 44px; title AAA and summary AA on panel in light, warm and dark; the hairline is a divider only; focus is the shared ring; the chevron does not turn under reduced motion. Outlined (26 Nov 2026): the outline is border/strong, 5.2:1 on surface in Chip light and 6.4:1 in Chip dark (3:1 non-text); the focus ring goes round the whole section; the header is 48 tall; the pop-out action is a separate 44 Button beside the toggle, never inside it. No divider above the first section of a group.",
           "restState": {
             "description": "Closed: a hairline, the title, the summary and a chevron pointing down.",
             "atRest": [
@@ -3673,7 +3573,7 @@
       "$extensions": {
         "bella": {
           "name": "IconRail",
-          "a11y": "Drafted 2026-11-26 from the .tsx, CSS and tokens. A nav landmark named by label (default 'Main'; the SideMenu also defaults to 'Main', so two on one page need different labels). It holds the CHIP mark or the app's logo (BrandWordmark's own name), the NavItem children and an optional end item; the rail adds no role to them. Not a tab stop and no keys of its own: Tab goes to the NavItems inside it in source order, the end item last. The rail draws no text. Its ground is background/surface and its 1px right edge is border/default drawn as an inset shadow, a divider that no control depends on. Text and marks on that ground are NavItem's: content/default 10.99:1 worst and icons content/subtle 7.54:1 worst on the card. The width is layout/rail/width (72), so a NavItem's 44 square fits; the rail is not a target itself. Ratios taken with the maths in scripts/contrast-pairs.mjs, sizes from the CSS; no browser or screen reader checked any of this.",
+          "a11y": "Drafted 2026-11-26 from the .tsx, CSS and tokens. A nav landmark named by label (default 'Main'; the SideMenu also defaults to 'Main', so two on one page need different labels). It holds the CHIP mark or the app's logo (BrandMark's own name), the NavItem children and an optional end item; the rail adds no role to them. Not a tab stop and no keys of its own: Tab goes to the NavItems inside it in source order, the end item last. The rail draws no text. Its ground is background/surface and its 1px right edge is border/default drawn as an inset shadow, a divider that no control depends on. Text and marks on that ground are NavItem's: content/default 10.99:1 worst and icons content/subtle 7.54:1 worst on the card. The width is layout/rail/width (72), so a NavItem's 44 square fits; the rail is not a target itself. Ratios taken with the maths in scripts/contrast-pairs.mjs, sizes from the CSS; no browser or screen reader checked any of this.",
           "category": "Layout",
           "description": "The places, as NavItem iconOnly: Home, Projects, Not again, Team, System map. */ children?: ReactNode; /** The item pinned to the bottom (Settings, as NavItem iconOnly). */ end?: ReactNode; /** Accessible name for the navigation landmark. */ label?: string; /** Extra classes on the rail. */ className?: string; style?: CSSProperties; } /** The app's first column (Figma \"Icon rail\", read 19 Nov 2026; no Figma props). The CHIP mark once, at the top (the only place it appears), the places under it, and the end item at the bottom. The rail fills the height and width its layout gives it; it sets neither.",
           "states": [

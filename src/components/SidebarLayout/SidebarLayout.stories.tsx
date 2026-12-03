@@ -34,7 +34,7 @@ const body = (
 );
 
 const meta: Meta<typeof SidebarLayout> = {
-  title: 'Components/Layout/SidebarLayout',
+  title: 'Components/Layout and navigation/SidebarLayout',
   component: SidebarLayout,
   parameters: {
     docs: { page: ComponentDocsPage },
@@ -69,6 +69,7 @@ export const Narrow: Story = {
 
 /** Behavioral suite: named landmarks in source order, the rail beside the content when wide, stacked when narrow. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   args: { ...WithRail.args },
   render: (args) => (
     <div>

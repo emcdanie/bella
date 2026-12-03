@@ -59,7 +59,9 @@ const withBellaTheme: Decorator = (Story, context) => {
         padding: 'var(--spacing-32)',
         background: 'var(--color-background-default)',
         color: 'var(--color-content-default)',
-        fontFamily: 'var(--typography-font-family-dm-sans)',
+        /* docs pages read in one family (CHIP's Lexend); the story view keeps the face its
+           baselines were drawn with */
+        fontFamily: context.viewMode === 'docs' ? 'var(--typography-font-family-lexend)' : 'var(--typography-font-family-dm-sans)',
         fontSize: 'var(--typography-body-default-font-size)',
         lineHeight: 'var(--typography-line-height-150)',
         letterSpacing: 'var(--typography-letter-spacing-0)',
@@ -78,15 +80,19 @@ const preview: Preview = {
         title: 'Theme',
         icon: 'mirror',
         items: [
-          { value: 'bella-light', title: 'BELLA light' },
-          { value: 'bella-dark', title: 'BELLA dark' },
+          /* CHIP's styling is BELLA's default; the bella modes are her site theme (2 Dec 2026).
+             The mode names stay until the rename lands in Figma. */
           { value: 'chip-light', title: 'Chip light' },
           { value: 'chip-dark', title: 'Chip dark' },
+          { value: 'bella-light', title: 'Site light' },
+          { value: 'bella-dark', title: 'Site dark' },
         ],
         dynamicTitle: true,
       },
     },
   },
+  /* Chip light becomes the default once its two moved checks are reviewed (BoardLane FullLane
+     snapshot, Button TertiaryBlueFocus play run in Chip); until then stories start in bella-light. */
   initialGlobals: {
     theme: 'bella-light',
   },
@@ -100,32 +106,37 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
-          'Welcome',
-          'Identity',
-          'Getting Started',
-          'Governance',
-          ['Overview', 'The Gate', 'Contribution & Tiers'],
-          'Changelog',
-          'Brand',
-          ['Wordmark', 'Pattern', 'Favicon', 'Logo'],
+          'Start here',
+          ['Welcome', 'Getting started'],
           'Foundations',
-          ['Tokens', 'Accessibility', 'Colors', 'Typography', 'Spacing & Radius', 'Responsiveness', 'Elevation', 'Motion', 'Icons'],
+          ['Tokens', 'Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Motion', 'Icons', 'Logo and marks', 'Responsiveness', 'Accessibility'],
           'Components',
-          // by type, as the BellaComponents Figma library groups its pages
-          // (decided 19 Nov 2026); A to Z in each
+          // by the job a part does (sidebar preview, 2 Dec 2026)
           [
             'Actions',
-            ['ActionChip', 'Button', 'FilterChip', 'Link', 'SegmentedControl', 'Tabs', 'ToolColumn', 'Tooltip'],
+            ['Button', 'ActionChip', 'FilterChip', 'Link', 'Menu', 'SegmentedControl', 'Tabs', 'Tooltip', 'ToolColumn'],
             'Inputs',
-            ['Combobox', 'Input', 'SearchField', 'Select', 'Slider'],
-            'Data',
-            ['Avatar', 'AvatarStack', 'BarChart', 'Branch', 'BranchGroup', 'ChatBubble', 'ChatThread', 'CodeBlock', 'DataTable', 'Icon', 'IconWell', 'Kbd', 'LineChart', 'ListRow', 'MapLabel', 'MapLeaf', 'MapLine', 'MapNode', 'Progress', 'ProgressRing', 'Stat', 'StatCard', 'StatusDot', 'StatusPill', 'StatusSquare', 'Step', 'Tag', 'Trailing', 'TypingDots'],
-            'Layout',
-            ['Card', 'ClientSwitcher', 'Columns', 'Disclosure', 'Drawer', 'EmptyState', 'Eyebrow', 'FloatingPanel', 'Heading', 'IconRail', 'Leader', 'NavItem', 'NavList', 'Notification', 'PageHeader', 'PageOutline', 'Pin', 'ProjectPanel', 'ResourceCard', 'ScaledFrame', 'Section', 'SectionHead', 'SectionHeader', 'SectionNav', 'SideMenu', 'SidebarLayout', 'TextStack', 'TopBar', 'TreeItem'],
+            ['Input', 'Select', 'Combobox', 'SearchField', 'Slider'],
+            'Content',
+            ['Avatar', 'AvatarStack', 'IconWell', 'Kbd', 'Marker', 'Tag', 'Trailing', 'CodeBlock', 'ListRow', 'DataTable', 'ChatBubble', 'ChatThread', 'TypingDots'],
+            'Status and progress',
+            ['StatusDot', 'StatusPill', 'StatusSquare', 'Stat', 'StatCard', 'Progress', 'ProgressRing', 'Step'],
+            'Charts',
+            ['BarChart', 'LineChart', 'Sparkline', 'GapChart', 'ShareBars'],
+            'Feedback',
+            ['Notification', 'Toast', 'EmptyState'],
+            'Layout and navigation',
+            ['Card', 'Columns', 'Disclosure', 'Drawer', 'FloatingPanel', 'Heading', 'Eyebrow', 'TextStack', 'Section', 'SectionHead', 'SectionHeader', 'PageHeader', 'PageOutline', 'SectionNav', 'SidebarLayout', 'NavItem', 'NavList', 'TreeItem', 'ResourceCard'],
           ],
           'Patterns',
-          'Pages',
-          'Testing',
+          [
+            'Annotating a picture',
+            ['Stage', 'Pin', 'Leader', 'SizeTag', 'AnatomyHighlight', 'PartRow', 'ScaledFrame', 'TourStep'],
+            'Presentations',
+            ['DeckBar', 'Slide', 'TitleSlide', 'VideoPlayer'],
+          ],
+          'Contributing',
+          ['How BELLA changes', 'The gate'],
         ],
       },
     },

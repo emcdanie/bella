@@ -30,7 +30,7 @@ export interface SideMenuProps {
   label?: string;
   /** Switcher name, the plain Client switcher ("BELLA ⌄"). */
   client?: string;
-  /** The client's own logo in the switcher, in place of the visible name (CHIP, 23 Nov 2026), e.g. BrandWordmark word="BELLA". `client` stays the accessible name. */
+  /** The client's own logo in the switcher, in place of the visible name (CHIP, 23 Nov 2026), e.g. BrandMark product="bella". `client` stays the accessible name. */
   clientLogo?: ReactNode;
   /** Opens the client list. */
   onClientClick?: () => void;

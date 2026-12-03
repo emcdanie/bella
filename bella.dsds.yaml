@@ -9727,152 +9727,6 @@ entries:
               property: animation-name
               expect: none
   - kind: component
-    id: brand-wordmark
-    name: BrandWordmark
-    description: "The ELLETA / BELLA wordmark (brand refresh, 2026-09-22): custom E, L, T, A, B stroke glyphs at the locked settings (weight 12, width 58, height 130, tracking 16, soft corners; the E, A and B bars on one low line), filled with the seeded brand pattern and a grain, or in plain ink. CHIP also has a logotype (drawn 8 Nov 2026): the blue chip with its ink C and HIP written by the chip's right wall in one ink line, with a pink signal that runs the circuit once and rests as the full stop; still under reduced motion."
-    metadata:
-      origin:
-        method: extracted
-        author: machine-assisted
-        note: Extracted from the BELLA contract in tokens/contracts.json and the component’s own TSDoc. Not hand-written for this document.
-      reviewed:
-        - by: human:elleta
-          note: "role=img with the word as its accessible name; the pattern layers are aria-hidden. The ink variant is text-primary (AAA). Static: nothing moves, so reduced motion needs no change."
-      tags:
-        - component
-        - brand-wordmark
-    sections:
-      - kind: guidelines
-        for: all
-        framing: when-to-use
-        title: Where it is used
-        items:
-          - level: may
-            statement: The site nav (size nav, 40px tall)
-          - level: may
-            statement: The footer sign-off (size full-bleed)
-          - level: may
-            statement: The BELLA name on its own pages
-      - kind: guidelines
-        for: all
-        title: Do not
-        items:
-          - level: must-not
-            statement: Never below 32px tall
-          - level: must-not
-            statement: "Never recolour the pattern: it only comes from color.pattern.*"
-          - level: must-not
-            statement: "Never as body type or a heading: it is a mark, not a typeface"
-          - level: must-not
-            statement: Never animate it
-      - kind: definitions
-        for: all
-        title: At rest
-        description: Entirely static.
-        context: anatomy
-        items:
-          - term: the letters
-            definition: "Trigger: rest. Paints at rest."
-    refs:
-      - href: ./src/components/BrandWordmark/BrandWordmark.stories.tsx
-        rel: storybook
-        role: CSF story source
-    sourceFiles:
-      - platform: react
-        file: ./src/components/BrandWordmark/BrandWordmark.tsx
-    specs:
-      - href: ./tokens/contracts.json
-        rel: contract
-        role: BELLA component contract ($extensions.bella)
-        note: Checked against the exported Props interface by scripts/contract-parity.mjs.
-    $extensions:
-      design.bella:
-        context: "BELLA contract facts DSDS has no typed field for: the runtime state list (no per-state description exists to satisfy a trait’s required `description`), and the machine-checked rest-state invariants."
-        states:
-          - default
-        restState:
-          description: Entirely static.
-          atRest:
-            - the letters
-          triggered: []
-          invariants:
-            - layer: static
-              property: transform
-              expect: none
-            - layer: static
-              property: animation-name
-              expect: none
-  - kind: component
-    id: pattern-field
-    name: PatternField
-    description: "The brand pattern as a hero background (brand refresh, 2026-09-22): greyscale at about 7% (inverted grey at about 6% in dark) with a radial fade. Replaces the dot grid."
-    metadata:
-      origin:
-        method: extracted
-        author: machine-assisted
-        note: Extracted from the BELLA contract in tokens/contracts.json and the component’s own TSDoc. Not hand-written for this document.
-      reviewed:
-        - by: human:elleta
-          note: "Decorative: aria-hidden, focusable=false, pointer-events none. At 7% greyscale it does not reduce text contrast measurably; axe checks the text over it."
-      tags:
-        - component
-        - pattern-field
-    sections:
-      - kind: guidelines
-        for: all
-        framing: when-to-use
-        title: Where it is used
-        items:
-          - level: may
-            statement: "Behind a page opening or hero, first child of a position: relative container"
-      - kind: guidelines
-        for: all
-        title: Do not
-        items:
-          - level: must-not
-            statement: Never behind body text at more than its token opacity
-          - level: must-not
-            statement: "Never in colour: the colour pattern belongs to the wordmark"
-          - level: must-not
-            statement: Never interactive
-      - kind: definitions
-        for: all
-        title: At rest
-        description: Entirely static.
-        context: anatomy
-        items:
-          - term: the field
-            definition: "Trigger: rest. Paints at rest."
-    refs:
-      - href: ./src/components/PatternField/PatternField.stories.tsx
-        rel: storybook
-        role: CSF story source
-    sourceFiles:
-      - platform: react
-        file: ./src/components/PatternField/PatternField.tsx
-    specs:
-      - href: ./tokens/contracts.json
-        rel: contract
-        role: BELLA component contract ($extensions.bella)
-        note: Checked against the exported Props interface by scripts/contract-parity.mjs.
-    $extensions:
-      design.bella:
-        context: "BELLA contract facts DSDS has no typed field for: the runtime state list (no per-state description exists to satisfy a trait’s required `description`), and the machine-checked rest-state invariants."
-        states:
-          - default
-        restState:
-          description: Entirely static.
-          atRest:
-            - the field
-          triggered: []
-          invariants:
-            - layer: static
-              property: transform
-              expect: none
-            - layer: static
-              property: animation-name
-              expect: none
-  - kind: component
     id: tabs
     name: Tabs
     description: Switch between panels that share one place on the page (CHIP components, 2026-10-03). W3C APG tabs with automatic activation; each tab owns a panel. Optional run state per tab, drawn as a dot and spoken as text.
@@ -10615,7 +10469,7 @@ entries:
   - kind: component
     id: disclosure
     name: Disclosure
-    description: "One open/close section (Atlas v4, 2026-10-03: a stack of open/close sections so a card fits the screen). The header row is the whole 44px target and carries a short summary, so a closed section still says something."
+    description: "One open/close section (Atlas v4, 2026-10-03: a stack of open/close sections so a card fits the screen). The header row is the whole 44px target and carries a short summary, so a closed section still says something. One header look in every variant (2 Dec 2026): the side menu's group row, hover its hover wash, open the turned chevron with no fill, so the only blue in an open section is the picked row."
     metadata:
       origin:
         method: extracted
@@ -10624,7 +10478,7 @@ entries:
       reviewed:
         - date: "2026-10-03"
           by: human:elleta
-          note: "native details/summary, so the expanded state is announced and Enter or Space toggles it. The header row is at least 44px; title AAA and summary AA on panel in light, warm and dark; the hairline is a divider only; focus is the shared ring; the chevron does not turn under reduced motion. Outlined (26 Nov 2026): the outline is border/strong, 5.2:1 on surface in Chip light and 6.4:1 in Chip dark (3:1 non-text); the open header's label is 12.3:1 light and 7.1:1 dark on its light blue; the focus ring goes round the whole section; the header is 48 tall; the pop-out action is a separate 44 Button beside the toggle, never inside it. No divider above the first section of a group."
+          note: "native details/summary, so the expanded state is announced and Enter or Space toggles it. The header row is at least 44px; title AAA and summary AA on panel in light, warm and dark; the hairline is a divider only; focus is the shared ring; the chevron does not turn under reduced motion. Outlined (26 Nov 2026): the outline is border/strong, 5.2:1 on surface in Chip light and 6.4:1 in Chip dark (3:1 non-text); the focus ring goes round the whole section; the header is 48 tall; the pop-out action is a separate 44 Button beside the toggle, never inside it. No divider above the first section of a group."
       tags:
         - component
         - disclosure
@@ -10640,6 +10494,8 @@ entries:
             statement: Any long card that should fit the screen closed
           - level: may
             statement: "CHIP's right panel on System > Components (outlined): one line per section, several open at once"
+          - level: may
+            statement: "CHIP's Quality panel: accessibility facts and scorecard rows, one open at a time, each with its one line (description)"
       - kind: guidelines
         for: all
         title: Do not
@@ -12599,7 +12455,7 @@ entries:
         context: "BELLA contract facts DSDS has no typed field for: the runtime state list (no per-state description exists to satisfy a trait’s required `description`), and the machine-checked rest-state invariants."
         states:
           - default
-        a11yDraft: "Drafted 2026-11-26 from the .tsx, CSS and tokens. A nav landmark named by label (default 'Main'; the SideMenu also defaults to 'Main', so two on one page need different labels). It holds the CHIP mark or the app's logo (BrandWordmark's own name), the NavItem children and an optional end item; the rail adds no role to them. Not a tab stop and no keys of its own: Tab goes to the NavItems inside it in source order, the end item last. The rail draws no text. Its ground is background/surface and its 1px right edge is border/default drawn as an inset shadow, a divider that no control depends on. Text and marks on that ground are NavItem's: content/default 10.99:1 worst and icons content/subtle 7.54:1 worst on the card. The width is layout/rail/width (72), so a NavItem's 44 square fits; the rail is not a target itself. Ratios taken with the maths in scripts/contrast-pairs.mjs, sizes from the CSS; no browser or screen reader checked any of this."
+        a11yDraft: "Drafted 2026-11-26 from the .tsx, CSS and tokens. A nav landmark named by label (default 'Main'; the SideMenu also defaults to 'Main', so two on one page need different labels). It holds the CHIP mark or the app's logo (BrandMark's own name), the NavItem children and an optional end item; the rail adds no role to them. Not a tab stop and no keys of its own: Tab goes to the NavItems inside it in source order, the end item last. The rail draws no text. Its ground is background/surface and its 1px right edge is border/default drawn as an inset shadow, a divider that no control depends on. Text and marks on that ground are NavItem's: content/default 10.99:1 worst and icons content/subtle 7.54:1 worst on the card. The width is layout/rail/width (72), so a NavItem's 44 square fits; the rail is not a target itself. Ratios taken with the maths in scripts/contrast-pairs.mjs, sizes from the CSS; no browser or screen reader checked any of this."
   - kind: component
     id: tree-item
     name: TreeItem

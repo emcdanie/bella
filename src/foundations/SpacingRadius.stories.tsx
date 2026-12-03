@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { leavesUnder, primitive, SectionTitle } from './TokenSheet';
 
 const meta: Meta = {
-  title: 'Foundations/Spacing & Radius',
+  title: 'Foundations/Spacing and radius',
+  parameters: { docs: { description: { component: 'Merge pending: SpacingStep and RadiusTile move onto this page. Their pages are hidden in this preview.' } } },
 };
 export default meta;
 

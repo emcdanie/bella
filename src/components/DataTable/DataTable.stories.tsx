@@ -15,11 +15,11 @@ const tableContract =
   (componentContract as any).component?.['data-table']?.$extensions?.bella ?? {};
 
 const meta: Meta<typeof DataTable> = {
-  title: 'Components/Data/DataTable',
+  title: 'Components/Content/DataTable',
   component: DataTable,
   parameters: {
     docs: { page: ComponentDocsPage },
-    bellaDocs: { tokens: consumedTokens, a11y: tableContract.a11y },
+    bellaDocs: { mergePointer: 'Merge pending: TableCell and TableRow move onto this page. Their pages are hidden in this preview.', tokens: consumedTokens, a11y: tableContract.a11y },
   },
 };
 export default meta;
@@ -35,9 +35,9 @@ type Row = { name: string; story: boolean; contract: string; tokens: number };
 const ROWS: Row[] = [
   { name: 'Button', story: true, contract: 'pass', tokens: 31 },
   { name: 'Card', story: true, contract: 'pass', tokens: 24 },
-  { name: 'BrandWordmark', story: false, contract: 'pass', tokens: 6 },
+  { name: 'SectionHeader', story: false, contract: 'pass', tokens: 6 },
   { name: 'Tabs', story: true, contract: 'pass', tokens: 17 },
-  { name: 'PatternField', story: false, contract: 'pass', tokens: 3 },
+  { name: 'ProgressRing', story: false, contract: 'pass', tokens: 3 },
   { name: 'Stat', story: true, contract: 'pass', tokens: 14 },
 ];
 
@@ -115,6 +115,7 @@ export const Compact: Story = {
 
 /** Compact is ignored where rows are interactive: a sortable table keeps 44px. */
 export const CompactIgnoredWhenSortable: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxWidth: 640 }}>
       <DataTable columns={COLUMNS} rows={ROWS} rowKey="name" caption="Component health" density="compact" />
@@ -137,6 +138,7 @@ export const Selectable: Story = {
 /** Behavioral suite: aria-sort follows the sort, headers are keyboard
  * buttons, numbers sort as numbers, selection is aria-pressed. */
 export const Behavior: Story = {
+  tags: ['!dev'],
   render: () => <SelectHarness testHook capped />,
   play: async ({ canvas, step }) => {
     const table = canvas.getByRole('table', { name: 'Component health' });
@@ -152,7 +154,7 @@ export const Behavior: Story = {
       sortTokens.focus();
       await userEvent.keyboard('{Enter}');
       await waitFor(() => expect(tokensHeader).toHaveAttribute('aria-sort', 'ascending'));
-      expect(firstRowName()).toBe('PatternField');
+      expect(firstRowName()).toBe('ProgressRing');
     });
 
     await step('a second press sorts descending', async () => {
@@ -231,6 +233,7 @@ const roleRows: RoleRow[] = [
  * number face. swatch picks the row's colour; swatchTheme resolves it in one theme, so the Light and Dark columns
  * each show their own mode whatever the page's theme. */
 export const SwatchColumn: Story = {
+  tags: ['!dev'],
   render: () => (
     <DataTable<RoleRow>
       caption="Colour roles"
@@ -367,6 +370,7 @@ export const OpenRowsStacked: Story = {
  *  lines, so the "Label: value" line under the name never runs into the next row. State is `stackUnder`: under the
  *  name, so "CommentThread" has the whole line. */
 export const CompactStacked: Story = {
+  tags: ['!dev'],
   render: () => (
     <div style={{ maxWidth: 288 }}>
       <DataTable
@@ -406,6 +410,7 @@ export const CompactStacked: Story = {
 
 /** The page holds the sort (a toolbar can follow it) and the first column stays put while the rest scrolls. */
 export const PageSortFrozenFirst: Story = {
+  tags: ['!dev'],
   render: () => {
     const [sort, setSort] = useState<DataTableSort | null>({ key: 'name', direction: 'ascending' });
     return (

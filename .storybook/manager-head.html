@@ -1,14 +1,26 @@
-<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-<!-- Figtree + Geist Mono for the manager chrome only. The preview iframe deliberately does
-     NOT load them: stories snapshot with the system fallback, and adding a
-     webfont there would invalidate every visual baseline.
-     Unique is retired (2026-10-08): the sidebar lockup is the SVG wordmark in theme.ts. -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap"
-/>
+<!-- Browser tab: the stacked BELLA mark (approved 24 Nov 2026). -->
+<link rel="icon" type="image/svg+xml" href="./brand/bella-icon-stacked.svg" />
+<!-- One type family in Storybook (2 Dec 2026): the manager chrome uses CHIP's
+     Lexend and Geist Mono, self-hosted from .storybook/public/fonts (the same
+     files fonts.css serves the preview: Lexend from @fontsource-variable/lexend
+     5.3.0, Geist Mono from the vercel/geist-font v1.7.2 release, both SIL OFL 1.1).
+     No font CDN. -->
+<style>
+  @font-face {
+    font-family: 'Lexend';
+    src: url('./fonts/Lexend-Variable-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('./fonts/GeistMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
 <!-- Story UI: the manager page (?path=/workspace/) reads the server port from this tag.
      Written by `story-ui init`; `story-ui update` refreshes it. -->
 <meta name="story-ui-port" content="4001">

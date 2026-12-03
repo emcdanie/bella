@@ -4,7 +4,8 @@ import CaseMeta from './CaseMeta';
 import SectionHeader from '../../components/SectionHeader/SectionHeader';
 
 const meta: Meta<typeof CaseMeta> = {
-  title: 'Patterns/CaseMeta',
+  title: 'Patterns/Portfolio site/CaseMeta',
+  tags: ['!autodocs'],
   component: CaseMeta,
   argTypes: { children: { control: false } },
 };
@@ -17,6 +18,7 @@ const p = (t: string) => <p>{t}</p>;
  * Challenge / Objectives / Actions / Milestones (the laurenbasser.site
  * structure), Results kept last. Copy: the B2B travel case. */
 export const CaseTemplate: Story = {
+  tags: ['!dev'],
   args: {
     items: [
       { label: 'Role', value: 'Lead Product Designer' },

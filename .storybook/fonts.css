@@ -1,70 +1,15 @@
-/* Brand fonts for the preview iframe, served locally — never from a CDN.
+/* Fonts for the preview iframe, served locally, never from a CDN.
  *
- * Unique: free font (license confirmed by Elleta, 2026-07-22); files carried
- * from the portfolio (ctrl-alt-design/app/fonts/unique/). The type lock uses
- * the Bold cut only; Regular ships alongside as the file pair travels.
- * Geist: official woff2 from the `geist` npm package (Vercel, v1.7.2).
- * Geist Light 300 and Geist Mono 400: official woff2 from the vercel/geist-font
- * v1.7.2 release (style unify, 2026-09-22); SIL OFL 1.1, Geist-OFL.txt beside
- * them. Light carries every heading; Mono carries eyebrows, labels, meta and
- * diagram text only.
+ * Storybook's own pages and chrome use two faces (4 Dec 2026): Lexend for
+ * text, Geist Mono for numbers and code. Unique, Geist (sans) and Figtree
+ * were removed that day; no token or part named them.
+ *
+ * Geist Mono 400: official woff2 from the vercel/geist-font v1.7.2 release;
+ * SIL OFL 1.1, Geist-OFL.txt beside it.
  *
  * Vite rewrites the relative url()s into hashed assets, so the static build
- * stays subpath-safe on GitHub Pages.
- *
- * Figtree (type lock, Elleta, 2026-10-04): headings, body, labels and buttons.
- * Variable woff2 (wght 300-900) from @fontsource-variable/figtree 5.3.0, latin
- * and latin-ext subsets; SIL OFL 1.1, Figtree-OFL.txt beside them. Geist Mono
- * stays for real code and token names only. The manager chrome loads its own copy
- * of Geist via manager-head.html and does not read this file. */
-
-@font-face {
-  font-family: 'Unique';
-  src: url('./public/fonts/Unique-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Unique';
-  src: url('./public/fonts/Unique-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('./public/fonts/Geist-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('./public/fonts/Geist-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('./public/fonts/Geist-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Geist';
-  src: url('./public/fonts/Geist-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+ * stays subpath-safe on GitHub Pages. The manager chrome loads its own copies
+ * via manager-head.html and does not read this file. */
 
 @font-face {
   font-family: 'Geist Mono';
@@ -86,31 +31,15 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: 'Figtree';
-  src: url('./public/fonts/Figtree-Variable-latin-ext.woff2') format('woff2');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
 
-@font-face {
-  font-family: 'Figtree';
-  src: url('./public/fonts/Figtree-Variable-latin.woff2') format('woff2');
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
-/* The elleta.design faces (decided 3 Nov 2026; site
- * DECISIONS §2, 16 Oct 2026): Newsreader for every heading (500, italic for
- * emphasis), DM Sans for body, labels and controls (400 and 600). Variable
- * woff2 from @fontsource-variable/newsreader and /dm-sans 5.3.0, latin and
- * latin-ext; SIL OFL 1.1, Newsreader-OFL.txt and DMSans-OFL.txt beside them.
- * Only the chip theme names these families (Elleta, 7 Nov 2026); a @font-face
- * nothing names never downloads, so BELLA's default stays Figtree and Geist. */
+/* The site theme's faces (her website, bella-light and bella-dark; site
+ * DECISIONS §2, 16 Oct 2026): Newsreader for headings, DM Sans for body.
+ * Variable woff2 from @fontsource-variable/newsreader and /dm-sans 5.3.0, latin
+ * and latin-ext; SIL OFL 1.1, Newsreader-OFL.txt and DMSans-OFL.txt beside them.
+ * Kept only so parts shown in a site theme render in its own faces; Storybook's
+ * chrome and docs never name them (4 Dec 2026). A @font-face nothing names
+ * never downloads. */
 
 @font-face {
   font-family: 'Newsreader';

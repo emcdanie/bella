@@ -1,17 +1,17 @@
-/* The docs styling kit: BELLA tokens only, both themes. Semantic tokens
- * flip with [data-theme], which the docs container mirrors onto <html>,
- * so one rule set covers both modes. Selectors are scoped to the docs
- * root; story canvases are untouched.
+/* The docs styling kit, "A, Calm" (approved 4 Dec 2026; mock:
+ * chip/docs/reference/screens/2026-12-04-storybook-mocks). BELLA tokens only,
+ * both themes. Semantic tokens flip with [data-theme], which the docs
+ * container mirrors onto <html>, so one rule set covers both modes.
+ * Selectors are scoped to the docs root; story canvases are untouched.
  *
- * Type: one family on every docs page, in every theme (2 Dec 2026): CHIP's
- * Lexend for text and headings, Geist Mono for code and numbers. DM Sans and
- * Newsreader belong to her website (the site theme) and never set
- * Storybook's own pages; the parts shown on a page still follow the theme.
- * Nothing below 16px. Colours come from the semantic ladders; white is the card. */
+ * Flat ground: the page is one ground with hairline rules; the story preview
+ * is the one raised card. Type: Lexend for text and headings, Geist Mono for
+ * code and numbers, nothing below 16. */
 
 /* The page itself: Storybook's docs theme sets one fixed face and ground;
- * the theme tokens take over here. */
+ * the theme tokens take over here. 48 in on every side, as the mock. */
 #storybook-docs .sbdocs-wrapper {
+  padding: var(--spacing-48);
   background: var(--color-background-default);
 }
 
@@ -20,34 +20,44 @@
   color: var(--color-content-body);
 }
 
-/* Heading scale from the heading contract (style unify, 2026-09-22): H1 is
- * the page tier, H2 the section tier (32px floor per AGENTS.md), both Geist
- * Light with tight tracking. H3 is a title: Geist 500, one step down. */
+/* the crumb above the title: where the part sits in the side menu */
+#storybook-docs .sbdocs-content .bella-crumb {
+  margin: 0;
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-150);
+  color: var(--color-content-subtle);
+}
+
+/* Headings: H1 40, H2 24, H3 20, all Lexend 600, no tracking.
+ * !important: addon-docs injects its own heading sizes after this sheet. */
 #storybook-docs .sbdocs-content h1 {
+  margin: var(--spacing-8) 0 0;
   font-family: var(--typography-font-family-lexend);
-  /* !important: addon-docs injects its own heading sizes after this sheet;
-     the ramp sizes must win or the hierarchy inverts */
-  font-size: var(--typography-font-size-display-page) !important;
-  font-weight: var(--typography-font-weight-500);
+  font-size: var(--typography-font-size-40) !important;
+  font-weight: var(--typography-font-weight-600);
   line-height: var(--typography-line-height-115) !important;
-  letter-spacing: var(--typography-letter-spacing-minus-2);
+  letter-spacing: 0;
   color: var(--color-content-default);
 }
 
 #storybook-docs .sbdocs-content h2 {
+  margin: var(--spacing-48) 0 var(--spacing-16);
+  padding: 0;
+  border: 0;
   font-family: var(--typography-font-family-lexend);
-  font-size: var(--typography-font-size-display-section) !important;
-  font-weight: var(--typography-font-weight-500);
-  line-height: var(--typography-line-height-115);
-  letter-spacing: var(--typography-letter-spacing-minus-1-half);
+  font-size: var(--typography-font-size-24) !important;
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--typography-line-height-130);
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--color-content-default);
 }
 
 #storybook-docs .sbdocs-content h3 {
   font-family: var(--typography-font-family-lexend);
-  font-size: var(--typography-font-size-22) !important;
-  font-weight: var(--typography-font-weight-500);
-  letter-spacing: var(--typography-letter-spacing-0);
+  font-size: var(--typography-font-size-20) !important;
+  font-weight: var(--typography-font-weight-600);
+  letter-spacing: 0;
   line-height: var(--typography-line-height-130);
   color: var(--color-content-default);
 }
@@ -63,14 +73,13 @@
 #storybook-docs .sbdocs-content li {
   font-size: var(--typography-body-default-font-size);
   line-height: var(--typography-line-height-150);
-  letter-spacing: var(--typography-letter-spacing-0);
+  letter-spacing: 0;
 }
 
 /* Inline body links are ink with an underline; hover thickens the
- * underline (brand refresh, 2026-09-22). Focus is the shared ochre ring.
- * :not(.docs-story a) keeps these off story canvases: at (1,1,1) they beat
- * component classes, which turned Button href's label into link ink on the
- * ink keycap. */
+ * underline. :not(.docs-story a) keeps these off story canvases: at (1,1,1)
+ * they beat component classes, which turned Button href's label into link ink
+ * on the ink keycap. */
 #storybook-docs .sbdocs-content a:not(.docs-story a) {
   color: var(--color-content-link);
   text-decoration: underline;
@@ -83,16 +92,20 @@
   text-decoration-thickness: var(--border-width-2);
 }
 
-#storybook-docs .sbdocs-content a:not(.docs-story a):focus-visible {
+/* Storybook's own buttons on a docs page (preview tools) name no face; Lexend */
+#storybook-docs button:not(.docs-story button) { font-family: var(--typography-font-family-lexend); }
+
+#storybook-docs :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus);
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Inline code chips: inset surface, primary ink. */
+/* Inline code: a small tag, Geist Mono */
 #storybook-docs .sbdocs-content code {
-  background: var(--color-background-subtle);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--border-radius-4);
+  padding: 0 var(--spacing-4);
+  border: 0;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-background-accent-subtle);
   color: var(--color-content-default);
   font-family: var(--typography-font-family-geist-mono);
   font-size: var(--typography-font-size-16);
@@ -109,48 +122,190 @@
 #storybook-docs .sbdocs-content blockquote {
   margin: var(--spacing-20) 0;
   padding: var(--spacing-8) var(--spacing-20);
-  border-left: 2px solid var(--color-border-strong);
+  border-left: var(--border-width-2) solid var(--color-border-strong);
   color: var(--color-content-subtle);
 }
 
-/* Docs-container tables, restyled with BELLA tokens in both themes.
- * Replaces the addon-docs default zebra gray, which reads as a foreign
- * surface on the dark ground. */
+/* ---------- the story preview: the one raised card ---------- */
+#storybook-docs .sbdocs-preview {
+  margin: var(--spacing-32) 0 0;
+  border: 0;
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  overflow: hidden;
+}
 
+/* its tool row: 56 tall, 44 targets, a hairline under it */
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) {
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  background: transparent;
+  box-shadow: none;
+}
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) { height: auto; }
+/* 56 with the hairline, as the mock's card bar */
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) > div {
+  height: auto;
+  min-height: calc(var(--spacing-44) + var(--spacing-12) - var(--border-width-1));
+  padding: 0 var(--spacing-12);
+  align-items: center;
+}
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) button {
+  width: var(--spacing-44);
+  height: var(--spacing-44);
+  border-radius: var(--border-radius-md);
+  color: var(--color-content-icon-subtle);
+}
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) button:hover { background: var(--nav-list-hover-background); }
+#storybook-docs .sbdocs-preview > div:first-child:not(.docs-story) button svg {
+  width: var(--spacing-20);
+  height: var(--spacing-20);
+}
+
+/* the stage: 48 around, the part starting on the second column */
+#storybook-docs .sbdocs-preview .docs-story > div {
+  padding: var(--spacing-16) var(--spacing-16) var(--spacing-16) calc((100% + var(--layout-gutter)) / 12 - var(--spacing-32));
+  background: transparent;
+}
+#storybook-docs .sbdocs-preview [data-testid="bella-stage"] { background: transparent !important; }
+
+/* Show code and Copy code: 44 tall text buttons, the label on the content edge */
+#storybook-docs .sbdocs-preview-actions,
+#storybook-docs .sbdocs-preview-actions > div {
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  gap: var(--spacing-8);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#storybook-docs .sbdocs-preview-actions > div { margin: 0 0 0 calc(-1 * var(--spacing-12)); }
+#storybook-docs .sbdocs-preview-actions button {
+  height: var(--spacing-44);
+  padding: 0 var(--spacing-12);
+  gap: var(--spacing-8);
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background: transparent;
+  color: var(--color-content-default);
+  font-family: var(--typography-font-family-lexend);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-500);
+}
+#storybook-docs .sbdocs-preview-actions button:hover { background: var(--nav-list-hover-background); }
+#storybook-docs .sbdocs-preview-actions button svg {
+  width: var(--spacing-20);
+  height: var(--spacing-20);
+  color: var(--color-content-icon-subtle);
+}
+
+/* ---------- tables: flat rows on the page ground ---------- */
 #storybook-docs .sbdocs-content table {
   width: 100%;
+  margin: 0;
+  border: 0;
   border-collapse: collapse;
-  background: var(--color-background-surface);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--border-radius-12);
-  overflow: hidden;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #storybook-docs .sbdocs-content table th,
 #storybook-docs .sbdocs-content table td {
-  padding: var(--spacing-8) var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-12) var(--spacing-16) 0;
   border: 0;
-  border-bottom: 1px solid var(--color-border-subtle);
-  color: var(--color-content-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
   background: transparent;
-  font-size: var(--typography-font-size-18);
+  color: var(--color-content-body);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-150);
   text-align: left;
+  vertical-align: top;
 }
 
 #storybook-docs .sbdocs-content table thead th {
+  padding-top: var(--spacing-12);
+  padding-bottom: var(--spacing-12);
+  font-weight: var(--typography-font-weight-600);
   color: var(--color-content-subtle);
 }
 
-/* Kill the default zebra in both themes. */
+/* Kill the default zebra and lift in both themes. */
 #storybook-docs .sbdocs-content table tr,
-#storybook-docs .sbdocs-content table tr:nth-of-type(2n) {
+#storybook-docs .sbdocs-content table tr:nth-of-type(2n),
+#storybook-docs .sbdocs-content table tbody {
   background: transparent !important;
   border: 0;
+  box-shadow: none !important;
+  filter: none;
 }
 
+/* the properties table on the mock's columns: name 3, description 6, default 3 */
+#storybook-docs table.docblock-argstable { margin-top: var(--spacing-8); }
+#storybook-docs table.docblock-argstable th:nth-child(1) { width: 25%; }
+#storybook-docs table.docblock-argstable th:nth-child(2) { width: 50%; }
+#storybook-docs table.docblock-argstable tbody td:first-child {
+  font-weight: var(--typography-font-weight-600);
+  color: var(--color-content-default);
+}
+#storybook-docs table.docblock-argstable tbody td > div > span:first-child,
+#storybook-docs table.docblock-argstable td span[class] { font-size: var(--typography-font-size-16); }
 
-/* Storybook's own Show code / Copy code buttons under each preview: the one
- * docs family too (they fall back to the browser's Arial otherwise). */
-#storybook-docs .sbdocs-preview-actions button {
+/* ---------- the contents list on the right ---------- */
+#storybook-docs .sbdocs-toc--custom {
   font-family: var(--typography-font-family-lexend);
+}
+#storybook-docs .sbdocs-toc--custom .toc-list-item,
+#storybook-docs .sbdocs-toc--custom .toc-link {
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-150);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-content-subtle);
+}
+#storybook-docs .sbdocs-toc--custom .toc-link.is-active-link {
+  color: var(--color-content-default);
+  font-weight: var(--typography-font-weight-600);
+}
+
+/* ---------- the docs page foot: the elleta.design sign-off ---------- */
+#storybook-docs .bella-docs-foot {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: calc(var(--spacing-48) * 2);
+  margin: var(--spacing-64) 0 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+/* The sign-off, one line (mirrors manager-head.html, which styles the side
+ * menu foot in the manager page): Lexend 500 in content/subtle, the dot a
+ * heart in border/accent-1, the ™ in a circle one x-height tall. */
+.bella-signoff {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-family: var(--typography-font-family-lexend);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-500);
+  line-height: var(--typography-line-height-150);
+  letter-spacing: 0;
+  color: var(--color-content-subtle);
+}
+.bella-signoff-heart {
+  width: .36em;
+  height: .33em;
+  margin: 0 .07em;
+  align-self: baseline;
+  transform: translateY(.02em);
+  fill: var(--color-border-accent-1);
+}
+.bella-signoff-tm {
+  flex: none;
+  width: 1ex;
+  height: 1ex;
+  margin-left: .1em;
+  align-self: baseline;
+  fill: none;
+  stroke: currentColor;
 }

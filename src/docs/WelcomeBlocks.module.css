@@ -153,6 +153,7 @@
 }
 
 .tile {
+  display: block;
   line-height: 0;
 }
 
@@ -161,22 +162,11 @@
   height: var(--spacing-80);
 }
 
-/* narrow: each callout beside its part, wrapping under only when the
- * row is wider than the card */
-.spec {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-12) var(--spacing-24);
-}
-
-.specFlip {
-  flex-direction: row-reverse;
-}
-
-.flipLabel {
-  display: none;
+/* the ink tile on Chip dark's ink stage: an outline keeps its edge; 22% is
+ * the mark's own corner (rx 22 of 100) */
+:global([data-theme='chip-dark']) .tile img {
+  border-radius: 22%;
+  box-shadow: 0 0 0 var(--border-width-1) var(--color-border-strong);
 }
 
 .flip {
@@ -191,10 +181,6 @@
   font-size: var(--typography-font-size-16);
   color: var(--color-content-default);
   white-space: nowrap;
-}
-
-.pin {
-  line-height: 0;
 }
 
 /* a real part, tilted a little; it straightens and lifts on hover, gives on press */
@@ -212,61 +198,66 @@
   transform: rotate(0deg) scale(0.97);
 }
 
-.tag {
-  display: inline-block;
+/* ---------- the fall-in: parts drop onto the Playground and pile up ---------- */
+
+/* before the script runs, and with reduced motion: a plain wrapped row */
+.pile {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-12);
 }
 
-.tagNew { opacity: 0.85; }
-.tagPassing { opacity: 0.55; }
-
-.leader {
-  z-index: 2;
+.pile[data-phys='on'] {
+  display: block;
+  height: clamp(calc(var(--spacing-80) * 5.25), 40vw, calc(var(--spacing-80) * 6.5));
+  padding: 0;
+  overflow: hidden;
 }
 
-/* wide stage: her Playground, parts placed loosely, callouts beside them */
-@container (min-width: 560px) {
-  .playground {
-    display: block;
-    height: calc(var(--spacing-80) * 5.7);
-    padding: 0;
+.pile[data-phys='on'] .p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  cursor: grab;
+}
+
+.pile[data-phys='on'] .p[data-in] {
+  visibility: visible;
+}
+
+.pile[data-phys='on'] .p:active {
+  cursor: grabbing;
+}
+
+.pCard {
+  display: block;
+  width: calc(var(--spacing-80) * 3);
+}
+
+.pCardSub {
+  margin: var(--spacing-4) 0 var(--spacing-16) !important;
+  font-size: var(--typography-font-size-16) !important;
+  color: var(--color-content-subtle);
+}
+
+.pActs {
+  display: flex;
+  gap: var(--spacing-8);
+}
+
+.pToast,
+.pSlider {
+  display: block;
+  width: calc(var(--spacing-80) * 3);
+}
+
+/* a phone's stage holds only the parts marked narrow */
+@container (max-width: 559px) {
+  .p[data-hide='narrow'] {
+    display: none;
   }
-
-  .tile,
-  .spec,
-  .tag {
-    position: absolute;
-  }
-
-  .tile {
-    left: var(--spacing-32);
-    top: var(--spacing-32);
-  }
-
-  .tile img {
-    width: calc(var(--spacing-40) * 3);
-    height: calc(var(--spacing-40) * 3);
-  }
-
-  .spec,
-  .specFlip {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: var(--spacing-40);
-    z-index: 1;
-  }
-
-  .flipLabel {
-    display: inline;
-  }
-
-  /* Pick's three tiers are wide, so its row sits under the tile, where it
-   * fits the card at every wide width; New takes the space beside the tile */
-  .specPick { left: var(--spacing-32); top: calc(var(--spacing-80) * 2.2); }
-  .tagNew { left: 62%; top: calc(var(--spacing-80) * 1.5); }
-  .specPress { left: 8%; top: calc(var(--spacing-80) * 3.25); }
-  .tagPassing { left: 8.5%; top: calc(var(--spacing-80) * 4.4); }
-  .specFlip { right: var(--spacing-24); top: calc(var(--spacing-80) * 3.9); }
-
 }
 
 /* ---------- CHIP tile, colour strip, Tokens card: side by side ---------- */
@@ -589,13 +580,6 @@
 /* ---------- motion: play once, then hold (brand book) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .spec,
-  .tile,
-  .tag {
-    animation: bl-rise var(--motion-duration-900) var(--motion-easing-pop) both;
-    animation-delay: calc(var(--motion-stagger-120) * var(--i, 0));
-  }
-
   .tokens {
     animation: bl-rise var(--motion-duration-900) var(--motion-easing-out) both;
     animation-delay: calc(var(--motion-stagger-120) * 6);

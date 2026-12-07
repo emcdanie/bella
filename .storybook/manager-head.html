@@ -1,10 +1,12 @@
 <!-- Browser tab: the stacked BELLA mark (approved 24 Nov 2026). -->
 <link rel="icon" type="image/svg+xml" href="./brand/bella-icon-stacked.svg" />
-<!-- One type family in Storybook (2 Dec 2026): the manager chrome uses CHIP's
-     Lexend and Geist Mono, self-hosted from .storybook/public/fonts (the same
-     files fonts.css serves the preview: Lexend from @fontsource-variable/lexend
-     5.3.0, Geist Mono from the vercel/geist-font v1.7.2 release, both SIL OFL 1.1).
-     No font CDN. -->
+<!-- BELLA's built tokens, so the chrome below names tokens only. manager.ts sets
+     data-theme on this page to chip-light or chip-dark, following the toolbar. -->
+<link rel="stylesheet" href="./bella-tokens/bella.css" />
+<!-- Two faces in Storybook (4 Dec 2026): Lexend for text, Geist Mono for numbers
+     and code, self-hosted from .storybook/public/fonts (Lexend from
+     @fontsource-variable/lexend 5.3.0, Geist Mono from the vercel/geist-font
+     v1.7.2 release, both SIL OFL 1.1). No font CDN. -->
 <style>
   @font-face {
     font-family: 'Lexend';
@@ -19,6 +21,507 @@
     font-weight: 400;
     font-style: normal;
     font-display: swap;
+  }
+  /* numbers are Geist Mono bold: the real SemiBold cut serves 600 and 700 */
+  @font-face {
+    font-family: 'Geist Mono';
+    src: url('./fonts/GeistMono-SemiBold.woff2') format('woff2');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ================= "A, Calm" (approved 4 Dec 2026) =================
+   * Storybook's side menu, toolbar and addon panel, as the mock draws them
+   * (chip/docs/reference/screens/2026-12-04-storybook-mocks). Tokens only.
+   * Rows and buttons are 44 tall; one selected look: the current-row wash
+   * with the brand edge. */
+
+  /* :root, not #root: the phone menu opens in a layer outside #root */
+  :root {
+    --bella-chev-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M6 3.5 10.5 8 6 12.5'/%3E%3C/svg%3E");
+    --bella-chev-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E");
+    --bella-bar-height: calc(var(--spacing-44) + var(--spacing-12));
+    --bella-row-inset: var(--spacing-12);
+    font-family: var(--typography-font-family-lexend);
+    color: var(--color-content-default);
+  }
+  html, body { background: var(--color-background-default); }
+
+  body :focus-visible {
+    outline: var(--border-width-2) solid var(--color-border-focus) !important;
+    outline-offset: calc(-1 * var(--border-width-2));
+  }
+
+  /* ---------- side menu ---------- */
+  #storybook-sidebar-region {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-background-default);
+    border-right: var(--border-width-1) solid var(--color-border-default);
+  }
+  #storybook-sidebar-region > div:not(.bella-side-foot) { flex: 1 1 auto; min-height: 0; }
+  #storybook-sidebar-region [data-radix-scroll-area-content] > div:first-child {
+    padding: var(--spacing-24) var(--spacing-16) var(--spacing-16);
+    gap: var(--spacing-16);
+  }
+  #storybook-sidebar-region #sidebar-bottom-spacer,
+  #storybook-sidebar-region #sidebar-bottom-wrapper { display: none; }
+
+  /* brand: the stacked tile, the name, the version */
+  #storybook-sidebar-region .sidebar-header { margin: 0; padding: 0; min-height: var(--spacing-44); }
+  #storybook-sidebar-region .sidebar-header > div { flex: 1 1 auto; margin: 0; }
+  #storybook-sidebar-region .sidebar-header > div > a {
+    display: flex;
+    margin: 0;
+    padding: 0 var(--spacing-12);
+    min-height: var(--spacing-44);
+    border-radius: var(--border-radius-md);
+    color: inherit;
+    text-decoration: none;
+  }
+  #storybook-sidebar-region .sidebar-header button[aria-label="Settings"] { display: none; }
+  .bella-brand { display: flex; align-items: center; gap: var(--spacing-12); }
+  .bella-brand-tile {
+    display: block;
+    flex: none;
+    width: var(--spacing-40);
+    height: var(--spacing-40);
+    border-radius: 22%; /* the tile's own corner (rx 22 on its 100 box) */
+  }
+  [data-theme="chip-dark"] .bella-brand-tile {
+    outline: var(--border-width-1) solid var(--color-border-strong);
+    outline-offset: 0;
+  }
+  .bella-brand-name {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-400);
+    line-height: var(--typography-line-height-130);
+    color: var(--color-content-subtle);
+    white-space: nowrap;
+  }
+  .bella-brand-name b {
+    font-size: var(--typography-font-size-20);
+    font-weight: var(--typography-font-weight-600);
+    color: var(--color-content-default);
+  }
+  .bella-num {
+    font-family: var(--typography-font-family-geist-mono);
+    font-weight: var(--typography-font-weight-700);
+  }
+
+  /* search: one 44 field, the shortcut on the right */
+  #storybook-sidebar-region [role="search"] { gap: 0; }
+  #storybook-sidebar-region [role="search"] > button[aria-label="Create a new story"],
+  #storybook-sidebar-region .search-field button[aria-label="Tag filters"] { display: none; }
+  #storybook-sidebar-region .search-field {
+    height: var(--spacing-44);
+    padding: 0 var(--spacing-12) 0 calc(var(--spacing-12) - var(--border-width-1));
+    gap: var(--spacing-12);
+    border: var(--border-width-1) solid var(--color-border-strong);
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-content-subtle);
+  }
+  #storybook-sidebar-region .search-field > div:first-child { width: var(--spacing-20); height: var(--spacing-20); position: static; display: grid; place-items: center; }
+  #storybook-sidebar-region .search-field > div:first-child svg { width: var(--spacing-20); height: var(--spacing-20); color: var(--color-content-subtle); }
+  #storybook-sidebar-region .search-field input {
+    height: 100%;
+    padding: 0;
+    font: var(--typography-font-weight-400) var(--typography-font-size-16) / var(--typography-line-height-150) var(--typography-font-family-lexend);
+    color: var(--color-content-default);
+    background: transparent;
+  }
+  #storybook-sidebar-region .search-field input::placeholder { color: var(--color-content-subtle); opacity: 1; }
+  #storybook-sidebar-region .search-field code {
+    position: static;
+    height: auto;
+    padding: 0 var(--spacing-4);
+    border: 0;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-accent-subtle);
+    color: var(--color-content-default);
+    font-family: var(--typography-font-family-geist-mono);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-700);
+    line-height: var(--typography-line-height-150);
+    letter-spacing: 0;
+  }
+  #storybook-sidebar-region .search-field code > * { font: inherit; }
+
+  /* the tree */
+  #storybook-explorer-menu { margin-top: 0; }
+  #storybook-explorer-tree { position: relative; }
+  #storybook-explorer-tree .bella-tree { position: relative; }
+  #storybook-explorer-tree .sidebar-subheading {
+    height: var(--spacing-44);
+    margin-top: var(--spacing-16);
+    padding: 0;
+  }
+  #storybook-explorer-tree .sidebar-subheading:first-child { margin-top: 0; }
+  #storybook-explorer-tree .sidebar-subheading > button:first-child {
+    flex: 1 1 auto;
+    height: var(--spacing-44);
+    padding: 0 var(--bella-row-inset);
+    gap: var(--spacing-12);
+    border-radius: var(--border-radius-md);
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-600);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-content-subtle);
+  }
+  #storybook-explorer-tree .sidebar-subheading > button:first-child > div,
+  #storybook-explorer-tree .sidebar-subheading-action { display: none; }
+  #storybook-explorer-tree .sidebar-subheading > button:first-child::after,
+  #storybook-explorer-tree .sidebar-item[data-nodetype="group"] > button::after,
+  #storybook-explorer-tree .sidebar-item[data-nodetype="component"] > button::after {
+    content: "";
+    flex: none;
+    width: var(--spacing-16);
+    height: var(--spacing-16);
+    margin-left: auto;
+    background: var(--color-content-icon-subtle);
+    -webkit-mask: var(--bella-chev-right) center / contain no-repeat;
+    mask: var(--bella-chev-right) center / contain no-repeat;
+  }
+  #storybook-explorer-tree .sidebar-subheading > button[aria-expanded="true"]:first-child::after,
+  #storybook-explorer-tree .sidebar-item > button[aria-expanded="true"]::after {
+    -webkit-mask-image: var(--bella-chev-down);
+    mask-image: var(--bella-chev-down);
+  }
+
+  #storybook-explorer-tree .sidebar-item {
+    position: relative;
+    z-index: 1;
+    height: var(--spacing-44);
+    margin: 0;
+    border-radius: var(--border-radius-md);
+    background: transparent;
+    color: var(--color-content-default);
+  }
+  #storybook-explorer-tree .sidebar-item > a[id],
+  #storybook-explorer-tree .sidebar-item > button:first-child {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: var(--spacing-12);
+    height: var(--spacing-44);
+    min-width: 0;
+    padding: 0 var(--bella-row-inset) 0 calc(var(--bella-row-inset) + var(--bella-depth, 0) * (var(--spacing-20) + var(--spacing-12)));
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-400);
+    line-height: var(--typography-line-height-150);
+    color: var(--color-content-default);
+    white-space: nowrap;
+  }
+  #storybook-explorer-tree .sidebar-item > a[id] > div,
+  #storybook-explorer-tree .sidebar-item > button:first-child > div {
+    display: flex;
+    align-items: center;
+    flex: none;
+    width: var(--spacing-20);
+    margin: 0;
+  }
+  /* Storybook's own expander arrow: the chevron sits on the right instead */
+  #storybook-explorer-tree .sidebar-item > button:first-child > div > div { display: none; }
+  #storybook-explorer-tree .sidebar-item svg[type] {
+    width: var(--spacing-20);
+    height: var(--spacing-20);
+    margin: 0;
+    color: var(--color-content-icon-subtle);
+    stroke: var(--color-content-icon-subtle);
+    fill: none;
+    stroke-width: 1.5;
+  }
+  #storybook-explorer-tree .sidebar-item:hover { background: var(--nav-list-hover-background); }
+  #storybook-explorer-tree .sidebar-item [data-testid="context-menu"] { height: var(--spacing-44); }
+
+  /* one selected look: the current-row wash and the brand edge (it travels: manager.ts) */
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] { background: var(--nav-list-current-background); }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] > a[id],
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] > button:first-child {
+    font-weight: var(--typography-font-weight-600);
+    color: var(--color-content-default);
+  }
+  #storybook-explorer-tree .sidebar-item[data-selected="true"] svg[type] { color: var(--color-content-icon-subtle); stroke: var(--color-content-icon-subtle); }
+  #storybook-explorer-tree.bella-has-sel .sidebar-item[data-selected="true"] { background: transparent; }
+  .bella-sel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 0;
+    height: var(--spacing-44);
+    border-radius: var(--border-radius-md);
+    background: var(--nav-list-current-background);
+    pointer-events: none;
+    transition: transform var(--motion-duration-250) var(--motion-easing-out);
+  }
+  .bella-sel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--spacing-8);
+    bottom: var(--spacing-8);
+    width: var(--spacing-4);
+    border-radius: var(--border-radius-sm);
+    background: var(--color-border-brand);
+  }
+  #storybook-explorer-tree:not(.bella-has-sel) .sidebar-item[data-selected="true"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: var(--spacing-8);
+    bottom: var(--spacing-8);
+    width: var(--spacing-4);
+    border-radius: var(--border-radius-sm);
+    background: var(--color-border-brand);
+  }
+
+  /* the sign-off at the foot */
+  .bella-side-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: var(--spacing-64);
+    padding: 0 calc(var(--spacing-16) + var(--spacing-12));
+    border-top: var(--border-width-1) solid var(--color-border-default);
+    background: var(--color-background-default);
+  }
+
+  /* ---------- the sign-off (shared with the docs page foot, docs.css) ---------- */
+  .bella-signoff {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-500);
+    line-height: var(--typography-line-height-150);
+    letter-spacing: 0;
+    color: var(--color-content-subtle);
+  }
+  .bella-signoff-heart {
+    width: .36em;
+    height: .33em;
+    margin: 0 .07em;
+    align-self: baseline;
+    transform: translateY(.02em);
+    fill: var(--color-border-accent-1);
+  }
+  /* the ™ circle is one x-height tall: its top on the x-height, its foot on the baseline */
+  .bella-signoff-tm {
+    flex: none;
+    width: 1ex;
+    height: 1ex;
+    margin-left: .1em;
+    align-self: baseline;
+    fill: none;
+    stroke: currentColor;
+  }
+
+  /* ---------- toolbar ---------- */
+  #root .sb-bar {
+    height: var(--bella-bar-height);
+    background: var(--color-background-default);
+    box-shadow: none;
+    border-bottom: var(--border-width-1) solid var(--color-border-default);
+  }
+  #root .sb-bar [role="toolbar"] {
+    height: var(--bella-bar-height);
+    min-height: var(--bella-bar-height);
+    padding: 0 var(--spacing-24) 0 var(--spacing-12);
+  }
+  #root .sb-bar [role="toolbar"] > div { gap: var(--spacing-4); height: 100%; align-items: center; }
+  #root .sb-bar button {
+    min-width: var(--spacing-44);
+    height: var(--spacing-44);
+    padding: 0 var(--spacing-12);
+    border-radius: var(--border-radius-md);
+    color: var(--color-content-icon-subtle);
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-500);
+    justify-content: center;
+  }
+  #root .sb-bar button:hover { background: var(--nav-list-hover-background); color: var(--color-content-default); }
+  #root .sb-bar button svg { width: var(--spacing-20); height: var(--spacing-20); }
+  #root .sb-bar button[title="Open Story UI"],
+  #root .sb-bar button[aria-label="Change zoom level"] { color: var(--color-content-default); gap: var(--spacing-8); }
+  /* Story UI's button carries inline styles; the toolbar's text-button look wins */
+  #root .sb-bar button[title="Open Story UI"] {
+    height: var(--spacing-44) !important;
+    margin: 0 !important;
+    padding: 0 var(--spacing-12) !important;
+    gap: var(--spacing-8) !important;
+    border-radius: var(--border-radius-md) !important;
+    font-family: var(--typography-font-family-lexend) !important;
+    font-size: var(--typography-font-size-16) !important;
+    font-weight: var(--typography-font-weight-500) !important;
+    color: var(--color-content-default) !important;
+  }
+  /* the right group: Light and Dark sit just before full screen, as the mock */
+  #root .sb-bar [role="toolbar"] > div:last-child > * { order: 0; }
+  #root .sb-bar [role="toolbar"] > div:last-child > .bella-seg { order: 1; }
+  #root .sb-bar [role="toolbar"] > div:last-child > button[aria-label="Enter full screen"],
+  #root .sb-bar [role="toolbar"] > div:last-child > button[aria-label="Exit full screen"] { order: 2; }
+  #root .sb-bar button[title="Open Story UI"] svg { color: var(--color-content-icon-subtle); }
+  #root .sb-bar button[aria-label="Change zoom level"] { font-family: var(--typography-font-family-geist-mono); font-weight: var(--typography-font-weight-700); }
+  #root .sb-bar button[aria-label="Open in editor"] { display: none; }
+  #root .sb-bar [role="toolbar"] > div > span[class]:empty { display: none; }
+
+  /* Light and Dark: one segmented switch */
+  .bella-seg {
+    display: inline-flex;
+    margin-right: var(--spacing-4);
+    outline: var(--border-width-1) solid var(--color-border-strong);
+    outline-offset: calc(-1 * var(--border-width-1));
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+  }
+  #root .sb-bar .bella-seg button {
+    min-width: calc(var(--spacing-64) + var(--spacing-8));
+    height: var(--spacing-44);
+    padding: 0 var(--spacing-16);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-content-default);
+    font-weight: var(--typography-font-weight-500);
+    cursor: pointer;
+  }
+  #root .sb-bar .bella-seg button[aria-pressed="true"] {
+    background: var(--nav-list-current-background);
+    font-weight: var(--typography-font-weight-600);
+  }
+
+  /* ---------- addon panel ---------- */
+  #storybook-panel-root { background: var(--color-background-default); }
+  #storybook-panel-root > div:first-child {
+    height: var(--bella-bar-height);
+    padding: 0 0 0 calc(var(--spacing-48) - var(--spacing-12));
+    border-bottom: var(--border-width-1) solid var(--color-border-default);
+    box-shadow: none;
+  }
+  #storybook-panel-root > div:first-child > div:first-child { order: 2; padding-right: var(--spacing-12); }
+  #storybook-panel-root > div:first-child button[aria-label] { width: var(--spacing-44); height: var(--spacing-44); color: var(--color-content-icon-subtle); }
+  #storybook-panel-root > div:first-child button[aria-label] svg { width: var(--spacing-20); height: var(--spacing-20); }
+  #storybook-panel-root .tablist, #storybook-panel-root .tablist > div { height: var(--bella-bar-height); }
+  #storybook-panel-root [role="tablist"] { height: 100%; gap: 0; }
+  #storybook-panel-root [role="tab"] {
+    height: 100%;
+    min-width: var(--spacing-44);
+    padding: 0 var(--spacing-12);
+    gap: var(--spacing-8);
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-500);
+    color: var(--color-content-subtle);
+    box-shadow: none;
+  }
+  #storybook-panel-root [role="tab"][aria-selected="true"] {
+    color: var(--color-content-default);
+    font-weight: var(--typography-font-weight-600);
+    box-shadow: inset 0 calc(-1 * (var(--border-width-1) + var(--border-width-2))) 0 var(--color-border-brand);
+  }
+  #storybook-panel-root [role="tab"]::after { display: none; }
+  #storybook-panel-root [role="tab"] > div > div {
+    min-width: 0;
+    height: auto;
+    padding: 0 var(--spacing-8);
+    border: 0;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-accent-subtle);
+    color: var(--color-content-default);
+    font-family: var(--typography-font-family-geist-mono);
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-700);
+    line-height: var(--typography-line-height-150);
+  }
+
+  /* one face in the panel: a few addon parts name Storybook's default font */
+  #storybook-panel-root :is(div, span, p, button, label, th, td, li, h1, h2, h3):not(code *) { font-family: inherit; }
+
+  /* the properties table in the panel: flat rows on the page ground */
+  #storybook-panel-root table {
+    margin: 0;
+    font-family: var(--typography-font-family-lexend);
+    font-size: var(--typography-font-size-16);
+    color: var(--color-content-body);
+  }
+  #storybook-panel-root table thead th {
+    padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) 0;
+    font-size: var(--typography-font-size-16);
+    font-weight: var(--typography-font-weight-600);
+    color: var(--color-content-subtle);
+    border-bottom: var(--border-width-1) solid var(--color-border-default);
+  }
+  #storybook-panel-root table thead th:first-child,
+  #storybook-panel-root table tbody td:first-child { padding-left: var(--spacing-48); }
+  #storybook-panel-root table tbody,
+  #storybook-panel-root table tbody tr { background: transparent; box-shadow: none; filter: none; }
+  #storybook-panel-root table tbody td {
+    padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) 0;
+    border-top: 0;
+    border-bottom: var(--border-width-1) solid var(--color-border-default);
+    background: transparent;
+    font-size: var(--typography-font-size-16);
+    line-height: var(--typography-line-height-150);
+    color: var(--color-content-body);
+  }
+  #storybook-panel-root table tbody td:first-child { font-weight: var(--typography-font-weight-600); color: var(--color-content-default); }
+  #storybook-panel-root table tbody td:first-child { padding-left: var(--spacing-48) !important; }
+  #storybook-panel-root table td:not(:first-child) span,
+  #storybook-panel-root table code {
+    padding: 0 var(--spacing-4);
+    border: 0;
+    border-radius: var(--border-radius-sm);
+    background: var(--color-background-accent-subtle);
+    color: var(--color-content-default);
+    font-family: var(--typography-font-family-geist-mono);
+    font-size: var(--typography-font-size-16);
+  }
+
+  /* narrower screens: the toolbar keeps what fits on one line, never a sideways scroll.
+   * Below 1280 the isolation button goes; below 1024 the measure, outline, vision and
+   * zoom tools go too and Story UI shows its icon only. */
+  @media (max-width: 1279px) {
+    #root .sb-bar button[aria-label="Open in isolation mode"] { display: none; }
+  }
+  @media (max-width: 1023px) {
+    #root .sb-bar button[aria-label="Measure tool"],
+    #root .sb-bar button[aria-label="Outline tool"],
+    #root .sb-bar button[aria-label="Vision filter"],
+    #root .sb-bar button[aria-label="Change zoom level"] { display: none; }
+    #root .sb-bar button[title="Open Story UI"] { font-size: 0 !important; gap: 0 !important; }
+    #storybook-panel-root > div:first-child { padding-left: var(--spacing-12); }
+    /* the properties table stacks: one block per property, so it fits the panel */
+    #storybook-panel-root table,
+    #storybook-panel-root table thead,
+    #storybook-panel-root table tbody,
+    #storybook-panel-root table tr,
+    #storybook-panel-root table th,
+    #storybook-panel-root table td { display: block; width: auto !important; }
+    #storybook-panel-root table thead th:not(:last-child) { display: none; }
+    #storybook-panel-root table tr { padding: var(--spacing-12) var(--spacing-24); border-bottom: var(--border-width-1) solid var(--color-border-default); }
+    #storybook-panel-root table thead th,
+    #storybook-panel-root table tbody td,
+    #storybook-panel-root table tbody td:first-child { padding: var(--spacing-4) 0 !important; border: 0 !important; }
+  }
+  @media (max-width: 599px) {
+    #root .sb-bar button[aria-label="Enter full screen"] { display: none; }
+  }
+  #storybook-panel-root table td:nth-child(3) span { white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bella-sel { transition: none; }
   }
 </style>
 <!-- Story UI: the manager page (?path=/workspace/) reads the server port from this tag.

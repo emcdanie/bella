@@ -41,7 +41,12 @@ const config: StorybookConfig = {
     },
     '@storybook/addon-mcp',
   ],
-  staticDirs: ['./public'],
+  /* tokens: the manager chrome (manager-head.html) reads BELLA's built tokens */
+  staticDirs: ['./public', { from: '../tokens', to: '/bella-tokens' }],
+  core: {
+    /* the Calm side menu ends with the sign-off, not Storybook's release notice (4 Dec 2026) */
+    disableWhatsNewNotifications: true,
+  },
   framework: {
     name: '@storybook/react-vite',
     options: {},

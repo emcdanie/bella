@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import type { Preview, Decorator } from '@storybook/react-vite';
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks';
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events';
-import { bellaTheme, bellaThemeDark } from './theme';
+import { bellaTheme, bellaThemeDark, SIGNOFF_HTML } from './theme';
 import './fonts.css';
 import '../tokens/bella.css';
 import './docs.css';
@@ -32,6 +32,8 @@ const BellaDocsContainer = ({
   return (
     <DocsContainer context={context} theme={theme.endsWith('-dark') ? bellaThemeDark : bellaTheme}>
       {children}
+      {/* the elleta.design sign-off closes every docs page (Calm look, 4 Dec 2026) */}
+      <footer className="bella-docs-foot" dangerouslySetInnerHTML={{ __html: SIGNOFF_HTML }} />
     </DocsContainer>
   );
 };
@@ -56,11 +58,14 @@ const withBellaTheme: Decorator = (Story, context) => {
            ground); in docs the stage hugs its content so the embedded
            preview does not leave a tall empty canvas above the props table. */
         minHeight: context.viewMode === 'docs' ? undefined : '100vh',
+        /* 32 in: the visual baselines are drawn at this inset (the mock's 48 waits on a
+           baseline refresh); docs.css lines a docs preview up on the grid around it */
         padding: 'var(--spacing-32)',
         background: 'var(--color-background-default)',
         color: 'var(--color-content-default)',
         /* docs pages read in one family (CHIP's Lexend); the story view keeps the face its
-           baselines were drawn with */
+           baselines were drawn with (29 site-theme baselines change without it; a move to
+           Lexend waits on a baseline refresh) */
         fontFamily: context.viewMode === 'docs' ? 'var(--typography-font-family-lexend)' : 'var(--typography-font-family-dm-sans)',
         fontSize: 'var(--typography-body-default-font-size)',
         lineHeight: 'var(--typography-line-height-150)',
@@ -75,20 +80,11 @@ const withBellaTheme: Decorator = (Story, context) => {
 const preview: Preview = {
   globalTypes: {
     theme: {
+      /* chip-light, chip-dark, bella-light, bella-dark. CHIP's styling is BELLA's default; the
+         bella modes are her site theme (2 Dec 2026). The toolbar shows one Light and Dark switch
+         for the Chip modes (manager.ts, Calm look 4 Dec 2026); a site mode opens by link,
+         e.g. ?globals=theme:bella-dark. */
       description: 'BELLA theme',
-      toolbar: {
-        title: 'Theme',
-        icon: 'mirror',
-        items: [
-          /* CHIP's styling is BELLA's default; the bella modes are her site theme (2 Dec 2026).
-             The mode names stay until the rename lands in Figma. */
-          { value: 'chip-light', title: 'Chip light' },
-          { value: 'chip-dark', title: 'Chip dark' },
-          { value: 'bella-light', title: 'Site light' },
-          { value: 'bella-dark', title: 'Site dark' },
-        ],
-        dynamicTitle: true,
-      },
     },
   },
   /* Chip light becomes the default once its two moved checks are reviewed (BoardLane FullLane

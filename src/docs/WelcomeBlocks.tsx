@@ -5,17 +5,24 @@ import componentIndex from '../components/index.ts?raw';
 import bellaTokens from '../../tokens/bella.json';
 import BrandMark from '../components/BrandMark/BrandMark';
 import Button from '../components/Button/Button';
+import ActionChip from '../components/ActionChip/ActionChip';
+import Avatar from '../components/Avatar/Avatar';
 import Card from '../components/Card/Card';
 import Eyebrow from '../components/Eyebrow/Eyebrow';
-import Leader from '../components/Leader/Leader';
 import Pin from '../components/Pin/Pin';
 import PinLabel from '../components/PinLabel/PinLabel';
 import ScaledFrame from '../components/ScaledFrame/ScaledFrame';
 import SegmentedControl from '../components/SegmentedControl/SegmentedControl';
+import Kbd from '../components/Kbd/Kbd';
+import ProgressRing from '../components/ProgressRing/ProgressRing';
+import SearchField from '../components/SearchField/SearchField';
+import Slider from '../components/Slider/Slider';
+import Toast from '../components/Toast/Toast';
 import ListRow from '../components/ListRow/ListRow';
 import Tag from '../components/Tag/Tag';
 import Trailing from '../components/Trailing/Trailing';
 import chipWordmarkSvg from '../assets/brand/marks/chip-wordmark.svg?raw';
+import Matter from 'matter-js';
 import { DoDont, Mark } from './DocBlocks';
 import styles from './WelcomeBlocks.module.css';
 
@@ -129,16 +136,6 @@ function CountUp({ to }: { to: number }) {
   return <>{n}</>;
 }
 
-function Callout({ n, children, id }: { n: number; children: ReactNode; id: string }) {
-  return (
-    <span className={styles.pin} data-welcome-pin={id}>
-      <PinLabel kind="label" number={n} tone="pink">
-        {children}
-      </PinLabel>
-    </span>
-  );
-}
-
 /* a real part, tilted a little; straightens and lifts on hover, gives on press */
 function Tilt({ r, id, children, className }: { r: string; id?: string; children: ReactNode; className?: string }) {
   return (
@@ -161,11 +158,6 @@ function Tilt({ r, id, children, className }: { r: string; id?: string; children
  * Chip dark). BELLA has no Switch in code yet (Figma has one), so Flip is a
  * two-way SegmentedControl. */
 
-/* two tiers: three labels need 316 and a phone's card has 278 */
-const TIERS = [
-  { value: 'primary', label: 'Primary' },
-  { value: 'secondary', label: 'Secondary' },
-];
 const FLIP = [
   { value: 'off', label: 'Off' },
   { value: 'on', label: 'On' },
@@ -178,9 +170,147 @@ const TOKEN_ROWS = [
   { n: 3, name: 'spacing.4', key: 'spacing.4' },
 ].map((r) => ({ ...r, value: parseFloat(chipLight[r.key].$value) }));
 
+/* The fall-in (6 Dec 2026, from the approved mock 2026-12-04-fall-in): real
+ * BELLA parts drop onto the Playground one after another, land, tip and
+ * settle, and can be dragged and thrown with a mouse. Matter.js does the
+ * physics. With reduced motion on, or before the script runs, they sit in a
+ * plain wrapped row. On a phone only the parts marked narrow fall, so the pile
+ * fits; touch scrolls the page, it does not drag. CHIP blue is the one accent. */
+const PILE: { id: string; narrow?: boolean; el?: ReactNode }[] = [
+  { id: 'press', narrow: true, el: <Button variant="primary" onClick={() => {}}>Press me</Button> },
+  { id: 'search', el: <SearchField placeholder="Search parts" showShortcut label="Search parts" /> },
+  {
+    id: 'card',
+    narrow: true,
+    el: (
+      <span className={styles.pCard}>
+        <Card>
+          <p className={styles.cardTitle}>Publish the button</p>
+          <p className={styles.pCardSub}>Needs you · one part changed</p>
+          <span className={styles.pActs}>
+            <Button variant="secondary" onClick={() => {}}>Skip</Button>
+            <Button variant="primary" onClick={() => {}}>Yes</Button>
+          </span>
+        </Card>
+      </span>
+    ),
+  },
+  { id: 'tile', narrow: true, el: <span className={styles.tile}><BrandMark product="bella" size={80} /></span> },
+  { id: 'check', narrow: true, el: <Tag tone="success" showDot>Auto-layout on</Tag> },
+  { id: 'flip' },
+  { id: 'toast', narrow: true, el: <span className={styles.pToast}><Toast tone="success">Changes saved</Toast></span> },
+  { id: 'aaa', el: <Tag tone="info" variant="solid">Passes AAA</Tag> },
+  { id: 'slider' },
+  { id: 'five', el: <Tag>5 of 8</Tag> },
+  { id: 'kbd', el: <Kbd keys={['⌘', 'K']} /> },
+  { id: 'avatar', el: <Avatar name="Elleta McDaniel" size="md" /> },
+  { id: 'ring', el: <ProgressRing value={5} total={8} showCount={false} size="md" label="5 of 8 checks pass" /> },
+  { id: 'review', el: <Tag>In review</Tag> },
+  { id: 'tokens', el: <ActionChip onClick={() => {}}>Tokens</ActionChip> },
+  { id: 'fix', el: <Tag>1 to fix</Tag> },
+];
+
+/* one body per visible part, dropped 120ms apart from above the stage at a
+ * spread of x positions; walls and a floor keep them in; replays when the
+ * stage width changes */
+function useFallIn(ref: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const st = ref.current;
+    if (!st) return;
+    const { Engine, Runner, Bodies, Composite, Mouse, MouseConstraint } = Matter;
+    let stop = () => {};
+    const run = () => {
+      stop();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        st.dataset.phys = 'off';
+        return;
+      }
+      st.dataset.phys = 'on';
+      const W = st.clientWidth;
+      const H = st.clientHeight;
+      const T = 60;
+      const engine = Engine.create({ gravity: { x: 0, y: 1.1, scale: 0.001 } });
+      Composite.add(engine.world, [
+        Bodies.rectangle(W / 2, H + T / 2, W * 2, T, { isStatic: true }),
+        Bodies.rectangle(-T / 2, H / 2, T, H * 4, { isStatic: true }),
+        Bodies.rectangle(W + T / 2, H / 2, T, H * 4, { isStatic: true }),
+      ]);
+      const parts = [...st.querySelectorAll<HTMLElement>('[data-pile]')].filter((p) => getComputedStyle(p).display !== 'none');
+      const pairs: [HTMLElement, Matter.Body, number, number][] = [];
+      const timers = parts.map((el, i) => {
+        el.removeAttribute('data-in');
+        el.style.transform = '';
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        const spread = (i * 0.618) % 1;
+        const x = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, w / 2 + 8 + spread * (W - w - 16)));
+        return window.setTimeout(() => {
+          const b = Bodies.rectangle(x, -h, w, h, {
+            chamfer: { radius: Math.min(16, h / 2) },
+            restitution: 0.15,
+            friction: 0.6,
+            frictionAir: 0.012,
+            angle: (Math.random() - 0.5) * 0.5,
+            density: 0.002,
+          });
+          Composite.add(engine.world, b);
+          pairs.push([el, b, w, h]);
+          el.setAttribute('data-in', '');
+        }, 120 * i);
+      });
+      const mouse = Mouse.create(st);
+      const m = mouse as unknown as Record<string, EventListener>;
+      /* the page keeps its wheel and touch scrolling */
+      st.removeEventListener('wheel', m.mousewheel);
+      st.removeEventListener('mousewheel', m.mousewheel);
+      st.removeEventListener('DOMMouseScroll', m.mousewheel);
+      st.removeEventListener('touchstart', m.mousedown);
+      st.removeEventListener('touchmove', m.mousemove);
+      st.removeEventListener('touchend', m.mouseup);
+      Composite.add(engine.world, MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.2, render: { visible: false } } as Matter.IConstraintDefinition }));
+      const runner = Runner.create();
+      Runner.run(runner, engine);
+      let raf = 0;
+      const tick = () => {
+        for (const [el, b, w, h] of pairs) el.style.transform = `translate(${b.position.x - w / 2}px, ${b.position.y - h / 2}px) rotate(${b.angle}rad)`;
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      stop = () => {
+        timers.forEach(clearTimeout);
+        cancelAnimationFrame(raf);
+        Runner.stop(runner);
+        st.removeEventListener('mousemove', m.mousemove);
+        st.removeEventListener('mousedown', m.mousedown);
+        st.removeEventListener('mouseup', m.mouseup);
+        Composite.clear(engine.world, false);
+        Engine.clear(engine);
+        stop = () => {};
+      };
+    };
+    run();
+    let lastW = st.clientWidth;
+    let t = 0;
+    const onResize = () => {
+      if (st.clientWidth === lastW) return;
+      lastW = st.clientWidth;
+      clearTimeout(t);
+      t = window.setTimeout(run, 300);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      clearTimeout(t);
+      stop();
+    };
+  }, [ref]);
+}
+
 export function WelcomeHero() {
   const dark = useDark();
-  const [tier, setTier] = useState<'primary' | 'secondary'>('primary');
+  const [space, setSpace] = useState(62);
+  const pile = useRef<HTMLDivElement>(null);
+  useFallIn(pile);
   return (
     <section className={styles.wrap} aria-labelledby="welcome-title">
       <div className={styles.blend}>
@@ -198,62 +328,22 @@ export function WelcomeHero() {
         </header>
 
         <div className={styles.stageCol}>
-          <div className={styles.playground}>
-            <span className={styles.tile}>
-              <BrandMark product="bella" size={120} />
-            </span>
-
-            <div className={`${styles.spec} ${styles.specPick}`} style={{ '--i': 1 } as React.CSSProperties}>
-              <Tilt r="-1.5deg" id="pick">
-                <SegmentedControl label="Pick the button's tier" options={TIERS} value={tier} onChange={(v) => setTier(v as typeof tier)} />
-              </Tilt>
-              <Callout n={1} id="pick">Pick</Callout>
-            </div>
-
-            <span className={`${styles.tag} ${styles.tagNew}`} style={{ '--i': 2 } as React.CSSProperties}>
-              <Tilt r="-3deg">
-                <Tag tone="info" showDot>New</Tag>
-              </Tilt>
-            </span>
-
-            <div className={`${styles.spec} ${styles.specPress}`} style={{ '--i': 3 } as React.CSSProperties}>
-              <Tilt r="3deg" id="press">
-                <Button variant={tier} onClick={() => {}}>
-                  Press me
-                </Button>
-              </Tilt>
-              <Callout n={2} id="press">Press</Callout>
-            </div>
-
-            <span className={`${styles.tag} ${styles.tagPassing}`} style={{ '--i': 4 } as React.CSSProperties}>
-              <Tilt r="-4deg">
-                <Tag tone="success" showDot>Passing</Tag>
-              </Tilt>
-            </span>
-
-            <div className={`${styles.spec} ${styles.specFlip}`} style={{ '--i': 5 } as React.CSSProperties}>
-              <Callout n={3} id="flip">Flip</Callout>
-              <span className={styles.flip}>
-                <Tilt r="-2deg" id="flip">
-                  <SegmentedControl label="Dark mode" options={FLIP} value={dark ? 'on' : 'off'} onChange={(v) => setTheme(v === 'on' ? 'chip-dark' : 'chip-light')} />
-                </Tilt>
-                <span className={styles.flipLabel} aria-hidden="true">
-                  Dark mode
-                </span>
-              </span>
-            </div>
-
-            {['pick', 'press', 'flip'].map((id, i) => (
-              <Leader
-                key={id}
-                className={styles.leader}
-                from={`[data-welcome-pin="${id}"]`}
-                to={`[data-welcome-part="${id}"]`}
-                label={`Callout ${i + 1} points to its part`}
-                variant="pink"
-                end="dot"
-                draw="map"
-              />
+          <div className={`${styles.playground} ${styles.pile}`} ref={pile}>
+            {PILE.map((part) => (
+              <div key={part.id} className={styles.p} data-pile={part.id} data-hide={part.narrow ? undefined : 'narrow'}>
+                {part.id === 'flip' ? (
+                  <span className={styles.flip}>
+                    <SegmentedControl label="Dark mode" options={FLIP} value={dark ? 'on' : 'off'} onChange={(v) => setTheme(v === 'on' ? 'chip-dark' : 'chip-light')} />
+                    <span className={styles.flipLabel} aria-hidden="true">Dark mode</span>
+                  </span>
+                ) : part.id === 'slider' ? (
+                  <span className={styles.pSlider}>
+                    <Slider label="Spacing" value={space} min={0} max={100} onChange={setSpace} />
+                  </span>
+                ) : (
+                  part.el
+                )}
+              </div>
             ))}
           </div>
 

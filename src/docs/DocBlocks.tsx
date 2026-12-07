@@ -9,7 +9,6 @@ import {
   useOf,
 } from '@storybook/addon-docs/blocks';
 import yaml from 'js-yaml';
-import Card from '../components/Card/Card';
 import Kbd from '../components/Kbd/Kbd';
 import Trailing from '../components/Trailing/Trailing';
 import kit from './DocsKit.module.css';
@@ -349,13 +348,12 @@ function useDocsLinks(names: string[]) {
 
 const KEY_RE = /^(Arrow keys|Enter|Space|Escape|Tab|Home|End|ArrowLeft|ArrowRight|ArrowUp|ArrowDown|Type)\b\s*(.*)$/;
 
+/* "When to use": two flat columns on the page ground (Calm look, 4 Dec 2026: no raised
+ * cards on a docs page except the story preview) */
 const stage: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
   gap: 'var(--layout-gutter)',
-  padding: 'var(--spacing-24)',
-  borderRadius: 'var(--border-radius-card)',
-  background: 'var(--color-background-lane)',
   margin: 'var(--spacing-16) 0 var(--spacing-32)',
 };
 
@@ -377,32 +375,32 @@ export function SpecDocsPage() {
   const use = (g.whenToUse ?? []).filter((w) => w.kind === 'This one');
   const instead = (g.whenToUse ?? []).filter((w) => w.kind !== 'This one');
   const links = useDocsLinks(instead.map((w) => w.visual).filter(Boolean) as string[]);
+  /* the crumb: where the part sits in the side menu, e.g. "Components / Actions" */
+  const crumb = (meta?.title ?? '').split('/').slice(0, -1).join(' / ');
   const keys = (spec.a11y?.keyboard ?? []).map((k) => {
     const m = k.key.match(KEY_RE);
     return m ? { key: m[1], does: m[2] } : { key: k.key, does: '' };
   });
   return (
     <>
+      {crumb ? <p className="bella-crumb">{crumb}</p> : null}
       <Title />
       {g.lead ? (
-        <>
-          <span style={{ ...lineStyle, display: 'block', fontWeight: 'var(--typography-font-weight-600)' as React.CSSProperties['fontWeight'], color: 'var(--color-content-default)' }}>What it is</span>
-          <p style={{ ...lineStyle, ...readable, fontSize: 'var(--typography-font-size-22)', margin: '0 0 var(--spacing-24)' }}>{markText(g.lead, kw)}</p>
-        </>
+        <p style={{ ...lineStyle, ...readable, fontSize: 'var(--typography-font-size-20)', margin: 'var(--spacing-16) 0 0' }}>{markText(g.lead, kw)}</p>
       ) : null}
       <Primary />
 
       <h2 id="when-to-use">When to use</h2>
       <div style={stage}>
-        <Card>
+        <div>
           <h3 style={{ margin: '0 0 var(--spacing-12)' }}>Use {spec.name}</h3>
           {use.map((w) => (
             <p key={w.task} style={lineStyle}>
               {markText(w.task, kw)}
             </p>
           ))}
-        </Card>
-        <Card>
+        </div>
+        <div>
           <h3 style={{ margin: '0 0 var(--spacing-12)' }}>Use something else</h3>
           {instead.map((w) =>
             w.visual && links[w.visual] ? (
@@ -424,7 +422,7 @@ export function SpecDocsPage() {
               </p>
             )
           )}
-        </Card>
+        </div>
       </div>
 
       {g.doDont?.length ? (

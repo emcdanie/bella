@@ -174,8 +174,9 @@ const val = (theme, p) => {
   if (!t) throw new Error(`theme-values: ${p} missing in ${theme}`);
   return String(t.$value);
 };
-const L = (p) => val('bella-light', p);
-const D = (p) => val('bella-dark', p);
+// Storybook's own chrome is Chip in both modes (Calm look, approved 4 Dec 2026).
+const L = (p) => val('chip-light', p);
+const D = (p) => val('chip-dark', p);
 const themeValues = {
   $note: 'Built by tokens/build.mjs from the Figma export. Do not edit by hand.',
   bg: L('color.background.default'),
@@ -184,7 +185,6 @@ const themeValues = {
   control: L('color.border.strong'),
   ink: L('color.content.default'),
   muted: L('color.content.subtle'),
-  inkHover: L('color.background.brand.hover'),
   darkBg: D('color.background.default'),
   darkSurface: D('color.background.surface'),
   darkLine: D('color.border.default'),

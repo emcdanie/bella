@@ -1,12 +1,13 @@
 import React from 'react';
 import bellaMark from '../../assets/brand/marks/bella-stacked.svg';
 import chipMark from '../../assets/brand/marks/chip-stacked.svg';
+import elletaMark from '../../assets/brand/marks/elleta-pin.svg';
 import styles from './BrandMark.module.css';
 
-export type BrandMarkProduct = 'bella' | 'chip';
+export type BrandMarkProduct = 'bella' | 'chip' | 'elleta';
 
 export interface BrandMarkProps {
-  /** Which product's mark: BELLA (the system) or CHIP (the app that reads it). */
+  /** Whose mark: BELLA (the system), CHIP (the app that reads it) or elleta.design (the site, its portrait pin). */
   product: BrandMarkProduct;
   /** Side of the square tile in px. Never below 32; at 16px use the favicon instead. */
   size?: number;
@@ -17,6 +18,7 @@ export interface BrandMarkProps {
 const MARKS: Record<BrandMarkProduct, { src: string; name: string }> = {
   bella: { src: bellaMark, name: 'BELLA' },
   chip: { src: chipMark, name: 'CHIP' },
+  elleta: { src: elletaMark, name: 'elleta.design' },
 };
 
 /**
@@ -29,7 +31,7 @@ export default function BrandMark({ product, size = 96, className }: BrandMarkPr
   const { src, name } = MARKS[product];
   return (
     <img
-      className={[styles.mark, className].filter(Boolean).join(' ')}
+      className={[styles.mark, product === 'bella' ? styles.bella : '', className].filter(Boolean).join(' ')}
       src={src}
       alt={name}
       width={Math.max(size, 32)}

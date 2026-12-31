@@ -996,13 +996,12 @@ a11y:
     doc: null
   reducedMotion: null
   contract: >-
-    Verified 2026-07-22: real label element (for/id), 8.33:1 light / 9.20:1 dark (AAA). Field text text-primary on surface, 16.92:1 light
-    (AAA); placeholder text-muted, 4.67:1 worst (AA, opacity reset for Firefox). Suggestion (Input 1608:3716): the ghost question is the
-    placeholder in content/subtle (8.53:1 Chip light, 10.99:1 Chip dark on the surface, AAA); the ↵ keycap is aria-hidden and the field is
-    described by "Press Enter to ask"; Enter sends it, typing replaces it. Errors (status tokens, 2026-09-22): aria-invalid + role=alert
-    message via aria-describedby; 2px danger-border (3:1+ on every surface), WarningCircle icon, message in danger-text (5.84:1 light on
-    panel, 6.86:1 dark on raised; AA). Focus: the 4px focus ring (4px gap, outside) plus an ink edge; an invalid field keeps its danger edge
-    under the ring. 44px min-height.
+    Verified 2026-07-22: real label element (for/id), content/body. Field text content/default on background/surface; placeholder
+    content/subtle (opacity reset for Firefox). Suggestion (Input 1608:3716): the ghost question is the placeholder in content/subtle; the ↵
+    keycap is aria-hidden and the field is described by "Press Enter to ask"; Enter sends it, typing replaces it. Errors (status tokens,
+    2026-09-22): aria-invalid + role=alert message via aria-describedby; 2px border/utility/error edge, WarningCircle icon, message in
+    content/utility/error. Focus: the 4px focus ring (4px gap, outside) plus an ink edge; an invalid field keeps its danger edge under the
+    ring. 44px min-height.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1024,7 +1023,151 @@ a11y:
       value: required
       at: src/components/Input/Input.tsx:27
 contrast:
-  pairs: []
+  pairs:
+    - label: Label, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Label, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
+    - label: Field text
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Placeholder and suggestion
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Error message, on the card
+      pair: content-utility-error on background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-surface'
+      ratio: 8
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.75
+        bella-dark: 8
+        chip-light: 8.75
+        chip-dark: 8
+    - label: Error message, on the page
+      pair: content-utility-error on background-default
+      foreground: '--color-content-utility-error'
+      background: '--color-background-default'
+      ratio: 8.16
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.16
+        bella-dark: 10.12
+        chip-light: 8.16
+        chip-dark: 10.12
+    - label: Field edge, on the card
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Field edge, on the page
+      pair: border-strong on background-default
+      foreground: '--color-border-strong'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
+    - label: Error edge, on the card
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Error edge, on the page
+      pair: border-utility-error on background-default
+      foreground: '--color-border-utility-error'
+      background: '--color-background-default'
+      ratio: 3.77
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.77
+        bella-dark: 7.31
+        chip-light: 3.77
+        chip-dark: 7.31
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Input/Input.stories.tsx

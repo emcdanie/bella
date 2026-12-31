@@ -1096,7 +1096,16 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. An li: put Steps in an ol the consumer provides (the part's list-style is none, so I
+    am guessing some screen readers drop the list; not checked). The current step has aria-current=step. With onSelect the row is a button
+    (type=button) with aria-pressed set from selected, and its name is the title, the time, the detail and the tag word in reading order;
+    without it the row is plain text, not a tab stop. The markers (IconWell, the turning ProgressRing, the number) are decorative and
+    hidden, so the state is spoken only by the words the consumer passes: with no tag or detail, a done step and a pending step read the
+    same (a gap). Connector lines are MapLine; its record holds what a screen reader should hear (decided 26 Nov 2026), and the code still
+    hides every line. Keys are the browser's: Tab, Enter or Space. Focus ring on the interactive row, focus-visible: border/focus, 4 wide, 4
+    gap, outside, on the 12 corner. Target: an interactive row has min-height 44 and fills the list's width; a plain row sets none. Sizes
+    from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1109,7 +1118,163 @@ a11y:
       value: aria-pressed
       at: src/components/Step/Step.tsx:193
 contrast:
-  pairs: []
+  pairs:
+    - label: Title
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Detail and time
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Current, detail and time
+      pair: content-utility-info on its wash over background-surface
+      foreground: '--color-content-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 7.06
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.74
+        bella-dark: 7.06
+        chip-light: 7.74
+        chip-dark: 7.06
+    - label: Current edge on its wash
+      pair: border-utility-info on its own wash over background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 3.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.83
+        bella-dark: 5.54
+        chip-light: 3.83
+        chip-dark: 5.54
+    - label: Selected
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Title, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Detail, hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.34
+        bella-dark: 7.54
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Number, done
+      pair: content-utility-success on its wash over background-surface
+      foreground: '--color-content-utility-success'
+      background: '--color-background-utility-success over --color-background-surface'
+      ratio: 7.35
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.29
+        bella-dark: 9.77
+        chip-light: 8.29
+        chip-dark: 7.35
+    - label: Number, current
+      pair: content-utility-info on its wash over background-surface
+      foreground: '--color-content-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 7.06
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.74
+        bella-dark: 7.06
+        chip-light: 7.74
+        chip-dark: 7.06
+    - label: Number, pending
+      pair: content-utility-neutral on its wash over background-surface
+      foreground: '--color-content-utility-neutral'
+      background: '--color-background-utility-neutral over --color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.92
+        bella-dark: 7.54
+        chip-light: 8.92
+        chip-dark: 7.54
+    - label: Number, failed
+      pair: content-utility-error on its wash over background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-utility-error over --color-background-surface'
+      ratio: 7.52
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.52
+        bella-dark: 10.03
+        chip-light: 7.52
+        chip-dark: 10.03
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Step/Step.stories.tsx

@@ -19,7 +19,7 @@ const meta: Meta<typeof DataTable> = {
   component: DataTable,
   parameters: {
     docs: { page: ComponentDocsPage },
-    bellaDocs: { mergePointer: 'Merge pending: TableCell and TableRow move onto this page. Their pages are hidden in this preview.', tokens: consumedTokens, a11y: tableContract.a11y },
+    bellaDocs: { tokens: consumedTokens, a11y: tableContract.a11y },
   },
 };
 export default meta;

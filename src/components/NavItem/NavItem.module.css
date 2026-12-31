@@ -79,6 +79,148 @@
   padding: 0;
 }
 
+/* a letter in place of the icon: a project's tile */
+.initial {
+  font-weight: var(--typography-font-weight-600);
+}
+
+.tile.iconOnly {
+  inline-size: var(--spacing-40);
+  block-size: var(--spacing-40);
+  min-block-size: var(--spacing-40);
+  background: var(--color-background-highlight);
+  border-radius: var(--border-radius-md);
+}
+
+/* a project's own mark in place of the letter */
+.picture {
+  display: block;
+  flex: none;
+}
+
+/* the tile is drawn 40, the target is 44 */
+.tile.iconOnly {
+  position: relative;
+}
+
+.tile.iconOnly::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--spacing-4) / -2);
+}
+
+/* the project you are on: an ink outline 2 out, so it never rests on colour alone */
+.tile.iconOnly[aria-current='page'] {
+  background: var(--color-background-highlight);
+  box-shadow: 0 0 0 var(--border-width-2) var(--color-background-surface), 0 0 0 var(--spacing-4) var(--color-content-default);
+}
+
+/* stacked (17 Dec 2026, CHIP's main bar): a 40 square for the icon, the label under it. The picked place is a soft band
+   of the bar's own ink, never the light blue. The whole item is the target, over 44 each way. */
+.stacked {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-4);
+  min-block-size: var(--size-60);
+  padding: 0;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+}
+
+.stacked .label {
+  flex: none;
+  max-inline-size: 100%;
+  hyphens: manual;
+}
+
+.well {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--spacing-40);
+  block-size: var(--spacing-40);
+  border-radius: var(--border-radius-md);
+}
+
+.stacked .icon {
+  color: inherit;
+}
+
+.stacked:hover,
+.stacked[aria-current='page'] {
+  background: transparent;
+}
+
+/* on the bar's own ground, so the label and icon keep the ground's ink in every theme (the row's current ink is for its plate) */
+.stacked[aria-current='page'],
+.tile[aria-current='page'] {
+  color: var(--color-content-default);
+}
+
+.stacked[aria-current='page'] .icon {
+  color: inherit;
+}
+
+.stacked:hover .well,
+.stacked[aria-current='page'] .well {
+  background: var(--color-background-highlight);
+}
+
+.stacked:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.count {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--spacing-4));
+  inset-inline-end: calc(-1 * var(--spacing-8));
+  box-sizing: border-box;
+  min-inline-size: var(--size-24);
+  padding-inline: var(--spacing-4);
+  border-radius: var(--border-radius-round);
+  background: var(--color-background-knockout);
+  color: var(--color-content-knockout);
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--size-24);
+  font-variant-numeric: tabular-nums;
+}
+
+.holder {
+  inline-size: 100%;
+}
+
+/* the room at its left is part of the pop-over, so the pointer never crosses a gap */
+.preview {
+  position: fixed;
+  z-index: 80;
+  padding-inline-start: var(--spacing-8);
+}
+
+.previewCard {
+  box-sizing: border-box;
+  inline-size: calc(var(--size-60) * 5);
+  max-block-size: 100dvh;
+  overflow-y: auto;
+  padding: var(--spacing-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-12);
+  background: var(--color-background-surface);
+  color: var(--color-content-default);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--typography-body-default-font-family);
+  text-align: start;
+}
+
+.previewTitle {
+  margin: 0;
+  padding: var(--spacing-4) var(--spacing-16) var(--spacing-8);
+  font-size: var(--typography-font-size-20);
+  font-weight: var(--typography-font-weight-600);
+  line-height: var(--size-28);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .item {
     transition: none;

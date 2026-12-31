@@ -3,6 +3,9 @@ declare module '*.module.css' {
   export default classes;
 }
 
+/** Sheets imported for their rules only (shared/chart-sheet.css). */
+declare module '*.css';
+
 declare module '*?raw' {
   const content: string;
   export default content;

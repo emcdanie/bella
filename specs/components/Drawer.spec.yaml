@@ -57,7 +57,8 @@ props:
       Width. sm (default): 320, for navigation and filters (BellaComponents Drawer). lg: 640 from a 768 window, the full width on a phone,
       for a session's run or the terminal (CHIP · Dashboard Flow 12, 791:264033 and 791:264846). With side="bottom" it is the height: sm
       hugs the content, lg is 720 tall (both modal), md (25 Nov 2026, the approved Drawer amendment) is half the window and not modal: no
-      scrim, the content above stays in view and usable, the footer clears the home indicator. At the sides md is sm.
+      scrim, the content above stays in view and usable, the footer clears the home indicator. With side="right", md (17 Dec 2026, the
+      approved side peek) is 400 wide and not modal either: no scrim, the page beside it stays in view and usable. side="left" md is sm.
     at: src/components/Drawer/Drawer.tsx:26
   - name: sheetTop
     type: number
@@ -104,6 +105,13 @@ props:
     required: false
     doc: 'Figma "Show action" + "Action": one control in the head before Close, a tertiary Button ("New chat"). Missing = off.'
     at: src/components/Drawer/Drawer.tsx:37
+  - name: lead
+    type: ReactNode
+    required: false
+    doc: >-
+      side="right" size="md": controls at the start of the head's own row, with Action and Close at its end and the title on the line under
+      it, at the panel's full width (the side peek's Up and Down, 17 Dec 2026). Missing = off.
+    at: src/components/Drawer/Drawer.tsx:60
   - name: onBack
     type: () => void
     required: false
@@ -940,10 +948,13 @@ a11y:
   contract: >-
     Verified 2026-10-03: a native <dialog> opened with showModal(), named by its visible title (aria-labelledby). The rest of the page is
     inert while it is open, so Tab stays inside. Esc, the Close button and a click on the scrim close it; focus returns to the element that
-    opened it. Title and content text-primary on the raised surface, 16.73:1 light / 12.93:1 dark (AAA). The slide is 250ms and is dropped
-    under prefers-reduced-motion. The body is a region named "<label>: content"; when it scrolls it is a tab stop with BELLA's focus ring
-    drawn inside, and the keyboard scrolls it. side=bottom: the same dialog, focus trap, Esc and Close; the grab handle is aria-hidden; the
-    rise is 450ms and dropped under prefers-reduced-motion.
+    opened it. Title and content are content/default on background/surface. The slide is 250ms and is dropped under prefers-reduced-motion.
+    The body is a region named "<label>: content"; when it scrolls it is a tab stop with BELLA's focus ring drawn inside, and the keyboard
+    scrolls it. side=bottom: the same dialog, focus trap, Esc and Close; the grab handle is aria-hidden; the rise is 450ms and dropped under
+    prefers-reduced-motion. size md (side=bottom, 25 Nov 2026): opened with show(), not showModal(): no scrim and the page stays usable; Esc
+    and Close still close it and focus returns; a sheet already open when the page loads does not take focus; its footer clears the home
+    indicator (safe area). size md (side=right, 17 Dec 2026): opened with show() like the half sheet: the page is not inert, Esc and Close
+    close it and focus returns.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -956,7 +967,43 @@ a11y:
       value: aria-label
       at: src/components/Drawer/Drawer.tsx:198
 contrast:
-  pairs: []
+  pairs:
+    - label: Title and content
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Status and footer note
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/Drawer/Drawer.stories.tsx

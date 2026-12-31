@@ -69,6 +69,11 @@
   border-radius: var(--border-radius-lg);
 }
 
+/* shape=pill on an icon-only button is the circle in every theme */
+.iconOnly.pill {
+  border-radius: var(--border-radius-round);
+}
+
 .iconOnly.secondary {
   padding: 0;
 }
@@ -173,6 +178,11 @@
   border: 1px solid var(--button-color-border-default);
   background: var(--button-color-background-default);
   transition: background-color var(--motion-duration-150) var(--motion-easing-standard);
+}
+
+/* edge=soft (21 Dec 2026): a hairline at rest; hover and focus darken it as they do the strong one */
+.secondary.softEdge:not(:hover, :focus-visible) {
+  border-color: var(--color-border-subtle);
 }
 
 .secondary:hover:not(:disabled),

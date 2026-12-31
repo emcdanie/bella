@@ -624,14 +624,62 @@ a11y:
   reducedMotion: null
   contract: >-
     role status (alert for danger); the tone in words for screen readers before the title. Icon stroke color/border/utility/<tone> on its
-    fill 3.46:1 lowest (attention, light). Close 44 target. Text 7:1.
+    fill. Close 44 target. Text 7:1.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/Notification/Notification.tsx:96
 contrast:
-  pairs: []
+  pairs:
+    - label: Icon on its fill, success
+      pair: border-utility-success on its own wash over background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-utility-success over --color-background-surface'
+      ratio: 4.42
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.13
+        bella-dark: 7.58
+        chip-light: 5.13
+        chip-dark: 4.42
+    - label: Icon on its fill, info
+      pair: border-utility-info on its own wash over background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 3.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.83
+        bella-dark: 5.54
+        chip-light: 3.83
+        chip-dark: 5.54
+    - label: Icon on its fill, warning
+      pair: border-utility-warning on its own wash over background-surface
+      foreground: '--color-border-utility-warning'
+      background: '--color-background-utility-warning over --color-background-surface'
+      ratio: 3.46
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.46
+        bella-dark: 4.61
+        chip-light: 3.46
+        chip-dark: 4.61
+    - label: Icon on its fill, error
+      pair: border-utility-error on its own wash over background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-utility-error over --color-background-surface'
+      ratio: 3.47
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.47
+        bella-dark: 7.25
+        chip-light: 3.47
+        chip-dark: 7.25
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Notification/Notification.stories.tsx

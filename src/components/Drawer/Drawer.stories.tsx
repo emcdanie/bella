@@ -404,6 +404,74 @@ export const FullHead: Story = {
   },
 };
 
+function PeekHarness() {
+  const [open, setOpen] = useState(false);
+  const [beside, setBeside] = useState(0);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--spacing-12)', justifyItems: 'start' }}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        Peek at the card
+      </Button>
+      <Button variant="secondary" onClick={() => setBeside((n) => n + 1)}>
+        {`Pressed ${beside}`}
+      </Button>
+      <Drawer
+        open={open}
+        onClose={() => setOpen(false)}
+        label="Fill a11y: ClientSwitcher"
+        side="right"
+        size="md"
+        lead={
+          <>
+            <Button variant="secondary" iconOnly icon="NavArrowUp" ariaLabel="Previous card" />
+            <Button variant="secondary" iconOnly icon="NavArrowDown" ariaLabel="Next card" />
+          </>
+        }
+        action={<Button variant="secondary" iconOnly icon="ArrowUpRight" ariaLabel="Open full" />}
+        footer={<Button variant="primary">Accept</Button>}
+        footerNote="Accept keeps it."
+      >
+        <NavList label="Sections" groups={GROUPS} />
+      </Drawer>
+    </div>
+  );
+}
+
+/** side="right", size md (17 Dec 2026, the approved side peek): 400 wide, no scrim, the page beside it still works, the
+ * lead controls on the head's first row and the title under them. */
+export const Peek: Story = {
+  render: () => <PeekHarness />,
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Peek at the card' });
+    await userEvent.click(trigger);
+    const dialog = await waitFor(() => within(document.body).getByRole('dialog', { name: 'Fill a11y: ClientSwitcher' }));
+    await step('400 wide and not modal: the page beside it still works', async () => {
+      expect(dialog.matches(':modal')).toBe(false);
+      await waitFor(() => expect(Math.round(dialog.getBoundingClientRect().width)).toBe(Math.min(400, window.innerWidth)));
+      await userEvent.click(canvas.getByRole('button', { name: 'Pressed 0' }));
+      await expect(canvas.getByRole('button', { name: 'Pressed 1' })).toBeInTheDocument();
+      expect((dialog as HTMLDialogElement).open).toBe(true);
+    });
+    await step('the title sits under the controls', async () => {
+      const up = within(dialog).getByRole('button', { name: 'Previous card' }).getBoundingClientRect();
+      const title = within(dialog).getByRole('heading', { name: 'Fill a11y: ClientSwitcher' }).getBoundingClientRect();
+      expect(title.top).toBeGreaterThanOrEqual(up.bottom);
+      expect(Math.round(title.left)).toBe(Math.round(up.left));
+    });
+    await step('Esc closes it and focus goes back to what opened it', async () => {
+      (dialog as HTMLDialogElement).focus();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(false));
+    });
+    // once it has closed for good (focus back, content gone) it is opened again, so the story's picture shows the panel
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await waitFor(() => expect(dialog.querySelector('h2')).toBeNull());
+    await userEvent.click(trigger);
+    await waitFor(() => expect((dialog as HTMLDialogElement).open).toBe(true));
+  },
+};
+
 /* side="bottom" is the phone sheet: shown at 390, the width Figma draws it */
 const PHONE = { viewport: { value: 'mobile', isRotated: false } };
 

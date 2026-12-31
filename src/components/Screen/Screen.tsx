@@ -16,6 +16,10 @@ export interface ScreenTabs {
 }
 
 export interface ScreenProps {
+  /** One bar across the whole window (17 Dec 2026): a TopBar with lead. It makes the window a frame: the bar and a project strip (IconRail tone frame) are the frame, the menu (IconRail tone sheet) and the page are one sheet inside it. */
+  top?: ReactNode;
+  /** One bar across the window's foot, under the page (a phone's TabBar). */
+  foot?: ReactNode;
   /** The side menu column: a SideMenu, an IconRail, or nothing when it is hidden or stepped out into a Drawer. */
   menu?: ReactNode;
   /** The page's title: the breadcrumb's last segment and the page's one h1. */
@@ -35,16 +39,17 @@ export interface ScreenProps {
 
 /**
  * The page frame (CHIP / Screen in Figma): the side menu, one top row (lead, title, actions), the tabs and the
- * content, which is the only part that scrolls. The frame is the window's height; the menu keeps it while the content
+ * content, which is the only part that scrolls. It is the window's height; the menu keeps it while the content
  * scrolls. No data, routes or calls: a product passes its menu, words and parts.
  */
-export default function Screen({ menu, title, lead, actions, tabs, children, overlay, className }: ScreenProps) {
+export default function Screen({ top, foot, menu, title, lead, actions, tabs, children, overlay, className }: ScreenProps) {
   const hasMenu = menu != null && menu !== false;
   return (
     <div
-      className={[styles.screen, hasMenu ? '' : styles.noMenu, className].filter(Boolean).join(' ')}
+      className={[styles.screen, hasMenu ? '' : styles.noMenu, top != null ? styles.withTop : '', foot != null ? styles.withFoot : '', className].filter(Boolean).join(' ')}
       data-bella-component="screen"
     >
+      {top != null ? <div className={styles.top} data-screen-part="top">{top}</div> : null}
       {/* the page first in the source, so the top row's first control comes before the menu for the keyboard; the grid
           puts the menu back on the left */}
       <div className={styles.main} data-screen-part="main">
@@ -83,6 +88,7 @@ export default function Screen({ menu, title, lead, actions, tabs, children, ove
           {menu}
         </div>
       ) : null}
+      {foot != null ? <div className={styles.foot} data-screen-part="foot">{foot}</div> : null}
       {overlay}
     </div>
   );

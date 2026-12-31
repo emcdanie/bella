@@ -327,14 +327,45 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A nav landmark named by label (default 'Main'; the SideMenu also defaults to 'Main',
+    so two on one page need different labels). It holds the CHIP mark or the app's logo (BrandMark's own name), the NavItem children and an
+    optional end item; the rail adds no role to them. Not a tab stop and no keys of its own: Tab goes to the NavItems inside it in source
+    order, the end item last. The rail draws no text. Its ground is background/surface and its 1px right edge is border/default drawn as an
+    inset shadow, a divider that no control depends on. Text and marks on that ground are NavItem's: content/default, and content/subtle for
+    icons. The width is layout/rail/width (72), so a NavItem's 44 square fits; the rail is not a target itself. Sizes from the CSS; no
+    browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-label
       at: src/components/IconRail/IconRail.tsx:31
 contrast:
-  pairs: []
+  pairs:
+    - label: Label
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Icon
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
   derived: []
 codeExample:
   file: src/components/IconRail/IconRail.stories.tsx

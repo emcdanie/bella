@@ -16,6 +16,9 @@ export interface ListRowProps {
 
   /** Figma "layout". stacked: zones sit on the title line, text column stacks. inline: one line, every zone centred. */
   layout?: 'stacked' | 'inline';
+  /** One line, always: the title is cut with an ellipsis, the value label and sub value sit side by side, no side padding (a
+   * list on a soft card: CHIP Components' History, 21 Dec 2026). Give the row an onClick that shows the whole of it. */
+  oneLine?: boolean;
   /** Figma state=selected. Light blue, never pink. Hover, pressed and focus come from the row being a target (`href` / `onClick`). */
   selected?: boolean;
   /** Figma "Left" › "↳ Icon well". An IconWell. */
@@ -144,6 +147,7 @@ function ZonedRow({
   action,
   titleAs = 'span',
   layout = 'stacked',
+  oneLine = false,
   selected = false,
   iconWell,
   pin,
@@ -200,6 +204,7 @@ function ZonedRow({
     interactive ? styles.interactive : '',
     selected ? styles.selected : '',
     bar ? styles.hasBar : '',
+    oneLine ? styles.oneLine : '',
     className,
   ]
     .filter(Boolean)

@@ -748,7 +748,14 @@ a11y:
     selector: .curve[data-draw]
     declaration: 'animation: none'
     at: src/components/MapLine/MapLine.module.css:235
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. Decided 26 Nov 2026: the line is read as the link it draws, 'A connects to B' (WCAG
+    1.3.1). Missing in the code: a screen reader hears nothing. Every direction renders a span with aria-hidden=true; the curve's svg is
+    named 'Connection' (and its travelling highlight 'Highlight travelling along the connection') but both sit inside that hidden span; no
+    prop names the two ends. The part's description and TSDoc still call it decorative. Not interactive and not a tab stop, no keys, no
+    target. A dashed line (an optional path, or a step not yet done) says so by its style alone. Motion (curve only): draw-in and travel are
+    off under reduced motion. The thin curve is border/default, under 3:1 in every theme (a gap). Sizes from the CSS; no browser or screen
+    reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -758,7 +765,199 @@ a11y:
       value: aria-label="Highlight travelling along the connection"
       at: src/components/MapLine/MapLine.tsx:125
 contrast:
-  pairs: []
+  pairs:
+    - label: Line, on the card
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Line, on the page
+      pair: border-strong on background-default
+      foreground: '--color-border-strong'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
+    - label: Selected line, on the card
+      pair: border-brand on background-surface
+      foreground: '--color-border-brand'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Selected line, on the page
+      pair: border-brand on background-default
+      foreground: '--color-border-brand'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 5.41
+        chip-dark: 7.09
+    - label: Accent line, on the card
+      pair: border-accent-1 on background-surface
+      foreground: '--color-border-accent-1'
+      background: '--color-background-surface'
+      ratio: 3.78
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.78
+        bella-dark: 5.31
+        chip-light: 3.78
+        chip-dark: 5.31
+    - label: Accent line, on the page
+      pair: border-accent-1 on background-default
+      foreground: '--color-border-accent-1'
+      background: '--color-background-default'
+      ratio: 3.53
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.53
+        bella-dark: 6.72
+        chip-light: 3.53
+        chip-dark: 6.72
+    - label: Danger line, on the card
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Danger line, on the page
+      pair: border-utility-error on background-default
+      foreground: '--color-border-utility-error'
+      background: '--color-background-default'
+      ratio: 3.77
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.77
+        bella-dark: 7.31
+        chip-light: 3.77
+        chip-dark: 7.31
+    - label: Arrow, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Arrow, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Accent arrow, on the card
+      pair: content-accent on background-surface
+      foreground: '--color-content-accent'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Accent arrow, on the page
+      pair: content-accent on background-default
+      foreground: '--color-content-accent'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Danger arrow, on the card
+      pair: content-utility-error on background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-surface'
+      ratio: 8
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.75
+        bella-dark: 8
+        chip-light: 8.75
+        chip-dark: 8
+    - label: Danger arrow, on the page
+      pair: content-utility-error on background-default
+      foreground: '--color-content-utility-error'
+      background: '--color-background-default'
+      ratio: 8.16
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.16
+        bella-dark: 10.12
+        chip-light: 8.16
+        chip-dark: 10.12
+    - label: Thin curve, on the card
+      pair: border-default on background-surface
+      foreground: '--color-border-default over --color-background-surface'
+      background: '--color-background-surface'
+      ratio: 1.16
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.16
+        bella-dark: 1.5
+        chip-light: 1.51
+        chip-dark: 1.5
+    - label: Thin curve, on the page
+      pair: border-default on background-default
+      foreground: '--color-border-default over --color-background-default'
+      background: '--color-background-default'
+      ratio: 1.08
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.08
+        bella-dark: 1.89
+        chip-light: 1.5
+        chip-dark: 1.89
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/MapLine/MapLine.stories.tsx

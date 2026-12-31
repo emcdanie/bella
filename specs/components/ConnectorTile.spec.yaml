@@ -559,11 +559,53 @@ a11y:
     selector: .glow
     declaration: 'animation: none'
     at: src/components/ConnectorTile/ConnectorTile.module.css:92
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A section with no name of its own, so not a landmark. The service name is an h3, the
+    value and the detail are paragraphs, and the status is a StatusDot whose word is read as text; the app tile is the consumer's. Not a tab
+    stop and no keys: the one action is a Button the consumer passes, with its own focus ring and 44 target. A changed value glows once
+    (brand-subtle wash, 900 ms; none under reduced motion); there is no live region, so a screen reader is not told that the value changed
+    (a gap). The status word and dot are StatusDot's record. The card edge is border/subtle, a decoration no control depends on. Sizes from
+    the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Name and value
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Detail
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Value, on its glow
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/ConnectorTile/ConnectorTile.stories.tsx

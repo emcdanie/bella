@@ -144,6 +144,16 @@ Built by `tokens/build.mjs` from the Figma Foundations export. Do not edit. Valu
 | `--color-neutral-black-alpha-60` | `#00000099` | Black at 60% opacity. Global; used through Tier 2 (the scrim in the dark themes, 17 Nov 2026). |
 | `--color-third-party-git` | `#f05133` | Another company’s logo colour, exact, logos only. |
 | `--color-third-party-claude` | `#d97757` | Another company’s logo colour, exact, logos only. |
+| `--color-gloss-cream` | `#ece6d6` | Cream sheet and frame of the cover look. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-black` | `#111214` | Black frame and lines of the cover look. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-lemon` | `#fefa74` | Lemon label of the cover look. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-lemon-top` | `#fffdb8` | Top of the glossy lemon label. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-lemon-low` | `#e9e25a` | Foot of the glossy lemon label. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-blue-top` | `#9fd3f3` | Top of the glossy blue block. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-blue-low` | `#3f97d1` | Foot of the glossy blue block. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-key-top` | `#2a2c31` | Top of the glossy keycap (BELLA tile, chips). Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-key-mid` | `#16171a` | Middle of the glossy keycap. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
+| `--color-gloss-key-low` | `#0b0c0d` | Foot of the glossy keycap. Gloss set for the cover look (Welcome B2, picked 8 Dec 2026). Code first; Figma catches up. |
 | `--spacing-4` | `4px` | Value: 4 in every mode. |
 | `--spacing-8` | `8px` | Value: 8 in every mode. |
 | `--spacing-12` | `12px` | Value: 12 in every mode. |

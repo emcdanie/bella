@@ -513,14 +513,68 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A div row, not a landmark. The title is a span with role=heading and aria-level
+    (default 2; titleLevel 3 or 4; 0 makes it plain text), because it sits inside TextStack's inline title. The number, its words and the
+    description are plain text read in source order after the title. The IconWell is decorative (no label). Not a tab stop and no keys of
+    its own: the optional action is a Button the consumer passes, with its own focus ring and 44 target, and the row wraps so the action
+    drops under the text instead of clipping. The well's ink on its wash is IconWell's record. Sizes: title 20 (16 with size=card),
+    everything else 16; nothing under 16. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-level
       at: src/components/SectionHead/SectionHead.tsx:74
 contrast:
-  pairs: []
+  pairs:
+    - label: Title and number, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Title and number, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Words and description, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Words and description, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/SectionHead/SectionHead.stories.tsx

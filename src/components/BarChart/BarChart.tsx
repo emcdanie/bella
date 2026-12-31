@@ -5,6 +5,7 @@ import Icon from '../Icon/Icon';
 import SegmentedControl from '../SegmentedControl/SegmentedControl';
 import { useReducedMotion } from '../shared/useCountTo';
 import styles from './BarChart.module.css';
+import '../shared/chart-sheet.css';
 
 export type BarChartRange = 'day' | 'week' | 'month' | 'year';
 

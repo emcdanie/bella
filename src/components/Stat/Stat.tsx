@@ -44,9 +44,10 @@ export interface StatProps {
   /**
    * `"display"` is the presenting size (deck plan, 23 Nov 2026): the figure in Geist Mono Bold 88 for a
    * slide read from the back of a room. Default `"default"` is the 40 card figure. The label, change
-   * line and sparkline keep their sizes; the 16 floor is untouched.
+   * line and sparkline keep their sizes; the 16 floor is untouched. `"inline"` is one line for a page's head: the figure at
+   * 24 with its label after it ("7/9 Checks", CHIP Components, the board of 18 Dec 2026).
    */
-  size?: 'default' | 'display';
+  size?: 'default' | 'display' | 'inline';
   /** Extra classes on the root. */
   className?: string;
 }
@@ -89,7 +90,7 @@ export default function Stat({
   const fill = measured && typeof measure === 'number' ? Math.min(1, Math.max(0, measure)) : null;
   return (
     <dl
-      className={[styles.stat, size === 'display' ? styles.display : '', className].filter(Boolean).join(' ')}
+      className={[styles.stat, size === 'display' ? styles.display : size === 'inline' ? styles.inline : '', className].filter(Boolean).join(' ')}
       data-bella-component="stat"
       data-measured={measured ? undefined : 'false'}
       data-bella-reveal={spark ? '' : undefined}

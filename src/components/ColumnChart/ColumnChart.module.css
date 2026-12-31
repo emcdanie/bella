@@ -1,0 +1,230 @@
+/* Column chart (CHIP chart sheet, 19 Dec 2026). Tokens only. A column: 12 corner on the pale striped track, the picked one
+ * light blue; the value pill 32 high on top; the target a 2 dashed info-blue line with its label in a pill. */
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-12);
+  min-inline-size: 0;
+  container-type: inline-size;
+}
+
+.md {
+  flex: 1 1 auto;
+}
+
+.frame {
+  display: flex;
+  gap: var(--spacing-12);
+  flex: 1 1 auto;
+  padding-block-start: var(--spacing-20);
+}
+
+.md .frame {
+  min-block-size: calc(var(--spacing-80) * 3);
+}
+
+.sm .frame {
+  min-block-size: calc(var(--spacing-80) + var(--spacing-48));
+}
+
+.sm {
+  max-inline-size: calc(var(--spacing-80) * 4);
+}
+
+.scale {
+  position: relative;
+  inline-size: var(--spacing-32);
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-subtle);
+}
+
+.scale span {
+  position: absolute;
+  inset-inline-end: 0;
+  translate: 0 50%;
+  line-height: 1;
+}
+
+.plot {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  gap: var(--spacing-8);
+  min-inline-size: 0;
+}
+
+.cell {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+button.cell {
+  cursor: pointer;
+}
+
+button.cell:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--border-radius-12);
+}
+
+.column {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-radius: var(--border-radius-12);
+  background: var(--color-background-subtle) repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-background-surface) 70%, transparent) 0 var(--size-4), transparent var(--size-4) var(--size-12));
+}
+
+.cell[data-picked] .column {
+  background: var(--chart-pick, var(--color-background-brand));
+}
+
+.pill {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--spacing-32);
+  padding-inline: var(--spacing-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-round);
+  background: var(--color-background-surface);
+  box-shadow: 0 0 0 var(--spacing-4) var(--color-background-surface), var(--shadow-sm);
+  white-space: nowrap;
+  line-height: 1;
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-700);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-content-default);
+}
+
+.cell[data-picked] .pill {
+  border-color: var(--chart-pick, var(--color-background-brand));
+  background: var(--chart-pick, var(--color-background-brand));
+  color: var(--chart-on-pick, var(--color-content-brand-knockout));
+}
+
+.cell[data-empty] .pill {
+  inset-block-end: var(--spacing-4);
+  translate: -50% 0;
+  color: var(--color-content-subtle);
+}
+
+/* the target line sits behind the columns' pills; its label pill starts the line */
+.line {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  border-block-start: var(--border-width-2) dashed var(--chart-line, var(--color-border-utility-info));
+  pointer-events: none;
+}
+
+.target {
+  position: absolute;
+  inset-inline-start: 0;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--spacing-32);
+  padding-inline: var(--spacing-12);
+  border: var(--border-width-2) solid var(--chart-line, var(--color-border-utility-info));
+  border-radius: var(--border-radius-round);
+  background: var(--color-background-surface);
+  white-space: nowrap;
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-600);
+  color: var(--color-content-default);
+}
+
+/* two parts of one total, one laid over the other with a 3 gap of surface */
+.overlap .plot {
+  gap: 0;
+}
+
+.overlap .cell + .cell {
+  margin-inline-start: calc(-1 * var(--spacing-24));
+  z-index: 1;
+}
+
+.overlap .column {
+  background: var(--chart-work, var(--color-background-utility-warning-mark));
+  /* a ring in the card's own colour between the two; an outline, so the column is not read as a raised card */
+  outline: var(--border-width-2) solid var(--color-background-surface);
+}
+
+.overlap .cell + .cell .column {
+  background: var(--chart-work, var(--color-background-utility-warning-mark)) repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-background-surface) 70%, transparent) 0 var(--size-4), transparent var(--size-4) var(--size-12));
+}
+
+.labels {
+  display: flex;
+  gap: var(--spacing-8);
+  text-align: center;
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-subtle);
+}
+
+.labels[data-scale] {
+  padding-inline-start: calc(var(--spacing-32) + var(--spacing-12));
+}
+
+.labels span {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.labels span[data-picked] {
+  color: var(--color-content-default);
+  font-weight: var(--typography-font-weight-600);
+}
+
+/* a narrow card: only the picked value and every other month; not measured is a bare dash, so two never collide */
+@container (max-width: 560px) {
+  .md .cell:not([data-picked]):not([data-empty]) .pill {
+    display: none;
+  }
+  .md .cell[data-empty] .pill {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .md .labels span:nth-child(even) {
+    visibility: hidden;
+  }
+  .md .target {
+    display: none;
+  }
+  .md .plot,
+  .md .labels {
+    gap: var(--spacing-4);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .column,
+  .pill {
+    forced-color-adjust: none;
+  }
+}

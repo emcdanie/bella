@@ -665,7 +665,7 @@ a11y:
   contract: >-
     Verified 2026-11-07: the code is a focusable region named by its title; line numbers are aria-hidden; Copy is a 44px icon button named
     "Copy <title>" with a tooltip, and Copied is announced. Every syntax colour is 7:1 or more on the code ground and on added and removed
-    lines, all four themes, checked in the gate. No marked line (Elleta's rule: no current-line highlight unless the page explains it).
+    lines, all four themes, checked in the gate. No marked line (rule: no current-line highlight unless the page explains it).
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -678,7 +678,127 @@ a11y:
       value: aria-live="polite"
       at: src/components/CodeBlock/CodeBlock.tsx:126
 contrast:
-  pairs: []
+  pairs:
+    - label: Line being read, foreground
+      pair: syntax foreground on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-foreground'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 12.39
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 14.57
+        bella-dark: 12.39
+        chip-light: 14.57
+        chip-dark: 12.39
+    - label: Line being read, keyword
+      pair: syntax keyword on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-keyword'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 7.62
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.62
+        bella-dark: 8.79
+        chip-light: 7.62
+        chip-dark: 8.79
+    - label: Line being read, string
+      pair: syntax string on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-string'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 7.61
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.51
+        bella-dark: 7.61
+        chip-light: 8.51
+        chip-dark: 7.61
+    - label: Line being read, number
+      pair: syntax number on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-number'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 9.53
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.74
+        bella-dark: 9.53
+        chip-light: 10.74
+        chip-dark: 9.53
+    - label: Line being read, comment
+      pair: syntax comment on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-comment'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 8.27
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.63
+        bella-dark: 8.27
+        chip-light: 9.63
+        chip-dark: 8.27
+    - label: Line being read, function
+      pair: syntax function on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-function'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 7.74
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.62
+        bella-dark: 7.74
+        chip-light: 8.62
+        chip-dark: 7.74
+    - label: Line being read, tag
+      pair: syntax tag on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-tag'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 7.91
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.91
+        bella-dark: 9.02
+        chip-light: 7.91
+        chip-dark: 9.02
+    - label: Line being read, attr
+      pair: syntax attr on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-attr'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 10.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.74
+        bella-dark: 10.09
+        chip-light: 10.74
+        chip-dark: 10.09
+    - label: Line being read, punct
+      pair: syntax punct on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-punct'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 7.7
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.7
+        bella-dark: 8.51
+        chip-light: 7.7
+        chip-dark: 8.51
+    - label: Line being read, line-number
+      pair: syntax line-number on the line being read (blue wash over the code ground)
+      foreground: '--color-content-syntax-line-number'
+      background: '--color-background-wash-blue over --color-background-syntax-background'
+      ratio: 8.27
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.63
+        bella-dark: 8.27
+        chip-light: 9.63
+        chip-dark: 8.27
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/CodeBlock/CodeBlock.stories.tsx

@@ -138,11 +138,40 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A span, decorative by default: its Icon is aria-hidden because the row names the
+    target. With label the glyph is role=img named by it. Not a tab stop and no keys: the whole row is the target and Trailing only marks
+    it. Its 44 by 44 hit area is a ::after box on the span, not an interactive element, so it adds no target of its own and does not make
+    the row one. The glyph is content/subtle. Sizes: the frame is 24 wide; the glyph is 24 (the › is a 32 box with a 1.5 line). Sizes from
+    the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Glyph, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Glyph, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: >-

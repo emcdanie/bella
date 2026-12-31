@@ -609,12 +609,8 @@ a11y:
     are the browser's: Tab to reach it, Enter or Space to press it. list draws the app's Menu under the button, 4 below and on its left
     edge, never over the name; the Menu brings its own arrow keys, Esc and Tab, and the app gives focus back to the switcher. Without list
     the part draws no list, so the listbox it announces is the consumer's to build with its own keys (a gap: the popup role promises more
-    than this part provides). Focus ring on focus-visible only: border/focus, 4 wide, 4 gap, outside, following the 12 corner; 5.41:1 worst
-    on the page and 5.60:1 worst on the card. Target: the whole row, min-height 64 (tile) or 68 (plain), full width, so 44 is met. Ratios
-    (worst of BELLA light, BELLA dark, Chip light, Chip dark): name content/default 10.99:1 on the card (13.90:1 on the page); caption
-    content/subtle 7.54:1 on the card; both on the hover fill (the nav-list hover over the card) 8.86:1 and 7.34:1; the ⇅ and ⌄ marks are
-    content/subtle, 7.34:1 on the hover fill. Transition off under reduced motion. Ratios taken with the maths in
-    scripts/contrast-pairs.mjs, target sizes from the CSS; no browser or screen reader checked any of this.
+    than this part provides). Focus ring on focus-visible only: border/focus, 4 wide, 4 gap, outside, following the 12 corner. Target: the
+    whole row, min-height 64 (tile) or 68 (plain), full width, so 44 is met. Transition off under reduced motion.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -627,7 +623,119 @@ a11y:
       value: aria-hidden="true"
       at: src/components/ClientSwitcher/ClientSwitcher.tsx:87
 contrast:
-  pairs: []
+  pairs:
+    - label: Name, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Name, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Caption
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Name, hover
+      pair: content-default on background-subtle
+      foreground: '--color-content-default'
+      background: '--color-background-subtle'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 13.9
+        bella-dark: 18.09
+    - label: Name, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Caption and marks, hover
+      pair: content-subtle on background-subtle
+      foreground: '--color-content-subtle'
+      background: '--color-background-subtle'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 7.34
+        bella-dark: 12.42
+    - label: Caption and marks, hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.7
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: src/components/ClientSwitcher/ClientSwitcher.stories.tsx

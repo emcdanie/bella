@@ -36,6 +36,14 @@ export interface TreeItemProps {
   /** status: the dot at the row's right end, after the count, without its halo (CHIP Components right panel, her yes 26
    *  Nov 2026: "Focus ring 4px ●"). Off: the dot leads the row, as published. */
   dotEnd?: boolean;
+  /** status, with dotEnd: a passing row ends in a green check in place of its dot, and a row with a value says it in words with no
+   *  dot beside them (CHIP Components' checks, 18 Dec 2026: fewer dots). */
+  tick?: boolean;
+  /** status: the row opens its own detail under it; `open` says whether it is. */
+  opens?: boolean;
+  /** status: a small pink dot before the label: picking the row lights the same dot on the part. false keeps its room, so
+   *  the labels line up. Missing = no room kept. */
+  marksPart?: boolean;
   /** status: the dot's word, its accessible name ("Passes"), so the state is never only a colour. */
   word?: string;
   /** A 1px line under the row in border/default, to part it from the next row of a list (CHIP Components right panel,
@@ -80,6 +88,9 @@ export default function TreeItem({
   status = 'passed',
   tone = 'attention',
   dotEnd = false,
+  tick = false,
+  opens = false,
+  marksPart,
   word,
   showDivider = false,
   icon = 'ViewGrid',
@@ -98,9 +109,10 @@ export default function TreeItem({
       {kind === 'branch' ? <IconWell size="sm" tone={BRANCH[status].tone} icon={BRANCH[status].icon} label={BRANCH[status].word} /> : null}
       {/* every status dot shows its halo (Project panel, 21 Nov publish: "status dots have a halo") */}
       {kind === 'status' && !dotEnd ? <StatusDot tone={tone} label={word} showLabel={false} /> : null}
+      {kind === 'status' && marksPart != null ? <span className={[styles.mark, marksPart ? styles.marked : ''].filter(Boolean).join(' ')} aria-hidden="true" /> : null}
       <span className={styles.label}>{label}</span>
-      {counted ? <span className={kind === 'status' ? styles.total : styles.count}>{count}</span> : null}
-      {kind === 'status' && dotEnd ? <StatusDot tone={tone} label={word} showLabel={false} showWash={false} /> : null}
+      {counted ? <span className={kind === 'status' ? [styles.total, /[a-z]{3}/i.test(String(count)) ? styles.words : ''].filter(Boolean).join(' ') : styles.count}>{count}</span> : null}
+      {kind === 'status' && dotEnd && tick && tone === 'success' ? <Icon name="Check" size="md" label={word ?? 'Passes'} className={styles.tick} /> : kind === 'status' && dotEnd && !(tick && counted) ? <StatusDot tone={tone} label={word} showLabel={false} showWash={false} /> : null}
       {needsWork && (kind === 'group' || kind === 'item') ? (
         <StatusDot tone="attention" showWash={false} label="needs work" showLabel={false} />
       ) : null}
@@ -113,7 +125,7 @@ export default function TreeItem({
   const controlProps = {
     className: [styles.row, styles[kind]].join(' '),
     'aria-current': current ? ('page' as const) : undefined,
-    'aria-expanded': expandable ? open : undefined,
+    'aria-expanded': expandable || opens ? open : undefined,
     onClick,
   };
   const control = href ? (

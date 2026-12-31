@@ -379,7 +379,14 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A td, or a th: kind=header renders th scope=col with aria-sort when sort is set (none,
+    ascending or descending; the ⇅ and arrow mark is aria-hidden), and rowHeader renders a body cell as th scope=row. Not interactive and
+    not a tab stop: it has no keys, and a header with sort is a label, not a button, so sorting itself is the consumer's to wire (a gap:
+    aria-sort without a control that sorts). kind=link puts the consumer's Link inside, with its own focus ring and target; kind=tag draws a
+    line Tag; kind=swatch hides the colour square (aria-hidden) and the hex text names it. Target: block-size 44 (a table cell grows to at
+    least that), padding 8 and 16. The bottom edge is border/default, a divider, not a boundary a control depends on. All text 16. Sizes
+    from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -389,7 +396,91 @@ a11y:
       value: aria-hidden="true"
       at: src/components/TableCell/TableCell.tsx:73
 contrast:
-  pairs: []
+  pairs:
+    - label: Text, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Text, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Header, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Header, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Header, row hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.34
+        bella-dark: 7.54
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Selected text, on the card
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Selected text, on the page
+      pair: content-default on background-brand-subtle-hover over background-default (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-default'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 8.63
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TableCell/TableCell.stories.tsx

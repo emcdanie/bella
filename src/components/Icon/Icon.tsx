@@ -1,5 +1,5 @@
 import React, { type CSSProperties } from 'react';
-import { GLYPHS, BRAND_GLYPHS, BRAND_VIEWBOX, type BrandName, type IconName } from './registry';
+import { GLYPHS, BRAND_GLYPHS, BRAND_VIEWBOX, LOGO_GLYPHS, type BrandName, type IconName, type LogoName } from './registry';
 
 export type { IconName };
 
@@ -31,14 +31,15 @@ const STROKE = '1.8';
 
 export default function Icon({ name, size = 'md', label, className, style }: IconProps) {
   const brand = name in BRAND_GLYPHS;
-  const paths: readonly string[] = brand ? BRAND_GLYPHS[name as BrandName] : GLYPHS[name as keyof typeof GLYPHS];
+  const logo = name in LOGO_GLYPHS ? LOGO_GLYPHS[name as LogoName] : null;
+  const paths: readonly string[] = logo ? [] : brand ? BRAND_GLYPHS[name as BrandName] : GLYPHS[name as keyof typeof GLYPHS];
   return (
     <svg
       data-bella-icon=""
-      data-bella-brand={brand ? '' : undefined}
-      viewBox={(brand && BRAND_VIEWBOX[name as BrandName]) || '0 0 24 24'}
+      data-bella-brand={brand || logo ? '' : undefined}
+      viewBox={logo?.viewBox ?? ((brand && BRAND_VIEWBOX[name as BrandName]) || '0 0 24 24')}
       fill={brand ? 'currentColor' : 'none'}
-      stroke={brand ? 'none' : 'currentColor'}
+      stroke={brand || logo ? 'none' : 'currentColor'}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -50,11 +51,14 @@ export default function Icon({ name, size = 'md', label, className, style }: Ico
       style={{
         width: ICON_SIZE[size],
         height: ICON_SIZE[size],
-        strokeWidth: brand ? undefined : STROKE,
+        strokeWidth: brand || logo ? undefined : STROKE,
         flexShrink: 0,
         ...style,
       }}
     >
+      {logo?.paths.map((p) => (
+        <path key={p.d} d={p.d} fill={p.fill} />
+      ))}
       {paths.map((d) => (
         <path key={d} d={d} />
       ))}

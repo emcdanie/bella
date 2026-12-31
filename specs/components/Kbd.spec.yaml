@@ -250,15 +250,27 @@ a11y:
   reducedMotion: null
   contract: >-
     Verified 2026-10-03: a kbd element with nested kbd per key, never focusable. With label, the glyphs are aria-hidden and the label is
-    read. Caps content/subtle on a white plate (background/surface, Figma Kbd 156:117, 18 Nov): 8.53:1 BELLA and Chip light, 7.54:1 BELLA
-    dark, 10.99:1 Chip dark (AAA, measured 20 Nov 2026). The cap edge is a decorative hairline. Mono at the 16px floor.
+    read. Caps content/subtle on a white plate (background/surface, Figma Kbd 156:117, 18 Nov). The cap edge is a decorative hairline. Mono
+    at the 16px floor.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/Kbd/Kbd.tsx:31
 contrast:
-  pairs: []
+  pairs:
+    - label: Caps
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/Kbd/Kbd.stories.tsx

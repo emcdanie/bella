@@ -1060,24 +1060,81 @@ a11y:
     Drafted 2026-11-26 from the .tsx, CSS and tokens. A section with no name of its own, so not a landmark. The header is a link (href), a
     button (onOpen) or plain text, named by the title; the ↗ is decorative. When it opens something, the header's ::after stretches over the
     whole card, so the card is one target; a footer action, the bar and the sparkline sit above it (z-index 1) and stay their own controls.
-    chart=unmeasured: "Not measured" and the reason are plain text after the title (content/default and content/subtle on the card, 7.54:1
-    lowest), with no progressbar and no footer. The figure counts up as drawing only (aria-hidden) and a visually hidden copy carries the
-    final value; a trend arrow is read as 'Up' or 'Down'. With a meter the bar is Progress (role=progressbar, a hidden summary, and
-    tabIndex=0 because the callout is always on), so a card with a meter has the header, the bar and any footer action as tab stops. Keys
-    are the browser's: Tab, Enter on a link, Enter or Space on a button; no others. Focus ring on the header, focus-visible: border/focus, 4
-    wide, 4 gap, outside; 5.41:1 worst on the page, 5.60:1 worst on the card. Target: the header row min-height 44, and the whole card when
-    it opens something. The focusable bar is not 44 (see Progress). Ratios on the card, worst of the four themes: title, figure and value
-    content/default 10.99:1; label, unit, context, comparison and caption content/subtle 7.54:1 (the label and context lines are 14, meta);
-    header on its hover wash (brand-subtle over the card) content/default 8.86:1. The neutral well's glyph is content/utility/info on the
-    neutral wash and is not measured here. Draw-in and count-up are off under reduced motion. Ratios taken with the maths in
-    scripts/contrast-pairs.mjs, sizes from the CSS; no browser or screen reader checked any of this.
+    chart=unmeasured: "Not measured" and the reason are plain text after the title (content/default and content/subtle), with no progressbar
+    and no footer. The figure counts up as drawing only (aria-hidden) and a visually hidden copy carries the final value; a trend arrow is
+    read as 'Up' or 'Down'. With a meter the bar is Progress (role=progressbar, a hidden summary, and tabIndex=0 because the callout is
+    always on), so a card with a meter has the header, the bar and any footer action as tab stops. Keys are the browser's: Tab, Enter on a
+    link, Enter or Space on a button; no others. Focus ring on the header, focus-visible: border/focus, 4 wide, 4 gap, outside. Target: the
+    header row min-height 44, and the whole card when it opens something. The focusable bar is not 44 (see Progress). The neutral well's
+    glyph is content/utility/info on the neutral wash and is not measured here. Draw-in and count-up are off under reduced motion. Sizes
+    from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/StatCard/StatCard.tsx:214
 contrast:
-  pairs: []
+  pairs:
+    - label: Title, figure and value
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Label, unit, context and caption
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Header, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: src/components/StatCard/StatCard.stories.tsx

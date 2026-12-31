@@ -138,7 +138,16 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. It has no colour of its own, so it states no ratio; what it shows keeps its own
+    (decided 26 Nov 2026: a11y.contrast none, no pair). Live children: a div named by title, role=img and inert when not interactive (a
+    still picture: nothing inside is read or reached), or role=group named by title when interactive, the children then reached in their own
+    order. With src: an iframe titled by title, tabIndex -1 and pointer-events off when not interactive (I am guessing every browser then
+    also keeps the page inside it out of the tab order; not checked). No keys, focus ring or target of its own: an interactive frame takes
+    whatever its content takes. Gap: the canvas is scaled to container width divided by design width (1280 by default), so text and targets
+    inside are drawn smaller than their CSS size; in a narrow container 16 text draws under 16 and a 44 target under 44, and nothing in the
+    part stops that (it matters most when interactive). No motion of its own. Sizes from the CSS; no browser or screen reader checked any of
+    this.
   targetPx: null
   ariaChips:
     - kind: ARIA

@@ -77,7 +77,7 @@
   display: flex;
   block-size: var(--size-8);
   border-radius: var(--border-radius-round);
-  background: var(--color-border-subtle);
+  background: var(--progress-track, var(--color-border-subtle));
 }
 
 .fill {
@@ -112,7 +112,7 @@
   flex: 1 1 0;
   block-size: var(--size-8);
   border-radius: var(--border-radius-round);
-  background: var(--color-border-subtle);
+  background: var(--progress-track, var(--color-border-subtle));
 }
 
 /* ---- ring ---- */
@@ -160,7 +160,7 @@
 }
 
 .ringTrack {
-  background: var(--color-border-subtle);
+  background: var(--progress-track, var(--color-border-subtle));
 }
 
 .ringArc > .ringFill {
@@ -367,4 +367,104 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ---- ring in parts (chart sheet): 120, 16 thick, round ends ---- */
+.bigRing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--spacing-64) + var(--spacing-48));
+  block-size: calc(var(--spacing-64) + var(--spacing-48));
+}
+
+.bigRing > *,
+.arcPart > * {
+  grid-area: 1 / 1;
+}
+
+.arcPart {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.arcFill {
+  border-radius: var(--border-radius-round);
+  background: conic-gradient(from var(--arc-from), currentColor var(--arc-len), transparent 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--size-16)), currentColor calc(100% - var(--size-16) + var(--border-width-1)));
+}
+
+.arcCap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.arcCap::before {
+  content: '';
+  inline-size: var(--size-16);
+  block-size: var(--size-16);
+  border-radius: var(--border-radius-round);
+  background: currentColor;
+}
+
+.bigValue {
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-24);
+  font-weight: var(--typography-font-weight-700);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-content-default);
+}
+
+.infoInk { color: var(--chart-line, var(--color-border-utility-info)); }
+.successInk { color: var(--chart-pass, var(--color-border-utility-success)); }
+.attentionInk { color: var(--chart-work, var(--color-background-utility-warning-mark)); }
+.dangerInk { color: var(--chart-fail, var(--color-border-utility-error)); }
+.neutralInk { color: var(--color-border-strong); }
+
+/* ---- the chart sheet's depth: a 12 round bar on the pale striped track, no glow, one colour per meaning ---- */
+:global([data-chart-depth]) .track,
+:global([data-chart-depth]) .segment {
+  block-size: var(--size-12);
+  background: var(--chart-track) var(--chart-stripes);
+}
+
+:global([data-chart-depth]) .fill,
+:global([data-chart-depth]) .segment.info,
+:global([data-chart-depth]) .segment.success,
+:global([data-chart-depth]) .segment.attention,
+:global([data-chart-depth]) .segment.danger {
+  min-inline-size: var(--size-12);
+  box-shadow: none;
+}
+
+:global([data-chart-depth]) .fill.success,
+:global([data-chart-depth]) .segment.success {
+  background: var(--chart-pass);
+}
+
+:global([data-chart-depth]) .fill.danger,
+:global([data-chart-depth]) .segment.danger {
+  background: var(--chart-fail);
+}
+
+:global([data-chart-depth]) .fill.attention,
+:global([data-chart-depth]) .segment.attention {
+  background: var(--chart-work);
+  border: var(--border-width-1) solid var(--chart-work-edge);
+}
+
+:global([data-chart-depth]) .fill.info,
+:global([data-chart-depth]) .segment.info {
+  background: var(--chart-line);
+}
+
+/* the scale ends under a bar, when the card gives them */
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-16);
+  color: var(--color-content-subtle);
 }

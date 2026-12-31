@@ -3,7 +3,9 @@ import IconWell from '../IconWell/IconWell';
 import Icon from '../Icon/Icon';
 import StatusDot from '../StatusDot/StatusDot';
 import useCountTo, { formatDiff } from '../shared/useCountTo';
+import Progress from '../Progress/Progress';
 import styles from './SystemHealth.module.css';
+import '../shared/chart-sheet.css';
 
 export interface SystemHealthFail {
   /** Figma Fail row "Name". The check that fails. */
@@ -12,6 +14,8 @@ export interface SystemHealthFail {
   count: ReactNode;
   /** Figma Fail row "Of total". What the number counts, ending in what it says of them ("of 44 fail"; rule 12, Figma Fail row default). */
   ofTotal: ReactNode;
+  /** The row's dot: attention (default) or danger for a check that fails. */
+  tone?: 'attention' | 'danger';
   /** The row opens the failing list: a link. */
   href?: string;
   /** The row opens the failing list: a button. Ignored when `href` is set. */
@@ -50,6 +54,12 @@ export interface SystemHealthProps {
    * target, 251 of 264 pass"). The failing checks are a real list, so they need no hidden table.
    */
   summary?: string;
+  /**
+   * How the share is drawn (chart sheet, 19 Dec 2026). arc (default): 40 ticks with the target tick. sheet: 60 thin ticks over
+   * a half circle, soft to full green up to the share, the number inside, no needle and no target tick. bar: one bar with
+   * the target line, so a gauge can be swapped for a bar in one place.
+   */
+  gauge?: 'arc' | 'sheet' | 'bar';
   className?: string;
   style?: CSSProperties;
 }
@@ -97,6 +107,7 @@ export default function SystemHealth({
   highLabel = 'High',
   countUp = true,
   summary,
+  gauge = 'arc',
   className,
   style,
 }: SystemHealthProps) {
@@ -110,6 +121,7 @@ export default function SystemHealth({
    * aria-valuenow is the real score throughout. */
   const count = useCountTo(pct, countUp ? { from: 0 } : {});
   const lit = Math.round((count.shown / 100) * TICKS);
+  const thin = Math.round((pct / 100) * 60);
   const targetIndex = Math.round((Math.max(0, Math.min(100, target)) / 100) * TICKS);
   const valueText = `${pct}%, ${typeof status === 'string' ? status : ''}`.replace(/, $/, '');
   const t = Math.max(0, Math.min(100, target));
@@ -134,48 +146,76 @@ export default function SystemHealth({
         {subtitle != null ? <p className={styles.subtitle}>{subtitle}</p> : null}
       </div>
 
-      <div className={styles.gaugeBlock}>
-        <div
-          className={styles.gauge}
-          role="meter"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={pct}
-          aria-valuetext={valueText}
-          aria-label={typeof title === 'string' ? title : 'System health'}
-          aria-describedby={summaryId}
-        >
-          <span id={summaryId} className={styles.srOnly} data-bella-summary="">
-            {said}
-          </span>
-          <div className={styles.arc} aria-hidden="true">
-            {Array.from({ length: TICKS }, (_, i) => {
-              const n = i + 1;
-              if (n === targetIndex) {
-                return <span key={i} className={styles.target} style={tickStyle(i, 83.5, 121.5, 10)} />;
-              }
-              const tone = n > lit ? styles.off : styles.on;
-              return <span key={i} className={[styles.tick, tone].join(' ')} style={tickStyle(i, 87.5, 116.5, 6)} />;
-            })}
-          </div>
-          <div className={styles.value} aria-hidden="true">
-            <span className={styles.status} data-bella-meta>{status}</span>
-            <span className={styles.number}>
-              {Math.round(count.shown)}%
-              {count.diff ? (
-                <span key={count.changeKey} className={styles.diff}>
-                  {formatDiff(count.diff)}
-                </span>
-              ) : null}
-            </span>
+      {gauge === 'bar' ? (
+        <div className={styles.gaugeBlock}>
+          <span className={styles.number} aria-hidden="true">{pct}%</span>
+          <Progress label={typeof title === 'string' ? title : 'System health'} value={valueText} showLabel={false} fill={pct} tone="success" target={t} showTarget showTargetLabel={false} summary={said} />
+          <div className={styles.scale}>
+            <span className={styles.end}>{lowLabel}</span>
+            <span className={styles.passed}>{passed}</span>
+            <span className={styles.end}>{highLabel}</span>
           </div>
         </div>
-        <div className={styles.scale}>
-          <span className={styles.end}>{lowLabel}</span>
+      ) : gauge === 'sheet' ? (
+        <div className={styles.gaugeBlock}>
+          <div className={styles.halfGauge} role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={valueText} aria-label={typeof title === 'string' ? title : 'System health'} aria-describedby={summaryId}>
+            <span id={summaryId} className={styles.srOnly} data-bella-summary="">{said}</span>
+            <div className={styles.fan} aria-hidden="true">
+              {Array.from({ length: 60 }, (_, i) => (
+                <span key={i} className={i < thin ? styles.thinOn : styles.thinOff} style={{ '--a': `${-180 + (i * 180) / 59}deg`, '--mix': `${Math.round(45 + (55 * i) / 59)}%` } as CSSProperties} />
+              ))}
+            </div>
+            <div className={styles.mid} aria-hidden="true">
+              <span className={styles.big}>{pct}%</span>
+              <span className={styles.status} data-bella-meta>{status}</span>
+            </div>
+          </div>
           <span className={styles.passed}>{passed}</span>
-          <span className={styles.end}>{highLabel}</span>
         </div>
-      </div>
+      ) : (
+      <div className={styles.gaugeBlock}>
+          <div
+            className={styles.gauge}
+            role="meter"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={pct}
+            aria-valuetext={valueText}
+            aria-label={typeof title === 'string' ? title : 'System health'}
+            aria-describedby={summaryId}
+          >
+            <span id={summaryId} className={styles.srOnly} data-bella-summary="">
+              {said}
+            </span>
+            <div className={styles.arc} aria-hidden="true">
+              {Array.from({ length: TICKS }, (_, i) => {
+                const n = i + 1;
+                if (n === targetIndex) {
+                  return <span key={i} className={styles.target} style={tickStyle(i, 83.5, 121.5, 10)} />;
+                }
+                const tone = n > lit ? styles.off : styles.on;
+                return <span key={i} className={[styles.tick, tone].join(' ')} style={tickStyle(i, 87.5, 116.5, 6)} />;
+              })}
+            </div>
+            <div className={styles.value} aria-hidden="true">
+              <span className={styles.status} data-bella-meta>{status}</span>
+              <span className={styles.number}>
+                {Math.round(count.shown)}%
+                {count.diff ? (
+                  <span key={count.changeKey} className={styles.diff}>
+                    {formatDiff(count.diff)}
+                  </span>
+                ) : null}
+              </span>
+            </div>
+          </div>
+          <div className={styles.scale}>
+            <span className={styles.end}>{lowLabel}</span>
+            <span className={styles.passed}>{passed}</span>
+            <span className={styles.end}>{highLabel}</span>
+          </div>
+        </div>
+      )}
 
       {why != null || failing.length > 0 ? (
         <div className={styles.details}>
@@ -185,7 +225,7 @@ export default function SystemHealth({
               {failing.map((f, i) => {
                 const inner = (
                   <>
-                    <StatusDot tone="attention" showLabel={false} />
+                    <StatusDot tone={f.tone ?? 'attention'} showLabel={false} />
                     {/* name and count wrap as one group: the count sits beside the name, or under it when
                         both do not fit, so a long name keeps its word groups (Health at 1100, 21 Nov) */}
                     <span className={styles.label}>

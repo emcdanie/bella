@@ -836,9 +836,8 @@ a11y:
     declaration: 'transition: none'
     at: src/components/Card/Card.module.css:139
   contract: >-
-    Verified 2026-07-30: title is text-primary on the surface, 12.81:1 light and 12.61:1 worst dark, AAA. Description is text-secondary,
-    7.74:1 light and 7.33:1 worst dark, AAA. Tab label and footer meta sit at the 13px metadata tier, text-secondary, same ratios. The Open
-    action is text-accent, 5.96:1 light and 5.30:1 worst dark, AA, and never stands on colour alone: it carries the word Open beside the
+    Verified 2026-07-30: title is content/default on the surface, description content/body. Tab label and footer meta sit at the 16px
+    reading floor, content/body. The Open action is content/accent, and never stands on colour alone: it carries the word Open beside the
     arrow. One link per card, so one tab stop.
   targetPx: null
   ariaChips:
@@ -846,7 +845,43 @@ a11y:
       value: aria-hidden="true"
       at: src/components/ResourceCard/ResourceCard.tsx:78
 contrast:
-  pairs: []
+  pairs:
+    - label: Title
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Description, tab label and status
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Open action
+      pair: content-accent on background-surface
+      foreground: '--color-content-accent'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
   derived: []
 codeExample:
   file: src/components/ResourceCard/ResourceCard.stories.tsx

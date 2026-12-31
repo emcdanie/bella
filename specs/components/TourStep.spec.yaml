@@ -453,7 +453,14 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A div with role=group and aria-roledescription='tour step', with no accessible name of
+    its own (the count text is not wired to it; a gap). The Pin is not interactive; the text is a paragraph; Close is a tertiary icon Button
+    named 'Close the tour'; Back (only when onBack is passed) and Next or Done are Buttons. Tab order follows the source: Close, Back, Next.
+    Keys are the browser's: Enter or Space; there is no Escape key, no live region, and the part moves no focus: returning focus to the code
+    on close and moving it when the step changes are the consumer's (gaps if it does not). Focus ring and the 44 target are Button's
+    (min-height 44). The red Pin's disc is under the 3:1 mark bar on the card in the light themes (a gap in Pin, not changed here; the
+    number carries it). The card edge is border/default, a decoration. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -463,7 +470,79 @@ a11y:
       value: role=group
       at: src/components/TourStep/TourStep.tsx:33
 contrast:
-  pairs: []
+  pairs:
+    - label: Text
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Count
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Red Pin's number
+      pair: content-on-accent-1 on background-utility-error-knockout (red Pin number)
+      foreground: '--color-content-on-accent-1'
+      background: '--color-background-utility-error-knockout'
+      ratio: 8.67
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.67
+        bella-dark: 8.67
+        chip-light: 8.67
+        chip-dark: 8.67
+    - label: Red Pin's disc
+      pair: the red Pin disc on background-surface
+      foreground: '--color-background-utility-error-knockout'
+      background: '--color-background-surface'
+      ratio: 2.21
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 2.21
+        bella-dark: 5.78
+        chip-light: 2.21
+        chip-dark: 5.78
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TourStep/TourStep.stories.tsx

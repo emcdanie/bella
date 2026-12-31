@@ -23,6 +23,39 @@
   box-shadow: inset calc(-1 * var(--border-width-1)) 0 0 var(--color-border-default);
 }
 
+/* frame: a strip that stands on the app frame, so the frame's colour shows through (17 Dec 2026) */
+.frame {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* sheet: the first column of the sheet inside the frame (17 Dec 2026) */
+.sheet {
+  border-start-start-radius: var(--border-radius-lg);
+  box-shadow: inset calc(-1 * var(--border-width-1)) 0 0 var(--color-border-subtle);
+}
+
+/* with no strip before it, the same 4 of frame as at the sheet's right edge */
+.sheet:first-child {
+  margin-inline-start: var(--spacing-4);
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  inline-size: 100%;
+  min-block-size: 0;
+}
+
+/* a short window scrolls the places, so none is out of reach */
+@media (height < 600px) {
+  .places {
+    overflow-y: auto;
+  }
+}
+
 .logo {
   display: flex;
   align-items: center;
@@ -32,5 +65,9 @@
 
 .end {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-8);
+  inline-size: 100%;
   margin-block-start: auto;
 }

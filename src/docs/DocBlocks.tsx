@@ -11,6 +11,7 @@ import {
 import yaml from 'js-yaml';
 import Kbd from '../components/Kbd/Kbd';
 import Trailing from '../components/Trailing/Trailing';
+import contracts from '../../tokens/contracts.json';
 import kit from './DocsKit.module.css';
 
 /* Shared building blocks for the doc pages. Tokens only: every colour,
@@ -149,6 +150,21 @@ const sectionHeadStyle: React.CSSProperties = {
   margin: 'var(--spacing-32) 0 var(--spacing-16)',
 };
 
+type Measured = { part: string; bar: number | null; ratios: Record<string, number> };
+const plain = (s: string) => s.replace(/[^a-z0-9]/gi, '').toLowerCase();
+/* The figures BELLA's build wrote into the part's contract, as one line: one figure a name, its lowest in any theme
+   (a name can use one colour in BELLA's themes and another in Chip's). */
+function contrastLine(title = ''): string | null {
+  const name = plain(title.split('/').pop() ?? '');
+  const all = (contracts as any).component as Record<string, any>;
+  const key = Object.keys(all).find((k) => plain(k) === name);
+  const rows: Measured[] = (key && all[key].$extensions?.bella?.contrast) || [];
+  if (!rows.length) return null;
+  const lowest = new Map<string, number>();
+  for (const r of rows) lowest.set(r.part, Math.min(lowest.get(r.part) ?? Infinity, ...Object.values(r.ratios)));
+  return `Contrast, the lowest of the themes: ${[...lowest].map(([part, ratio]) => `${part} ${ratio.toFixed(2)}:1`).join('; ')}.`;
+}
+
 /** The component autodocs template (page anatomy, Governance page):
  * description verbatim from the committed source, live primary story, props
  * table, tokens consumed, a11y notes, then the remaining stories. Later
@@ -157,13 +173,13 @@ export function ComponentDocsPage() {
   const resolved = useOf<'meta'>('meta');
   const parameters =
     resolved.type === 'meta' ? (resolved.preparedMeta?.parameters ?? {}) : {};
-  const bellaDocs = (parameters.bellaDocs ?? {}) as { tokens?: string[]; a11y?: string; mergePointer?: string };
+  const bellaDocs = (parameters.bellaDocs ?? {}) as { tokens?: string[]; a11y?: string };
+  const contrast = contrastLine(resolved.type === 'meta' ? resolved.preparedMeta?.title : '');
   return (
     <>
       <Title />
       <Description />
       {/* sidebar preview (2 Dec 2026): where merged pages' content will live */}
-      {bellaDocs.mergePointer && <p>{bellaDocs.mergePointer}</p>}
       <Primary />
       <Controls />
       {bellaDocs.tokens && bellaDocs.tokens.length > 0 && (
@@ -188,6 +204,9 @@ export function ComponentDocsPage() {
           >
             {bellaDocs.a11y}
           </p>
+          {contrast && (
+            <p style={{ fontSize: 'var(--typography-body-default-font-size)', lineHeight: 'var(--typography-line-height-150)', maxWidth: '70ch' }}>{contrast}</p>
+          )}
         </>
       )}
       <Stories />

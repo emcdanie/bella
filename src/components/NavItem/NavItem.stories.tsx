@@ -1,8 +1,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { expectTouchTarget } from '../../testing/behavioral';
 import NavItem from './NavItem';
+import BrandMark from '../BrandMark/BrandMark';
 import cssRaw from './NavItem.module.css?raw';
 import componentContract from '../../../tokens/contracts.json';
 import { ComponentDocsPage } from '../../docs/DocBlocks';
@@ -105,5 +106,43 @@ export const Behavior: Story = {
       expectTouchTarget(canvas.getByRole('link', { name: 'Projects' }));
       expectTouchTarget(canvas.getByRole('button', { name: 'Team' }));
     });
+  },
+};
+
+/** stacked: a place in CHIP's main bar, the icon over its label. preview: what it holds opens beside it on hover and on
+ * keyboard focus, and Esc closes it. */
+export const Stacked: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <div style={{ inlineSize: 72, blockSize: 200 }}>
+      <NavItem stacked label="Work" icon="CheckCircle" href="#work" badge={7} current preview={<NavItem label="Board" icon="ViewGrid" href="#board" />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    const place = canvas.getByRole('link', { name: /Work/ });
+    expect(place).toHaveFocus();
+    await waitFor(() => expect(canvas.getByRole('link', { name: 'Board' })).toBeVisible());
+    await userEvent.tab();
+    expect(canvas.getByRole('link', { name: 'Board' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(canvas.queryByRole('link', { name: 'Board' })).toBeNull());
+    expect(place.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+  },
+};
+
+/** mark and initial: a project's tile, its own mark or its first letter. The label is the name. */
+export const Tiles: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <div style={{ display: 'flex', gap: 'var(--spacing-8)', padding: 'var(--spacing-16)' }}>
+      <NavItem iconOnly label="All projects" initial="All" href="#all" current />
+      <NavItem iconOnly label="CHIP" mark={<BrandMark product="chip" size={40} />} href="#chip" />
+      <NavItem iconOnly label="elleta.design" mark={<BrandMark product="elleta" size={40} />} href="#site" />
+      <NavItem iconOnly label="BELLA" mark={<BrandMark product="bella" size={40} />} href="#bella" />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const name of ['All projects', 'CHIP', 'elleta.design', 'BELLA']) expect(canvas.getByRole('link', { name })).toBeInTheDocument();
   },
 };

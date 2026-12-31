@@ -21,6 +21,62 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* a bar over everything: its own row, the menu and the page share the rest of the window. The window is then a frame, one
+   step darker than the page (the bar and a project strip stand on it), and the menu and the page are one sheet inside it
+   (17 Dec 2026, like Slack's Mac app). */
+.withTop {
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--color-background-lane);
+}
+
+/* in Chip dark the lane colour is a light tint, so the frame is the page's own ground, darker than the sheet */
+:global([data-theme='chip-dark']) .withTop {
+  background: var(--color-background-default);
+}
+
+.top {
+  order: -2;
+  grid-column: 1 / -1;
+  position: relative;
+  /* what opens from the bar or the menu lies over the page's own sticky rows (up to 4) */
+  z-index: 15;
+}
+
+/* a bar at the window's foot: the page ends above it, so nothing is ever under it */
+.withFoot {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.withTop.withFoot {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* the sheet's right side: its corner, and 4 of frame beside it, none at the foot */
+.withTop .main {
+  margin-inline-end: var(--spacing-4);
+  border-start-end-radius: var(--border-radius-lg);
+  overflow: clip;
+}
+
+/* what a page pins to the window (a half sheet that is not modal) stays in the page's own area, beside the menu and above
+   the foot bar, never under them. Modal drawers and toasts are in the browser's top layer, so this does not touch them. */
+.withTop .main,
+.withFoot .main {
+  contain: layout;
+}
+
+.foot {
+  order: 1;
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.withTop .menu {
+  z-index: 14;
+  block-size: auto;
+  min-block-size: 0;
+}
+
 /* the menu keeps the window's height while the content scrolls; after the page in the source, first on screen */
 .menu {
   order: -1;
@@ -55,6 +111,12 @@
   padding-block-start: var(--spacing-8);
 }
 
+/* with no bar and no menu the page's top row is the window's: in a Mac app its title starts after the window's own
+   buttons. Only the title moves, so the actions under it and the tabs keep their full width. */
+.noMenu:not(.withTop) .row > :first-child {
+  padding-inline-start: max(0px, calc(env(titlebar-area-x, 0px) - var(--layout-container-pad)));
+}
+
 /* a page with no tabs: no line under the row; the surface row meeting the page ground is the edge */
 .plain {
   padding-block-end: 0;
@@ -84,6 +146,11 @@
   align-items: center;
   gap: var(--spacing-8);
   min-inline-size: 0;
+}
+
+/* only the first action (what is running) gives way; the buttons after it keep their size, so none covers another */
+.actions > :not(:first-child) {
+  flex-shrink: 0;
 }
 
 /* the tabs' line runs the whole width of the page column: the tab list reaches out over the head's side padding
@@ -132,8 +199,9 @@
   grid-column: 1 / -1;
 }
 
+/* with a bar across the top the product decides when the menu steps out, so the menu keeps its column at any width */
 @media (width < 1024px) {
-  .screen {
+  .screen:not(.withTop) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

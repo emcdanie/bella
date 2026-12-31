@@ -335,3 +335,70 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---- the chart sheet's gauge: 60 thin ticks over a half circle (viewbox 400 x 204, centre 200 196, ticks 142 to 182) ---- */
+.halfGauge {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 400 / 204;
+  container-type: inline-size;
+}
+
+.fan {
+  --u: calc(100cqi / 400);
+  position: absolute;
+  inset: 0;
+}
+
+.thinOn,
+.thinOff {
+  position: absolute;
+  inset-inline-start: calc(200 * var(--u));
+  inset-block-start: calc(196 * var(--u));
+  inline-size: calc(44 * var(--u));
+  block-size: calc(4 * var(--u));
+  margin-block-start: calc(-2 * var(--u));
+  border-radius: var(--border-radius-round);
+  transform-origin: 0 50%;
+  transform: rotate(var(--a)) translateX(calc(140 * var(--u)));
+}
+
+.thinOn {
+  background: color-mix(in srgb, var(--chart-pass, var(--color-border-utility-success)) var(--mix), var(--color-background-subtle));
+}
+
+.thinOff {
+  background: var(--color-background-subtle);
+}
+
+.mid {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-4);
+  line-height: 1;
+}
+
+.big {
+  font-family: var(--typography-number-font-family);
+  font-size: min(var(--typography-font-size-40), 12cqi);
+  font-weight: var(--typography-font-weight-700);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-content-default);
+}
+
+.halfGauge + .passed {
+  align-self: center;
+}
+
+:global([data-chart-depth]) .status {
+  font-size: var(--typography-font-size-16);
+}
+
+/* stretched beside a taller card: the spare room sits above the failing checks, so their last row ends the card */
+:global([data-chart-depth]) .card > :last-child {
+  margin-block-start: auto;
+}

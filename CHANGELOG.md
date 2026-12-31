@@ -4,6 +4,27 @@ All notable changes to BELLA. Format follows [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### The system map (2026-12-17)
+- **New `SystemMap`**: how a setup fits together, in numbered panels cut from one sheet: a wide panel on top, three under it, and the picked step's own panel. Every line names what moves along it and stays inside the panels; narrow, the lines become words in each step.
+
+### A panel beside the page (2026-12-17)
+- **Drawer `side="right" size="md"`** is now the side peek: 400 wide, not modal, no scrim, so the page beside it stays in view and usable. It was the same as `sm`; nothing used it.
+- **Drawer `lead`**: controls at the start of the side peek's head, with the title on the line under them.
+
+### A wide part stays inside its stage (2026-12-17)
+- **Stage:** a part wider than the plain stage (a phone, or zoomed in by hand) scrolls sideways inside it, from its middle, and the page round it never moves. A part that fits is drawn as before.
+- **Stage `tools`:** a part with no markers starts below the corner tools, so they never cover it.
+- **Overlay contrast:** a see-through tint is read together with the solid colour under it, and read again once a theme switch has faded in (SegmentedControl in Chip dark read 5.70, then 2.4; it is 7.11).
+- **Overlay `OverlayMeasure`:** a part wider than the card wraps inside it.
+
+### CHIP's side menu, like Slack (2026-12-17)
+- **New `TabBar`**: a phone's main navigation at the foot of the screen, 3 to 5 stacked NavItems.
+- **New `LightSwitch`**: the line rocker for light and dark.
+- **NavItem `stacked`, `initial`, `mark`, `preview`, `ariaHaspopup`, `ariaExpanded`**: the icon over its label, a letter or a brand mark in place of the icon, and what a place holds popped open beside it.
+- **NavList items take `mark`. TopBar `lead`. Screen `top` and `foot`.** With `top` the menu column stays below 1024.
+- **An app frame, like Slack's Mac app:** with `top`, Screen is a frame in `background/lane` (the page ground in Chip dark) with the menu and the page as one sheet inside it. IconRail `tone="frame"` (the project strip; replaces `ground`) and `tone="sheet"` (the menu). TopBar `lead` starts its search where the page's cards start (it was centred), puts `right` at the bar's right end, and starts after the window's own buttons in a Mac app. Its focus ring sits 2 from a control, so the window's edge never cuts it. RunIndicator drops the session's title under 1024 and its step and time under 900, and the Screen's buttons beside it keep their size. SearchField `tone="surface"` for a coloured ground. No new tokens.
+- **BrandMark `elleta`**: elleta.design's portrait pin, the site's own icon. BELLA's ink tile has a hairline on the dark theme.
+
 ### The old brand is gone (2026-12-02)
 - **BREAKING removal:** `BrandWordmark` and `PatternField`, the Brand/Wordmark and Brand/Pattern pages, the dog lockups and marks, and the pattern-E favicon. ClientSwitcher and IconRail show `BrandMark` by default; the favicon is the stacked BELLA mark. Brand is Logo, Marks and Favicon.
 

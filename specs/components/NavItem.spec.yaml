@@ -454,7 +454,16 @@ a11y:
     selector: .item
     declaration: 'transition: none'
     at: src/components/NavItem/NavItem.module.css:84
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A link (a, when href is passed) or a button (type=button). The name is the visible
+    label; with iconOnly the label becomes aria-label and the control is wrapped in a Tooltip placed to the right (Tooltip's own record says
+    when it shows). The current place has aria-current=page and a bold label, so it is not colour alone; in forced colours it gets a 2px
+    CanvasText outline. The icon is aria-hidden and a badge count is read after the label as text. Keys are the browser's: Tab; Enter on a
+    link; Enter or Space on a button; no arrow keys. Focus ring on focus-visible: border/focus, 4 wide, 4 gap, outside, following the md
+    corner. Target: min-height 44 and the full row width (iconOnly 44 by 44), so 44 is met. Transition off under reduced motion. Sizes from
+    the CSS; no browser or screen reader checked any of this. 17 Dec 2026, read in the browser in CHIP: stacked is one link at least 60
+    tall; its preview opens on hover and on keyboard focus, stays while the pointer is over it and closes on Esc; the preview's links follow
+    the place in Tab order. A mark or letter tile is drawn 40 with a 44 target, its name is the label.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -464,7 +473,133 @@ a11y:
       value: aria-label
       at: src/components/NavItem/NavItem.tsx:60
 contrast:
-  pairs: []
+  pairs:
+    - label: Label
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Icon and badge
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Label, hover
+      pair: content-default on background-subtle
+      foreground: '--color-content-default'
+      background: '--color-background-subtle'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 13.9
+        bella-dark: 18.09
+    - label: Label, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Icon, hover
+      pair: content-subtle on background-subtle
+      foreground: '--color-content-subtle'
+      background: '--color-background-subtle'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 7.34
+        bella-dark: 12.42
+    - label: Icon, hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.7
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Current
+      pair: content-brand-knockout on background-brand
+      foreground: '--color-content-brand-knockout'
+      background: '--color-background-brand'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 13.9
+        bella-dark: 13.9
+    - label: Current
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/NavItem/NavItem.stories.tsx

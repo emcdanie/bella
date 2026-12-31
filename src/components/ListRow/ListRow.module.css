@@ -296,6 +296,8 @@
 .target {
   all: unset;
   cursor: pointer;
+  /* a long address in a title (a session named after a site) wraps instead of pushing past the row */
+  overflow-wrap: anywhere;
 }
 
 .target::after {
@@ -429,4 +431,50 @@
 
 .zoned:last-child .below:has(> .divider:only-child) {
   display: none;
+}
+
+/* oneLine (21 Dec 2026): the whole row on one line; the code goes where the row is under 400 */
+.oneLine {
+  gap: var(--spacing-12);
+  padding: var(--spacing-8) 0;
+}
+.oneLine .lead,
+.oneLine .leadText {
+  min-inline-size: 0;
+}
+.oneLine .subValue {
+  font-size: var(--typography-font-size-16);
+}
+.oneLine .stack,
+.oneLine .stack * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oneLine .stack {
+  flex: none;
+  inline-size: 100%;
+}
+.oneLine .stack * {
+  display: block;
+  max-inline-size: 100%;
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-400);
+}
+.oneLine .right {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-16);
+}
+.oneLine .valueLabel {
+  font-weight: var(--typography-font-weight-400);
+  color: var(--color-content-subtle);
+}
+@container list-row-zoned (max-width: 25rem) {
+  .oneLine .middle {
+    min-inline-size: 0; /* its title is cut, never the row widened */
+  }
+  .oneLine .subValue {
+    display: none;
+  }
 }

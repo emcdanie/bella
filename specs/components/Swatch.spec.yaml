@@ -409,14 +409,56 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. Decided 26 Nov 2026: a screen reader hears the colour name and value, and the Copy
+    button says 'Copy' plus the name. In the code: the colour block is aria-hidden, and the name, hex and contrast pair (or 'No pair') are
+    text read in that order, so name and value are heard. Missing: the Copy button (size lg with onCopy) is named 'Copy' alone, without the
+    colour name. A div with no role. Only the Copy button is a tab stop (a secondary sm icon-only Button, Enter or Space, Button's focus
+    ring, a 32 plate with a 44 tap area); the part announces nothing after a copy, which is the consumer's to say. The border/subtle edge is
+    a decoration; no text sits on the colour. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/Swatch/Swatch.tsx:40
 contrast:
-  pairs: []
+  pairs:
+    - label: Name
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Hex and pair
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Edge
+      pair: the empty track on background-surface
+      foreground: '--color-border-subtle over --color-background-surface'
+      background: '--color-background-surface'
+      ratio: 1.16
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.16
+        bella-dark: 1.5
+        chip-light: 1.16
+        chip-dark: 1.5
   derived: []
 codeExample:
   file: >-

@@ -1,0 +1,662 @@
+/* SystemMap (17 Dec 2026; the retro system map she picked 8 Dec, C: builder on top, a column beside it). Tokens only.
+ * 18 Dec 2026: light is the approved docs look: the map sits on the surface, each group a box behind its cards (stone
+ * tint), the picked panel the light info blue, and only the title and picked panels slant. Dark keeps the blue block
+ * (group 02 and the picked panel, navy on blue) as decided before. Wide (from 1100 of its own width): title and detail in the first 3 of 12 columns, the map in the other 9.
+ * Middle (from 760): title, detail, then the map over all 12. Narrow (picked A, Flow down, 18 Dec 2026): no group boxes;
+ * the cards sit on the ground with each line drawn straight down between them, one guide line down the middle draws as
+ * the page scrolls, and the picked panel docks at the foot of the screen. Two columns from 600.
+ * The top panel's three columns sit exactly over the three panels under it, so a line between them runs straight. */
+
+.map {
+  container: map / inline-size;
+  min-inline-size: 0;
+  color: var(--color-content-default);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-body-default-font-size);
+  font-weight: var(--typography-body-default-font-weight);
+  line-height: var(--typography-line-height-150);
+}
+
+.sheet {
+  --narrow: 0;
+  --gap: var(--spacing-8);
+  --pad: var(--spacing-16);
+  --slant: var(--spacing-48);
+  --corner: var(--border-radius-card); /* the same corner as every card, in each theme */
+  --margin: var(--spacing-20);
+  --tile: calc(var(--spacing-80) * 2 + var(--spacing-16));
+  /* 136: one height for every card, the CHIP card's mark included (18 Dec 2026: it was 130 beside 128) */
+  --tall: calc(var(--spacing-80) + var(--spacing-48) + var(--spacing-8));
+  --facts: var(--color-border-utility-success);
+  --given: var(--color-border-brand);
+  --work: var(--color-border-accent-1);
+  --checks: var(--color-border-utility-warning);
+  position: relative;
+  isolation: isolate; /* the guide line sits under the cards, above the ground */
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: var(--gap);
+  border-radius: calc(var(--corner) + var(--gap)); /* the corner around its panels follows theirs */
+  background: var(--color-background-surface);
+}
+
+.panel {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--pad);
+  border-radius: var(--corner);
+  background: var(--color-background-default);
+}
+
+.pickedPanel {
+  background: var(--color-background-utility-info);
+}
+
+/* dark keeps the blue block: group 02 and the picked panel, navy on blue (decided before; 18 Dec 2026) */
+.blue {
+  background: var(--color-brand-blue-300);
+}
+
+.ink {
+  color: var(--color-content-default);
+}
+
+.ink .number {
+  color: var(--color-content-default);
+}
+
+.hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- the panels' own words ---- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--spacing-44);
+  margin: 0 0 var(--spacing-16);
+  font-family: var(--typography-title-default-font-family);
+  font-size: var(--typography-label-default-font-size);
+  font-weight: var(--typography-title-default-font-weight);
+  line-height: var(--typography-line-height-130);
+}
+
+/* a solid Geist Mono bold number in BELLA blue, in both modes, never a hollow outline (charts-processes.md, 18 Dec 2026);
+   navy on the blue blocks, where blue would vanish */
+.number {
+  flex: none;
+  color: var(--color-content-utility-info);
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-24);
+  font-weight: var(--typography-font-weight-700);
+  line-height: 1;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  padding-block-end: calc(var(--slant) + var(--spacing-16));
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.big {
+  margin: 0;
+  font-size: var(--typography-font-size-32);
+  font-family: var(--typography-title-default-font-family);
+  font-weight: var(--typography-title-default-font-weight);
+  line-height: var(--typography-line-height-115);
+  text-wrap: balance;
+}
+
+.line,
+.text,
+.state,
+.small {
+  max-inline-size: 60ch;
+  margin: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li,
+.word {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.legend li::before,
+.word::before {
+  content: '';
+  flex: none;
+  inline-size: var(--spacing-24);
+  block-size: var(--border-width-4);
+  border-radius: var(--border-radius-round);
+  background: var(--kind);
+}
+
+[data-kind='facts'] {
+  --kind: var(--facts);
+  --fill: var(--color-background-utility-success-knockout);
+}
+
+[data-kind='given'] {
+  --kind: var(--given);
+  --fill: var(--color-brand-blue-300);
+}
+
+[data-kind='work'] {
+  --kind: var(--work);
+  /* the lighter pink, so its words pass 7:1 (on accent 1 they measured 6.72, 18 Dec 2026) */
+  --fill: var(--color-brand-pink-200);
+}
+
+[data-kind='checks'] {
+  --kind: var(--checks);
+  --fill: var(--color-background-accent-2);
+}
+
+.detail {
+  margin-block-start: calc(-1 * var(--slant));
+  padding-block-start: calc(var(--slant) + var(--spacing-16));
+}
+
+.detail .ink {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.detail .head {
+  margin: 0;
+}
+
+.picked {
+  margin: 0;
+  font-size: var(--typography-font-size-24);
+  font-family: var(--typography-title-default-font-family);
+  font-weight: var(--typography-title-default-font-weight);
+  line-height: var(--typography-line-height-130);
+}
+
+.state,
+.small {
+  font-weight: var(--typography-title-default-font-weight);
+}
+
+/* the tool row: See the plan and Read aloud side by side at the right edge, never stacked (18 Dec 2026) */
+.action {
+  display: flex;
+  align-self: stretch;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: var(--spacing-8);
+}
+
+/* ---- the steps ---- */
+
+/* a step's place: wide from its row and col, narrow from its layer (set on each cell from the map's own data) */
+.cell {
+  --row: auto;
+  --col: auto;
+  --nrow: auto;
+  --ncol: auto;
+  grid-row: var(--row);
+  grid-column: var(--col);
+}
+
+.steps {
+  --ncols: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: var(--tall);
+  row-gap: var(--spacing-64);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* three columns, each exactly over the panel under it */
+.top .steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: var(--spacing-32);
+  column-gap: calc(var(--pad) * 2 + var(--gap));
+}
+
+/* the lane under the last row: the long lines run in it, inside the panel, with equal space above and below */
+.top {
+  padding-block-end: var(--spacing-48);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  box-sizing: border-box;
+  inline-size: var(--tile);
+  min-block-size: var(--tall);
+  padding: calc(var(--spacing-16) - var(--border-width-1));
+  border: var(--border-width-1) solid var(--color-border-subtle);
+  border-radius: var(--border-radius-card);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  color: var(--color-content-default);
+  font: inherit;
+  line-height: var(--typography-line-height-130);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    transform var(--motion-duration-200) var(--motion-easing-standard),
+    box-shadow var(--motion-duration-200) var(--motion-easing-standard);
+}
+
+/* each step is BELLA's card (18 Dec 2026): its corner, edge and rest shadow, and an interactive card's 2 lift on hover
+   and focus; picked is MapNode's selected look, the brand-subtle ground inside a 2 brand edge drawn inside the card */
+.step:hover,
+.step:focus-visible {
+  transform: translateY(calc(-1 * var(--border-width-2)));
+  box-shadow: var(--shadow-hover);
+}
+
+.step[aria-pressed='true'] {
+  background: var(--color-background-brand-subtle);
+  box-shadow: inset 0 0 0 var(--border-width-2) var(--color-border-brand), var(--shadow-card-ink);
+}
+
+.step:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-block-size: var(--spacing-40); /* one name row for every card, the logo cards' too, so the lines under them align */
+  font-weight: var(--typography-title-default-font-weight);
+}
+
+.mark {
+  flex: none;
+}
+
+.what {
+  flex: 1 1 auto;
+}
+
+/* the 12 dot sits in a 24 slot: pulled back so the dot meets the name's left edge, as in MapNode */
+.status {
+  margin-block-start: auto; /* at the card's foot, level with the other cards' states, with or without a tag */
+  margin-inline-start: calc(var(--border-width-2) - var(--spacing-8));
+}
+
+.status > [data-bella-component='status-dot'] {
+  gap: var(--border-width-2);
+}
+
+/* the lines in words: read out with each step */
+.words {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---- the lines ---- */
+
+.lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* one pixel with its drawing let out, so the map's own colours stay what a check or a screenshot reads */
+.lines svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.casing,
+.stroke {
+  fill: none;
+}
+
+.casing {
+  stroke: var(--color-background-surface);
+  stroke-width: var(--spacing-8);
+}
+
+.stroke {
+  stroke: var(--kind);
+  stroke-width: var(--border-width-2);
+}
+
+/* every line flows the way its work goes, slowly at rest, so the map is plainly alive before anything is picked
+   (18 Dec 2026: she saw no motion, because only a picked step's lines moved) */
+.lines g .stroke {
+  stroke-dasharray: 12 8;
+  animation: flow var(--motion-duration-3400) linear infinite;
+}
+
+.arrow {
+  fill: var(--kind);
+  stroke: var(--color-background-surface);
+  stroke-width: var(--border-width-2);
+  paint-order: stroke;
+}
+
+.chip {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--border-radius-round);
+  background: var(--fill);
+  box-shadow: 0 0 0 var(--border-width-2) var(--color-background-surface);
+  inline-size: max-content;
+  line-height: var(--typography-line-height-px-24);
+  white-space: nowrap;
+}
+
+.chipText {
+  color: var(--color-content-default);
+  font-weight: var(--typography-title-default-font-weight);
+}
+
+.lines [data-tone='on'] {
+  z-index: 1;
+}
+
+.lines g[data-tone='on'] .stroke {
+  stroke-width: var(--border-width-4);
+  stroke-dasharray: 12 8;
+  animation: flow var(--motion-duration-900) linear infinite;
+}
+
+/* the other lines stay at full colour, so each still passes 3:1, and stand still and solid */
+.lines g[data-tone='off'] .stroke {
+  stroke-dasharray: none;
+  animation: none;
+}
+
+
+/* where the panels are narrow, a label that has a shorter form uses it, so it stays inside its panel */
+@container map (width < 1200px) {
+  .chipText[data-short] > span {
+    display: none;
+  }
+
+  .chipText[data-short]::after {
+    content: attr(data-short);
+    display: block;
+    text-align: center;
+    white-space: pre;
+  }
+}
+
+/* the middle panel's title stops short of the line that rises out of it */
+.foot[data-place='2'] .head {
+  max-inline-size: calc(var(--tile) - var(--spacing-20));
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* ---- narrow: A, Flow down (18 Dec 2026). No group boxes: each group's number and name on the ground, its cards
+   under it, every line straight down between them with its label on it; one guide line down the middle draws as the page
+   scrolls (like the line on her portfolio); the picked panel docks at the foot of the screen, in thumb reach. ---- */
+
+@container map (width < 760px) {
+  .sheet {
+    --narrow: 1;
+    --slant: calc(var(--spacing-4) * 0);
+    --tile: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-80) var(--spacing-32);
+    padding: var(--spacing-24) 0 var(--spacing-16); /* the page's own margin is the map's: the cards take the full width */
+    background: var(--color-background-default);
+  }
+
+  .panel {
+    grid-column: 1 / -1;
+    padding: 0;
+    background: none;
+  }
+
+  .title {
+    order: 0;
+    margin-block-end: calc(var(--spacing-32) - var(--spacing-80));
+  }
+
+  .foot { order: 1; }
+  .top { order: 2; }
+
+  .head {
+    margin-block-end: var(--spacing-24); /* room for the line to fork into two cards side by side */
+  }
+
+  .top .steps,
+  .steps {
+    grid-template-columns: repeat(var(--ncols), minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: var(--spacing-80) var(--spacing-8);
+  }
+
+  .cell {
+    grid-row: var(--nrow);
+    grid-column: var(--ncol);
+  }
+
+  .step {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  /* each card on a two-column grid (18 Dec 2026, her review): its name or mark and its tag on the left, its state at the
+     right edge on the name's row, so the card is balanced across its width; 16 inside on every side, 12 between the
+     columns, 4 between the rows */
+  .cell {
+    container: step / inline-size;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto; /* the tag's row only when it has one */
+    align-content: start;
+    gap: var(--spacing-4) var(--spacing-12);
+  }
+
+  .name { grid-area: 1 / 1; }
+
+  .status {
+    grid-area: 1 / 2;
+    align-self: center;
+    justify-self: end;
+    margin-block-start: 0;
+    margin-inline-start: 0;
+  }
+
+  .what {
+    grid-area: 2 / 1 / 3 / -1;
+    overflow-wrap: break-word; /* only a word longer than a half-width card breaks */
+  }
+}
+
+/* a half-width card is too narrow for two columns: name, tag and state stack on the card's centre line, where the
+   guide line enters it */
+@container step (width < 200px) {
+  .step {
+    padding-inline: calc(var(--spacing-12) - var(--border-width-1)); /* 12 each side, so a file name stays whole at 320 */
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto; /* name on top and state at the foot of both cards in a pair, so they line up */
+    align-content: stretch;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .status {
+    grid-area: 3 / 1;
+    justify-self: center;
+  }
+
+  .what {
+    grid-area: 2 / 1;
+    align-self: center;
+  }
+}
+
+@container map (width < 760px) {
+
+  /* the picked panel: last, docked at the foot of the screen while the map is in view; until a card is picked it shows
+     only its heading and title, so it never hides much of the map */
+  .detail {
+    order: 3;
+    position: sticky;
+    inset-block-end: var(--spacing-8);
+    z-index: 2;
+    margin-block-start: calc(var(--spacing-32) - var(--spacing-80));
+    padding: var(--spacing-16);
+    max-block-size: 50vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+  }
+
+  .detail.pickedPanel { background: var(--color-background-utility-info); }
+  .detail.blue { background: var(--color-brand-blue-300); }
+
+  .detail:not([data-open]) .ink > :not(.head):not(.picked) {
+    display: none;
+  }
+
+  /* a label waits until the line under it has drawn */
+  .chip {
+    opacity: 0;
+    transition: opacity var(--motion-duration-200) var(--motion-easing-standard);
+  }
+
+  .chip[data-shown] {
+    opacity: 1;
+  }
+
+  /* on the ground, the casing and the label's ring take the ground's colour */
+  .casing { stroke: var(--color-background-default); }
+  .chip { box-shadow: 0 0 0 var(--border-width-2) var(--color-background-default); }
+  .arrow { stroke: var(--color-background-default); }
+}
+
+/* two columns from 600: the first three groups on the left, the builder's group on the right */
+@container map (600px <= width < 760px) {
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: var(--spacing-32);
+  }
+
+  .title,
+  .detail { grid-column: 1 / -1; }
+  .foot { grid-column: 1; }
+  .foot[data-place='1'] { grid-row: 2; }
+  .foot[data-place='2'] { grid-row: 3; }
+  .foot[data-place='3'] { grid-row: 4; }
+  .top { grid-column: 2; grid-row: 2 / span 3; }
+  .detail { grid-row: 5; }
+}
+
+/* the guide line, under the cards */
+.guide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.guide path {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: var(--border-width-2);
+}
+
+.guide .dot {
+  fill: var(--color-border-strong);
+}
+
+/* ---- middle: title, the picked step, then the map over all twelve ---- */
+
+@container map (760px <= width < 1100px) {
+  .title,
+  .detail,
+  .top {
+    grid-column: 1 / -1;
+  }
+
+  .title { grid-row: 1; }
+  .detail { grid-row: 2; }
+  .top { grid-row: 3; }
+
+  .foot {
+    grid-row: 4;
+    grid-column: span 4;
+  }
+
+}
+
+/* ---- wide: the title and the panel in a column beside the map ---- */
+
+@container map (width >= 1100px) {
+  .title { grid-area: 1 / 1 / 2 / 4; }
+  .detail { grid-area: 2 / 1 / 3 / 4; }
+  .top { grid-area: 1 / 4 / 2 / 13; }
+
+  .foot {
+    grid-row: 2;
+    grid-column: span 3;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lines g .stroke,
+  .lines g[data-tone='on'] .stroke {
+    animation: none;
+    stroke-dasharray: none;
+  }
+
+  .step,
+  .chip {
+    transition: none;
+  }
+
+  .step:hover,
+  .step:focus-visible {
+    transform: none;
+  }
+}

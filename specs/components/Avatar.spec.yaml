@@ -418,9 +418,8 @@ a11y:
     note: no disabled prop
   reducedMotion: null
   contract: >-
-    Verified 2026-07-30: initials are text-secondary on the surface-inset wash, 7.74:1 in light and 7.33:1 worst in dark, AAA both. With an
-    image the img carries alt; without one the root is role=img labelled by name and the initials are aria-hidden, so it announces once, as
-    the person, never as two letters.
+    Verified 2026-07-30: initials are content/body on background/subtle. With an image the img carries alt; without one the root is role=img
+    labelled by name and the initials are aria-hidden, so it announces once, as the person, never as two letters.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -430,7 +429,19 @@ a11y:
       value: aria-hidden="true"
       at: src/components/Avatar/Avatar.tsx:74
 contrast:
-  pairs: []
+  pairs:
+    - label: Initials
+      pair: content-body on background-subtle
+      foreground: '--color-content-body'
+      background: '--color-background-subtle'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.99
+        bella-dark: 18.09
+        chip-light: 10.99
+        chip-dark: 7.99
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Avatar/Avatar.stories.tsx

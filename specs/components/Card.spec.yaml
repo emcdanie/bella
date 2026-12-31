@@ -680,8 +680,7 @@ a11y:
     Interactive cards render as a single anchor or button: one tab stop, no nested interactives. Name a card via ariaLabel when its visible
     content isn't the right name; media is aria-hidden when ariaLabel is set. Focus shows a visible ring (asserted in CI, both themes).
     Every card wears shadow.card at rest (peek stays flat); only interactive cards lift on hover and focus; prefers-reduced-motion keeps
-    them still (the shadow still marks hover and focus). Card text sits on surface-card: text-muted 4.64:1 light / 6.03:1 dark, the worst
-    pair (AA).
+    them still (the shadow still marks hover and focus). Card text sits on surface-card: content/default, and content/subtle for the footer.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -691,7 +690,55 @@ a11y:
       value: aria-label
       at: src/components/Card/Card.tsx:164
 contrast:
-  pairs: []
+  pairs:
+    - label: Text, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Quiet text, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Card/Card.stories.tsx

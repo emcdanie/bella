@@ -749,7 +749,16 @@ a11y:
     selector: .row
     declaration: 'transition: none'
     at: src/components/TreeItem/TreeItem.module.css:168
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A link (a, when href is passed) or a button (type=button) inside a div. group and
+    folder rows carry aria-expanded from open; the current row has aria-current=page and a bold label. The name is the label, then a group
+    or status count; a needs-work dot adds the hidden word 'needs work'; a branch row's status icon is named by its word (failed, waiting,
+    working, passed) and comes first. A status row's dot has no word, so the label carries it. The spine and tick are aria-hidden. The part
+    is not a role=tree: rows are plain links and buttons, with no arrow-key movement (the consumer wraps them in lists). Keys are the
+    browser's: Tab, Enter on a link, Enter or Space on a button. Focus ring on the row, focus-visible: border/focus, 4 wide, 4 gap, outside,
+    following the md corner. Target: every row min-height 44, the whole row. The branch status well is IconWell's record and the needs-work
+    dot StatusDot's. Transition off under reduced motion; in forced colours the current row gets a 2px CanvasText outline. Sizes from the
+    CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -762,7 +771,145 @@ a11y:
       value: aria-hidden="true"
       at: src/components/TreeItem/TreeItem.tsx:118
 contrast:
-  pairs: []
+  pairs:
+    - label: Label and status total
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Count and chevron
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Label, hover
+      pair: content-default on background-subtle
+      foreground: '--color-content-default'
+      background: '--color-background-subtle'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 13.9
+        bella-dark: 18.09
+    - label: Label, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Count, hover
+      pair: content-subtle on background-subtle
+      foreground: '--color-content-subtle'
+      background: '--color-background-subtle'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 7.34
+        bella-dark: 12.42
+    - label: Count, hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.7
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Current
+      pair: content-brand-knockout on background-brand
+      foreground: '--color-content-brand-knockout'
+      background: '--color-background-brand'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 13.9
+        bella-dark: 13.9
+    - label: Current
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Spine and tick
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TreeItem/TreeItem.stories.tsx

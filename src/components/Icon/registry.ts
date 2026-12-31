@@ -268,6 +268,25 @@ export const BRAND_VIEWBOX: Partial<Record<BrandName, string>> = {
   Claude: '0 0 20 20',
 };
 
-export type IconName = keyof typeof GLYPHS | BrandName;
+/* The tools' own coloured logos (decided 18 Dec 2026: Open in Storybook and Figma show their real coloured logos), for the
+ * buttons that open them. Third-party artwork like a picture, so its colours are the maker's, never tokens: shapes and
+ * colours unchanged, the same in light and dark. */
+export const LOGO_GLYPHS = {
+  StorybookLogo: { viewBox: '0 0 24 24', paths: [{ d: BRAND_GLYPHS.Storybook[0], fill: '#FF4785' }] },
+  FigmaLogo: {
+    viewBox: '-6 0 36 36',
+    paths: [
+      { d: 'M6 36a6 6 0 0 0 6-6v-6H6a6 6 0 0 0 0 12z', fill: '#0ACF83' },
+      { d: 'M0 18a6 6 0 0 1 6-6h6v12H6a6 6 0 0 1-6-6z', fill: '#A259FF' },
+      { d: 'M0 6a6 6 0 0 1 6-6h6v12H6A6 6 0 0 1 0 6z', fill: '#F24E1E' },
+      { d: 'M12 0h6a6 6 0 0 1 0 12h-6z', fill: '#FF7262' },
+      { d: 'M24 18a6 6 0 1 1-12 0 6 6 0 0 1 12 0z', fill: '#1ABCFE' },
+    ],
+  },
+} as const;
 
-export const ICON_NAMES = [...Object.keys(GLYPHS), ...Object.keys(BRAND_GLYPHS)] as IconName[];
+export type LogoName = keyof typeof LOGO_GLYPHS;
+
+export type IconName = keyof typeof GLYPHS | BrandName | LogoName;
+
+export const ICON_NAMES = [...Object.keys(GLYPHS), ...Object.keys(BRAND_GLYPHS), ...Object.keys(LOGO_GLYPHS)] as IconName[];

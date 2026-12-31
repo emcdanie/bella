@@ -344,11 +344,160 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A span, decorative by default: the Icon inside is aria-hidden, so it adds nothing to
+    the name. With label it becomes role=img named by it (Icon's record); use label only when no text beside it says the same. Not a tab
+    stop, no keys, no pointer affordance. Meaning is never the colour alone: the glyph and the words beside it carry it. Sizes: md a 36
+    circle with a 24 glyph, sm a 24 circle with a 16 glyph; not targets. Sizes from the CSS; no browser or screen reader checked any of
+    this.
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Ink on its wash, success
+      pair: content-utility-success on its wash over background-surface
+      foreground: '--color-content-utility-success'
+      background: '--color-background-utility-success over --color-background-surface'
+      ratio: 7.35
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.29
+        bella-dark: 9.77
+        chip-light: 8.29
+        chip-dark: 7.35
+    - label: Ink on its wash, info
+      pair: content-utility-info on its wash over background-surface
+      foreground: '--color-content-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 7.06
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.74
+        bella-dark: 7.06
+        chip-light: 7.74
+        chip-dark: 7.06
+    - label: Ink on its wash, warning
+      pair: content-utility-warning on its wash over background-surface
+      foreground: '--color-content-utility-warning'
+      background: '--color-background-utility-warning over --color-background-surface'
+      ratio: 7.94
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.94
+        bella-dark: 8.7
+        chip-light: 7.94
+        chip-dark: 8.7
+    - label: Ink on its wash, error
+      pair: content-utility-error on its wash over background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-utility-error over --color-background-surface'
+      ratio: 7.52
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.52
+        bella-dark: 10.03
+        chip-light: 7.52
+        chip-dark: 10.03
+    - label: Ink on its wash, neutral
+      pair: content-utility-neutral on its wash over background-surface
+      foreground: '--color-content-utility-neutral'
+      background: '--color-background-utility-neutral over --color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.92
+        bella-dark: 7.54
+        chip-light: 8.92
+        chip-dark: 7.54
+    - label: History, fix
+      pair: content-default on the red wash over background-surface (History kind fix)
+      foreground: '--color-content-default'
+      background: '--color-background-wash-red-strong over --color-background-surface'
+      ratio: 8.98
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 10.12
+        bella-dark: 8.98
+        chip-light: 10.12
+        chip-dark: 8.98
+    - label: History, tooling
+      pair: content-default on the grey wash over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-wash-grey-strong over --color-background-surface'
+      ratio: 7.99
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.99
+        chip-light: 9.54
+        chip-dark: 7.99
+    - label: History, tokens
+      pair: content-default on the navy wash over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-wash-navy-strong over --color-background-surface'
+      ratio: 7.78
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.27
+        bella-dark: 7.78
+        chip-light: 9.27
+        chip-dark: 7.78
+    - label: History, visual
+      pair: content-default on the ochre wash over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-wash-ochre-strong over --color-background-surface'
+      ratio: 7.79
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.69
+        bella-dark: 7.79
+        chip-light: 10.69
+        chip-dark: 7.79
+    - label: History, docs
+      pair: content-default on the yellow wash over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-wash-yellow-strong over --color-background-surface'
+      ratio: 7.73
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 11.31
+        bella-dark: 7.73
+        chip-light: 11.31
+        chip-dark: 7.73
+    - label: History, contract
+      pair: content-default on the blue wash over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-wash-blue-strong over --color-background-surface'
+      ratio: 7.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.3
+        bella-dark: 7.86
+        chip-light: 12.3
+        chip-dark: 7.86
+    - label: History, decision
+      pair: content-knockout on content-default
+      foreground: '--color-content-knockout'
+      background: '--color-content-default'
+      ratio: 13.9
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 13.9
+        chip-light: 13.9
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/IconWell/IconWell.stories.tsx

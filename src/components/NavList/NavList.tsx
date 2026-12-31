@@ -8,6 +8,8 @@ export interface NavListItem {
   label: string;
   /** Decorative leading glyph from the Icon registry; the label carries the name. */
   icon?: IconName;
+  /** A picture in place of the icon, e.g. a BrandMark at 32. Decorative: the label carries the name. */
+  mark?: ReactNode;
   /** A short count or word after the label, read as part of the link. */
   badge?: string | number;
   /** The page or view on screen; rendered as aria-current="page". */
@@ -88,7 +90,8 @@ export default function NavList({
                       href={it.href}
                       label={it.label}
                       icon={it.icon}
-                      showIcon={it.icon != null}
+                      mark={it.mark}
+                      showIcon={it.icon != null || it.mark != null}
                       badge={it.badge}
                       current={it.current}
                       onClick={onNavigate ? (e) => onNavigate(it.href, e as MouseEvent<HTMLAnchorElement>) : undefined}

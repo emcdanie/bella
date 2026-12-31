@@ -489,3 +489,80 @@
     forced-color-adjust: none;
   }
 }
+
+/* ---- the chart sheet's depth: every slot a soft rounded striped column, the picked one light blue, each value in a pill ---- */
+:global([data-chart-depth]) .cell {
+  position: relative;
+  isolation: isolate;
+  padding-inline: var(--border-width-2);
+}
+
+:global([data-chart-depth]) .cell::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--border-width-2);
+  z-index: -1;
+  border-radius: var(--border-radius-12);
+  background: var(--chart-track) var(--chart-stripes);
+}
+
+:global([data-chart-depth]) .cell[data-picked]::before {
+  background: var(--chart-pick);
+}
+
+:global([data-chart-depth]) .bar {
+  inline-size: min(100%, var(--size-28));
+}
+
+:global([data-chart-depth]) .cell[data-picked] .bar {
+  outline: none;
+}
+
+:global([data-chart-depth]) .cell:focus-visible .bar {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+}
+
+:global([data-chart-depth]) .passed {
+  background: var(--chart-pass);
+}
+
+:global([data-chart-depth]) .failed {
+  background: var(--chart-fail);
+}
+
+:global([data-chart-depth]) .keyPassed {
+  background: var(--chart-pass);
+}
+
+:global([data-chart-depth]) .keyFailed {
+  background: var(--chart-fail);
+}
+
+:global([data-chart-depth]) .valueLabel {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--spacing-32);
+  padding-inline: var(--spacing-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--border-radius-round);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--typography-font-size-16);
+}
+
+:global([data-chart-depth]) .cell[data-picked] .valueLabel {
+  translate: -50% 0;
+  border-color: var(--chart-pick);
+  background: var(--chart-pick);
+  color: var(--chart-on-pick);
+}
+
+:global([data-chart-depth]) .xLabel,
+:global([data-chart-depth]) .yLabel,
+:global([data-chart-depth]) .axisUnit,
+:global([data-chart-depth]) .eyebrow,
+:global([data-chart-depth]) .context {
+  font-size: var(--typography-font-size-16);
+}

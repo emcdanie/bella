@@ -784,15 +784,111 @@ a11y:
     declaration: 'transition: none'
     at: src/components/Pin/Pin.module.css:81
   contract: >-
-    Verified 2026-11-07: number and label are text-primary on surface-card, AAA in every theme. The pop ring is decoration (pink 2.40:1,
-    yellow 1.85:1 on white). With onClick it is a button with a 44px box and BELLA's focus ring.
+    Verified 2026-11-07: number and label are content/default on background/surface. The pop ring is decoration. With onClick it is a button
+    with a 44px box and BELLA's focus ring.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-label
       at: src/components/Pin/Pin.tsx:64
 contrast:
-  pairs: []
+  pairs:
+    - label: Number and label
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Number, pink
+      pair: content-on-accent-1 on background-accent-1
+      foreground: '--color-content-on-accent-1'
+      background: '--color-background-accent-1'
+      ratio: 7.96
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.96
+        bella-dark: 7.96
+        chip-light: 7.96
+        chip-dark: 7.96
+    - label: Number, red
+      pair: content-on-accent-1 on background-utility-error-knockout (red Pin number)
+      foreground: '--color-content-on-accent-1'
+      background: '--color-background-utility-error-knockout'
+      ratio: 8.67
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.67
+        bella-dark: 8.67
+        chip-light: 8.67
+        chip-dark: 8.67
+    - label: Pop ring, pink
+      pair: the pink pop ring on background-surface
+      foreground: '--color-background-accent-1'
+      background: '--color-background-surface'
+      ratio: 2.4
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 2.4
+        bella-dark: 5.31
+        chip-light: 2.4
+        chip-dark: 5.31
+    - label: Pop ring, yellow
+      pair: the yellow pop ring on background-surface
+      foreground: '--color-background-accent-2'
+      background: '--color-background-surface'
+      ratio: 1.85
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.85
+        bella-dark: 6.89
+        chip-light: 1.85
+        chip-dark: 6.89
+    - label: Red disc, on the card
+      pair: the red Pin disc on background-surface
+      foreground: '--color-background-utility-error-knockout'
+      background: '--color-background-surface'
+      ratio: 2.21
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 2.21
+        bella-dark: 5.78
+        chip-light: 2.21
+        chip-dark: 5.78
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Pin/Pin.stories.tsx

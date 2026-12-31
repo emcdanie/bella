@@ -342,7 +342,16 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A label wrapping an input type=search (the searchbox role); its name is aria-label
+    from label, or the placeholder when label is missing. The part sets no landmark: put it in a search landmark (TopBar does). With
+    showShortcut the input has aria-keyshortcuts 'Meta+K Control+K' and a document-level listener: Command K or Ctrl K focuses the field and
+    cancels the browser's own shortcut, on any page the part is mounted on. Enter calls onSubmit; typing and clearing are native, and the
+    browser's cancel cross is hidden. The Kbd legend is named 'Command K'. Focus ring on the whole field, focus-visible: border/focus, 4
+    wide, 4 gap, outside, following the 16 corner (the input's own outline is off). Target: min-height 44, the whole label focuses the
+    input. Gap: the field has no border, so its boundary is the highlight wash alone, a faint tint far under 3:1 (measured with the pairs,
+    not judged); the icon and the placeholder name it, but the edge does not meet the non-text bar. Sizes from the CSS; no browser or screen
+    reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -352,7 +361,79 @@ a11y:
       value: aria-keyshortcuts
       at: src/components/SearchField/SearchField.tsx:66
 contrast:
-  pairs: []
+  pairs:
+    - label: Typed text
+      pair: content-default on the highlight over background-surface (Menu item and its note, hover)
+      foreground: '--color-content-default'
+      background: '--color-background-highlight over --color-background-surface'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.19
+        bella-dark: 7.99
+        chip-light: 13.19
+        chip-dark: 7.99
+    - label: Placeholder
+      pair: content-body on the highlight over background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-highlight over --color-background-surface'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.42
+        bella-dark: 7.99
+        chip-light: 10.42
+        chip-dark: 7.99
+    - label: Search icon
+      pair: content-subtle on the highlight over background-surface (search icon)
+      foreground: '--color-content-subtle'
+      background: '--color-background-highlight over --color-background-surface'
+      ratio: 5.48
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 6.97
+        bella-dark: 5.48
+        chip-light: 6.97
+        chip-dark: 7.99
+    - label: Field fill, on the card
+      pair: the search field fill on background-surface
+      foreground: '--color-background-highlight over --color-background-surface'
+      background: '--color-background-surface'
+      ratio: 1.22
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.22
+        bella-dark: 1.38
+        chip-light: 1.22
+        chip-dark: 1.38
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: >-

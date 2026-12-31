@@ -780,13 +780,11 @@ a11y:
   contract: >-
     Verified 2026-10-03: input role=combobox with aria-expanded, aria-controls and aria-autocomplete=list; the list is role=listbox named by
     the label, groups are role=group named by their heading, options are role=option with aria-selected on the active one, referenced by
-    aria-activedescendant. Esc closes the list and stops there; a second Esc belongs to the page. Option and field text ink on the panel
-    (AAA), group headings and meta text-secondary (AAA), the active option ink on the light blue fill (background/brand-subtle): 14.57:1
-    Chip light, 13.90:1 BELLA light, 10.99:1 BELLA dark, meta 7.70:1 / 7.34:1 / 7.54:1, and 8.98:1 for label and meta in Chip dark on the
-    panel (AAA, measured 20 Nov 2026). Options and field are 44px. Focus ring on the field. Disabled (25 Nov 2026): the native disabled
-    attribute on the input, so it takes no focus or typing and the list never opens; muted text on the subtle fill, as Input. Error (25 Nov
-    2026): aria-invalid plus the message under the field (role=alert), referenced by aria-describedby. No open prop: the list opens from
-    typing and focus only.
+    aria-activedescendant. Esc closes the list and stops there; a second Esc belongs to the page. Option and field text is ink on the panel,
+    group headings and meta content/subtle, the active option ink on the light blue fill (background/brand-subtle). Options and field are
+    44px. Focus ring on the field. Disabled (25 Nov 2026): the native disabled attribute on the input, so it takes no focus or typing and
+    the list never opens; muted text on the subtle fill, as Input. Error (25 Nov 2026): aria-invalid plus the message under the field
+    (role=alert), referenced by aria-describedby. No open prop: the list opens from typing and focus only.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -826,7 +824,103 @@ a11y:
       value: role=status
       at: src/components/Combobox/Combobox.tsx:254
 contrast:
-  pairs: []
+  pairs:
+    - label: Field and option text
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Group heading and note
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Active option
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Active option, note
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.34
+        bella-dark: 7.54
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Field edge, on the card
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Field edge, on the page
+      pair: border-strong on background-default
+      foreground: '--color-border-strong'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Combobox/Combobox.stories.tsx

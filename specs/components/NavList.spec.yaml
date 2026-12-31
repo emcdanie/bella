@@ -786,10 +786,9 @@ a11y:
     at: src/components/NavList/NavList.module.css:146
   contract: >-
     Verified 2026-10-03: a nav landmark with a required aria-label; groups with a heading are lists labelled by it; the current item is
-    aria-current=page. Labels text-secondary at rest, 7.09:1 light / 8.44:1 dark on panel (AAA); hover and current go text-primary, current
-    on the border-subtle wash 14.60:1 / 12.26:1 (AAA); counts go ink on the current wash (muted would be 6.18:1). The toggle is a real
-    button with aria-expanded, aria-controls and a spoken Hide / Show name; its icon is decorative. Focus ring 3px, inset. Rows and the
-    toggle hit the 44px touch-target token.
+    aria-current=page. Group labels are content/subtle and the toggle content/default; the items inside are NavItem's, its record covers
+    them at rest, on hover and current. The toggle is a real button with aria-expanded, aria-controls and a spoken Hide / Show name; its
+    icon is decorative. Focus ring 4px, inset. Rows and the toggle hit the 44px touch-target token.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -808,7 +807,55 @@ a11y:
       value: aria-labelledby
       at: src/components/NavList/NavList.tsx:82
 contrast:
-  pairs: []
+  pairs:
+    - label: Toggle
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Group label and footer
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Toggle, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
   derived: []
 codeExample:
   file: ~/DEV/chip/app/src/Docs.jsx

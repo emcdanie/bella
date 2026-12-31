@@ -262,3 +262,34 @@
   font-weight: var(--typography-font-weight-400);
   line-height: var(--typography-line-height-px-24);
 }
+
+/* the ring and the unit beside it (chart sheet) */
+.ringRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin-block-start: var(--spacing-8);
+}
+
+.ringRow .unit {
+  white-space: nowrap;
+  font-size: var(--typography-font-size-16);
+}
+
+/* the sheet's reading size: the lines under a chart at 16 */
+:global([data-chart-depth]) .context,
+:global([data-chart-depth]) .label {
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+}
+
+/* Titles that wrap to two lines keep a row of cards level: every head row is as tall as two lines, and the title
+   starts at one height in all of them */
+:global([data-chart-depth]) .header {
+  align-items: flex-start;
+  min-block-size: calc(var(--spacing-48) + var(--spacing-8));
+}
+
+:global([data-chart-depth]) .title {
+  padding-block-start: var(--spacing-8);
+}

@@ -1117,11 +1117,8 @@ a11y:
     declaration: 'transition: none'
     at: src/components/Button/Button.module.css:322
   contract: >-
-    Measured 20 Nov 2026: primary label 13.90:1 on the plate in BELLA light and dark, 7.12:1 in Chip light and dark; on the hover plate
-    7.34:1 BELLA light, 9.54:1 BELLA dark, 7.54:1 Chip (AAA). Secondary label 16.13:1 light / 10.99:1 dark on the card. Control border
-    5.16:1 light on the card. Focus ring 4px with a 4px gap, outside: blue/600 #1865bb in the light themes (3.62:1 on the page), #63b4e8 in
-    the dark themes (9.22:1). Focus-visible only. busy: aria-busy and aria-disabled while the job it started runs; clicks wait, focus stays;
-    the turning icon is decorative and holds still under reduced motion.
+    Focus ring 4px with a 4px gap, outside, in border/focus. Focus-visible only. busy: aria-busy and aria-disabled while the job it started
+    runs; clicks wait, focus stays; the turning icon is decorative and holds still under reduced motion.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1146,7 +1143,130 @@ a11y:
       value: aria-haspopup
       at: src/components/Button/Button.tsx:180
 contrast:
-  pairs: []
+  pairs:
+    - label: Primary label
+      pair: content-brand-knockout on background-brand
+      foreground: '--color-content-brand-knockout'
+      background: '--color-background-brand'
+      ratio: 7.12
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 13.9
+        chip-light: 7.12
+        chip-dark: 7.12
+    - label: Primary label, hover
+      pair: content-brand-knockout on background-brand-hover
+      foreground: '--color-content-brand-knockout'
+      background: '--color-background-brand-hover'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.34
+        bella-dark: 9.54
+        chip-light: 7.54
+        chip-dark: 7.54
+    - label: Secondary label, on the card
+      pair: content-accent on background-surface
+      foreground: '--color-content-accent'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Secondary edge, on the card
+      pair: secondary button edge on background-surface
+      foreground: '--button-color-border-default'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Secondary edge, on the page
+      pair: secondary button edge on background-default
+      foreground: '--button-color-border-default'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
+    - label: Tertiary label, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      themes:
+        - bella-light
+        - bella-dark
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+    - label: Tertiary label, on the page
+      pair: content-brand on background-default
+      foreground: '--color-content-brand'
+      background: '--color-background-default'
+      ratio: 8.9
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 8.9
+        chip-dark: 14.57
+    - label: Tertiary label, hover
+      pair: content-brand on the blue wash over background-default
+      foreground: '--color-content-brand'
+      background: '--color-background-wash-blue over --color-background-default'
+      ratio: 8.62
+      bar: 7
+      pass: true
+      themes:
+        - chip-light
+        - chip-dark
+      ratios:
+        chip-light: 8.62
+        chip-dark: 12.99
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Button/Button.stories.tsx

@@ -26,6 +26,9 @@ export interface TabsProps {
   label: string;
   /** Prefix for the tab and panel ids, unique on the page, so aria-controls and aria-labelledby resolve. */
   idBase: string;
+  /** folder (default) is the filled tab. line is the quiet row for a second level inside a page: no fill, the ink bar alone
+   * marks the picked one (CHIP Components, 21 Dec 2026). */
+  look?: 'folder' | 'line';
   /** Extra classes on the root (the row that carries the base line). */
   className?: string;
 }
@@ -49,7 +52,7 @@ export function tabPanelProps(idBase: string, id: string, selected: boolean) {
  * automatic activation: one tab stop, arrows move and select, Home and End
  * jump to the ends.
  */
-export default function Tabs({ tabs, value, onChange, label, idBase, className }: TabsProps) {
+export default function Tabs({ tabs, value, onChange, label, idBase, look = 'folder', className }: TabsProps) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -115,7 +118,7 @@ export default function Tabs({ tabs, value, onChange, label, idBase, className }
   }
 
   return (
-    <div className={[styles.tabs, className].filter(Boolean).join(' ')} data-bella-component="tabs">
+    <div className={[styles.tabs, look === 'line' ? styles.line : '', className].filter(Boolean).join(' ')} data-bella-component="tabs">
       {more.start ? (
         <span className={styles.more}>
           <Button variant="tertiary" iconOnly icon="NavArrowLeft" ariaLabel="Earlier tabs" onClick={() => scrollBy(-1)} />

@@ -14,6 +14,11 @@ export interface IconRailProps {
    * (CHIP, 24 Nov 2026: e.g. a BrandMark product="chip" in the rail's width); null leaves the top empty.
    */
   logo?: ReactNode;
+  /**
+   * frame: no fill, so the app frame's colour shows through (a strip of projects). sheet: the first column of the sheet
+   * inside the frame, its top left corner rounded and a hairline at its right (CHIP, 17 Dec 2026).
+   */
+  tone?: 'surface' | 'frame' | 'sheet';
   /** Extra classes on the rail. */
   className?: string;
   style?: CSSProperties;
@@ -25,16 +30,16 @@ export interface IconRailProps {
  * places under it, and the end item at the bottom. The rail fills the
  * height and width its layout gives it; it sets neither.
  */
-export default function IconRail({ children, end, label = 'Main', logo, className, style }: IconRailProps) {
+export default function IconRail({ children, end, label = 'Main', logo, tone = 'surface', className, style }: IconRailProps) {
   return (
     <nav
       aria-label={label}
-      className={[styles.rail, className].filter(Boolean).join(' ')}
+      className={[styles.rail, tone === 'surface' ? '' : styles[tone], className].filter(Boolean).join(' ')}
       style={style}
       data-bella-component="icon-rail"
     >
       {logo === null ? null : <span className={styles.logo}>{logo ?? <BrandMark product="chip" size={40} />}</span>}
-      {children}
+      <div className={styles.places}>{children}</div>
       {end != null ? <span className={styles.end}>{end}</span> : null}
     </nav>
   );

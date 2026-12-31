@@ -281,11 +281,64 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. Decided 26 Nov 2026: a screen reader hears the step name and size, then the sample.
+    Missing in the code: the part reads the sample first and the size after it. The sample span holds name, or the size key when name is
+    missing, set in the step's own size; the step name is heard only when it is that text, there is no separate step-name element, and no
+    hidden text puts name and size before the sample. A div with two spans, no role and no heading; not a tab stop, no keys, no target.
+    Smallest step 16. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Sample, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Sample, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Size, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Size, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TypeSpecimen/TypeSpecimen.stories.tsx

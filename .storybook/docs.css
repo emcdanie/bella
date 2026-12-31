@@ -9,9 +9,14 @@
  * code and numbers, nothing below 16. */
 
 /* The page itself: Storybook's docs theme sets one fixed face and ground;
- * the theme tokens take over here. 48 in on every side, as the mock. */
+ * the theme tokens take over here. In light the page sits on the side menu's
+ * own ground, the surface (18 Dec 2026, like the system map); dark keeps the
+ * page ground. */
 #storybook-docs .sbdocs-wrapper {
-  padding: var(--spacing-48);
+  background: var(--color-background-surface);
+}
+
+[data-theme$='-dark'] #storybook-docs .sbdocs-wrapper {
   background: var(--color-background-default);
 }
 
@@ -60,6 +65,25 @@
   letter-spacing: 0;
   line-height: var(--typography-line-height-130);
   color: var(--color-content-default);
+}
+
+/* The system map keeps its own heading sizes inside a docs page (18 Dec 2026): the page's heading rules above carry
+ * !important, so the map's three headings are set again here: its title 32, its panel labels at the label size, its picked step 24. */
+#storybook-docs .sbdocs-content [data-bella-component='system-map'] h2 {
+  margin: 0;
+  font-size: var(--typography-font-size-32) !important;
+  line-height: var(--typography-line-height-115) !important;
+}
+
+#storybook-docs .sbdocs-content [data-bella-component='system-map'] h3 {
+  margin: 0 0 var(--spacing-12);
+  font-size: var(--typography-label-default-font-size) !important;
+}
+
+#storybook-docs .sbdocs-content [data-bella-component='system-map'] h4 {
+  margin: 0;
+  font-size: var(--typography-font-size-24) !important;
+  line-height: var(--typography-line-height-130) !important;
 }
 
 #storybook-docs .sbdocs-content p,
@@ -179,7 +203,7 @@
   background: transparent;
   box-shadow: none;
 }
-#storybook-docs .sbdocs-preview-actions > div { margin: 0 0 0 calc(-1 * var(--spacing-12)); }
+#storybook-docs .sbdocs-preview-actions > div { margin: 0 0 0 calc(-1 * var(--spacing-12)); flex-wrap: wrap; } /* on a phone Copy code goes under Show code, never cut off */
 #storybook-docs .sbdocs-preview-actions button {
   height: var(--spacing-44);
   padding: 0 var(--spacing-12);

@@ -15,6 +15,8 @@ export interface SearchFieldProps {
    * rows under it, the field growing and its button last at the right edge. Off: up to 420, as the top bar.
    */
   fill?: boolean;
+  /** surface: the surface fill and a hairline, for a coloured ground such as an app frame's top bar (CHIP, 17 Dec 2026). */
+  tone?: 'wash' | 'surface';
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -35,6 +37,7 @@ export default function SearchField({
   showShortcut = true,
   label,
   fill = false,
+  tone = 'wash',
   value,
   defaultValue,
   onChange,
@@ -55,7 +58,7 @@ export default function SearchField({
     return () => document.removeEventListener('keydown', key);
   }, [showShortcut]);
   return (
-    <label className={[styles.field, fill && styles.fill, className].filter(Boolean).join(' ')} style={style} data-bella-component="search-field">
+    <label className={[styles.field, fill && styles.fill, tone === 'surface' && styles.surface, className].filter(Boolean).join(' ')} style={style} data-bella-component="search-field">
       <Icon name="Search" size="md" className={styles.icon} />
       <input
         ref={input}

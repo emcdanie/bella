@@ -195,11 +195,59 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: '16px floor. muted: text-secondary, 7.09:1 worst light / 7.06:1 worst dark (AAA). ink: text-primary (AAA). Verified 2026-09-22.'
+  contract: '16px floor. muted: content/body. ink: content/default. Verified 2026-09-22.'
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Muted, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Muted, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
+    - label: Ink, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Ink, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/Eyebrow/Eyebrow.stories.tsx

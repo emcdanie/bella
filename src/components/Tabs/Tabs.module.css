@@ -145,6 +145,21 @@
   white-space: nowrap;
 }
 
+/* look=line (21 Dec 2026): a second row of tabs inside a page. No fill, so it never competes with the folder tabs above it;
+   the words are 24 apart and the ink bar is as wide as its word. */
+.line .list {
+  gap: var(--spacing-24);
+}
+.line .tab {
+  padding-inline: 0;
+}
+.line .tab,
+.line .tab:hover,
+.line .tab[aria-selected='true'],
+.line .tab:focus-visible:not([aria-selected='true']) {
+  background: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tab {
     transition: none;

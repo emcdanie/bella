@@ -2,6 +2,11 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import Screen from './Screen';
+import NavItem from '../NavItem/NavItem';
+import IconRail from '../IconRail/IconRail';
+import SearchField from '../SearchField/SearchField';
+import TopBar from '../TopBar/TopBar';
+import TabBar from '../TabBar/TabBar';
 import SideMenu from '../SideMenu/SideMenu';
 import Button from '../Button/Button';
 import Card from '../Card/Card';
@@ -107,5 +112,75 @@ export const Behavior: Story = {
     }
     const content = root.querySelector('[data-screen-part="content"]') as HTMLElement;
     await expect(getComputedStyle(content).overflowY).toBe('auto');
+  },
+};
+
+/** top: the app frame (CHIP, 17 Dec 2026). The bar and the project strip are the frame; the menu and the page are one sheet in it. */
+export const Framed: Story = {
+  tags: ['!dev'],
+  args: {
+    top: (
+      <TopBar
+        showPlace={false}
+        lead={
+          <>
+            <Button variant="tertiary" iconOnly icon="NavArrowLeft" ariaLabel="Back" />
+            <Button variant="tertiary" iconOnly icon="NavArrowRight" ariaLabel="Forward" />
+          </>
+        }
+        right={<Button variant="tertiary" iconOnly icon="SidebarCollapse" ariaLabel="Hide projects" ariaExpanded />}
+        search={<SearchField tone="surface" fill label="Find" placeholder="Find" showShortcut={false} value="" onChange={() => {}} />}
+      />
+    ),
+    menu: (
+      <div style={{ display: 'flex', flex: '1 1 auto', minBlockSize: 0 }}>
+        <IconRail tone="frame" logo={null} label="Projects">
+          <NavItem iconOnly initial="All" label="All projects" href="#all" current />
+          <NavItem iconOnly initial="B" label="BELLA" href="#bella" />
+        </IconRail>
+        <IconRail tone="sheet" logo={null}>
+          <NavItem stacked label="Work" icon="CheckCircle" href="#work" />
+          <NavItem stacked label="Health" icon="Activity" href="#health" current />
+        </IconRail>
+      </div>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const frame = canvasElement.querySelector('[data-bella-component="screen"]') as HTMLElement;
+    const part = (n: string) => canvasElement.querySelector(`[data-screen-part="${n}"]`) as HTMLElement;
+    const at = (e: Element) => e.getBoundingClientRect();
+    const [, sheet] = [...canvasElement.querySelectorAll('[data-bella-component="icon-rail"]')] as HTMLElement[];
+    // one sheet: the menu and the page touch, start at one height, round its two top corners and leave frame at the right
+    expect(Math.abs(at(sheet).right - at(part('main')).left)).toBeLessThanOrEqual(1);
+    expect(Math.abs(at(sheet).top - at(part('main')).top)).toBeLessThanOrEqual(1);
+    expect(getComputedStyle(sheet).borderTopLeftRadius).toBe(getComputedStyle(part('main')).borderTopRightRadius);
+    expect(getComputedStyle(sheet).borderTopLeftRadius).not.toBe('0px');
+    expect(Math.round(at(frame).right - at(part('main')).right)).toBe(4);
+    // the frame stands apart from the sheet, in every theme
+    expect(getComputedStyle(frame).backgroundColor).not.toBe(getComputedStyle(sheet).backgroundColor);
+    // the search starts where the page's content starts
+    const pad = parseFloat(getComputedStyle(part('content')).paddingLeft);
+    expect(Math.abs(at(canvasElement.querySelector('[role="search"]')!).left - (at(part('content')).left + pad))).toBeLessThanOrEqual(1);
+  },
+};
+
+/** foot: a phone's TabBar. The page ends above it, so nothing is ever under it. */
+export const WithFoot: Story = {
+  tags: ['!dev'],
+  args: {
+    menu: undefined,
+    foot: (
+      <TabBar>
+        <NavItem stacked label="Work" icon="CheckCircle" href="#work" current />
+        <NavItem stacked label="Health" icon="Activity" href="#health" />
+        <NavItem stacked label="More" icon="MoreHoriz" ariaHaspopup="dialog" ariaExpanded={false} />
+      </TabBar>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const part = (n: string) => canvasElement.querySelector(`[data-screen-part="${n}"]`)!.getBoundingClientRect();
+    expect(part('content').bottom).toBeLessThanOrEqual(part('foot').top + 1);
+    const frame = canvasElement.querySelector('[data-bella-component="screen"]')!.getBoundingClientRect();
+    expect(Math.round(part('foot').bottom)).toBe(Math.round(frame.bottom));
   },
 };

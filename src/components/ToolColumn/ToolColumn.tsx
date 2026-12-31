@@ -30,8 +30,8 @@ export interface ToolColumnProps {
    *  whose picture is marked by a click and has no light or dark look or second pane (Playground picks, Needs you;
    *  Elleta's Workbench A, 23 Nov 2026); 'stage' (the view group, divider, light or dark and mark up, no compare), for a
    *  stage that shows one part with no second pane (CHIP Components, the right-panel mock her yes 26 Nov 2026). With
-   *  'stage' the zoom readout sits inside the column between Zoom in and Zoom out, then Fit, as the mock draws it. */
-  tools?: 'all' | 'view' | 'stage';
+   *  'stage' the zoom readout sits inside the column between Zoom in and Zoom out, then Fit, as the mock draws it. `look`: view plus light or dark, for a column on the stage itself (21 Dec 2026). */
+  tools?: 'all' | 'view' | 'look' | 'stage';
   /** 'vertical' beside the stage; 'horizontal' for a phone, where the tools float under the picture (Workbench A, 320). */
   orientation?: 'vertical' | 'horizontal';
   /** The toolbar's accessible name. */
@@ -146,7 +146,7 @@ export default function ToolColumn({
         <span className={styles.divider} role="separator" aria-orientation={orientation === 'horizontal' ? 'vertical' : 'horizontal'} />
         <div className={styles.group}>
           {tool('Light or dark', dark ? 'HalfMoon' : 'SunLight', () => onDarkChange?.(!dark), dark)}
-          {tool('Mark up', 'EditPencil', () => onMarkUpChange?.(!markUp), markUp)}
+          {tools === 'look' ? null : tool('Mark up', 'EditPencil', () => onMarkUpChange?.(!markUp), markUp)}
           {tools === 'all' ? tool('Compare', 'Copy', () => onCompareChange?.(!compare), compare) : null}
         </div>
           </>

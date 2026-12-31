@@ -87,7 +87,44 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+/* the ground flat tiles share; a tile is never narrower than its longest state name (76) */
+.tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--spacing-4) * 18), 1fr));
+  gap: var(--spacing-4);
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-16);
+  background: var(--color-background-surface);
+}
+
+/* flat: the tile has no box; the picked one is one light-blue ground across picture and name, once */
+.flat {
+  padding: var(--spacing-8) var(--spacing-4);
+  border-radius: var(--border-radius-12);
+}
+.flat .preview,
+.flat.selected .preview,
+.flat.action:hover .preview {
+  min-block-size: var(--spacing-48);
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.flat .specimen {
+  inline-size: 100%;
+  justify-content: center;
+}
+.flat.action:hover {
+  background: var(--color-background-default-hover);
+}
+.flat.selected,
+.flat.selected.action:hover {
+  background: var(--nav-list-current-background);
+}
+
 @media (forced-colors: active) {
   .preview { border-color: CanvasText; }
   .selected .preview { border-color: Highlight; }
+  .flat.selected { outline: var(--border-width-2) solid Highlight; }
 }

@@ -516,8 +516,7 @@ a11y:
   contract: >-
     role=img named by the state words ("Running, 2 of 5"), or role=progressbar with aria-valuenow/aria-valuemax when determinate; decorative
     hides it where the words beside it already say the state. Never colour alone: the tick and cross are shapes. Settled indeterminate adds
-    "Still working" as its description. Arc, done and failed 3:1 or more on card and page; waiting ring border/strong 5.2:1 on the card
-    (Chip light), 6.4:1 (Chip dark).
+    "Still working" as its description. Arc, done and failed 3:1 or more on card and page; waiting ring border/strong.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -542,7 +541,103 @@ a11y:
       value: aria-describedby
       at: src/components/ProgressRing/ProgressRing.tsx:82
 contrast:
-  pairs: []
+  pairs:
+    - label: Arc, on the card
+      pair: border-utility-info on background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-surface'
+      ratio: 4.39
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.39
+        bella-dark: 6.86
+        chip-light: 4.39
+        chip-dark: 6.86
+    - label: Arc, on the page
+      pair: border-utility-info on background-default
+      foreground: '--color-border-utility-info'
+      background: '--color-background-default'
+      ratio: 4.09
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.09
+        bella-dark: 8.68
+        chip-light: 4.09
+        chip-dark: 8.68
+    - label: Done, on the card
+      pair: border-utility-success on background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-surface'
+      ratio: 5.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.83
+        bella-dark: 6.75
+        chip-light: 5.83
+        chip-dark: 6.75
+    - label: Done, on the page
+      pair: border-utility-success on background-default
+      foreground: '--color-border-utility-success'
+      background: '--color-background-default'
+      ratio: 5.44
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.44
+        bella-dark: 8.54
+        chip-light: 5.44
+        chip-dark: 8.54
+    - label: Failed, on the card
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Failed, on the page
+      pair: border-utility-error on background-default
+      foreground: '--color-border-utility-error'
+      background: '--color-background-default'
+      ratio: 3.77
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.77
+        bella-dark: 7.31
+        chip-light: 3.77
+        chip-dark: 7.31
+    - label: Waiting ring, on the card
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Waiting ring, on the page
+      pair: border-strong on background-default
+      foreground: '--color-border-strong'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
   derived: []
 codeExample:
   file: >-

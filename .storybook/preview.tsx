@@ -103,7 +103,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Start here',
-          ['Welcome', 'Getting started'],
+          ['Welcome', 'System map', 'Getting started'],
           'Foundations',
           ['Tokens', 'Colors', 'Typography', 'Spacing and radius', 'Elevation', 'Motion', 'Icons', 'Logo and marks', 'Responsiveness', 'Accessibility'],
           'Components',

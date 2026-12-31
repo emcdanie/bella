@@ -58,7 +58,11 @@
   align-items: baseline;
   gap: var(--spacing-8);
   min-inline-size: 0;
-  flex-wrap: nowrap;
+  /* one line: what has no room for its own words drops to a second line that is never seen, so nothing runs past the pill
+     (21 Dec 2026: at 1024 beside the parts list the step sat over Mark up) */
+  flex-wrap: wrap;
+  max-block-size: var(--typography-line-height-px-24);
+  overflow: hidden;
 }
 /* The count's own words are never cut (25 Nov: "1 sessio…" at the app pane's 685): the head keeps its width and
    only the session title gives way, shortening and then dropping out of the line; the full sentence stays the
@@ -68,8 +72,8 @@
   white-space: nowrap;
 }
 .tail {
-  flex: 0 1 auto;
-  min-inline-size: 0;
+  flex: 1 1 0;
+  min-inline-size: calc(var(--spacing-80) + var(--spacing-16));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -105,6 +109,20 @@
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Under 1024 the pill drops the session's title, and under 900 its step and time too, so it reads "1 session running"
+   as it reads "2 sessions running" (17 Dec 2026: at 800 the title was squeezed to one letter and New covered what
+   stood beside it). The ring still draws the step, and the full sentence stays the accessible name. */
+@media (max-width: 1023px) {
+  .tail {
+    display: none;
+  }
+}
+@media (max-width: 899px) {
+  .meta {
+    display: none;
+  }
 }
 
 /* Narrow (the plan: at 320 the pill shows the ring and the count only; the list opens full width) */

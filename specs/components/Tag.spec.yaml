@@ -853,16 +853,39 @@ a11y:
     note: no disabled prop
   reducedMotion: null
   contract: >-
-    Verified 2026-07-22: default label is text-secondary, 7.74:1 on the surface-inset wash in light and 7.33:1 worst in dark, AAA both.
-    Accent label is text-accent on the accent-subtle wash, 5.25:1 worst in light and 5.30:1 worst in dark, AA. Non-interactive: no tab stop,
-    no pointer affordance, cursor default.
+    Verified 2026-07-22: default label is content/utility/neutral on its wash. Accent label is content/on-accent-1 on background/accent-1.
+    Non-interactive: no tab stop, no pointer affordance, cursor default.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/Tag/Tag.tsx:69
 contrast:
-  pairs: []
+  pairs:
+    - label: Label, default
+      pair: content-utility-neutral on its wash over background-surface
+      foreground: '--color-content-utility-neutral'
+      background: '--color-background-utility-neutral over --color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.92
+        bella-dark: 7.54
+        chip-light: 8.92
+        chip-dark: 7.54
+    - label: Label, accent
+      pair: content-on-accent-1 on background-accent-1
+      foreground: '--color-content-on-accent-1'
+      background: '--color-background-accent-1'
+      ratio: 7.96
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.96
+        bella-dark: 7.96
+        chip-light: 7.96
+        chip-dark: 7.96
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Tag/Tag.stories.tsx

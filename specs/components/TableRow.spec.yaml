@@ -226,14 +226,68 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A tr (role row) with aria-selected and data-selected when selected is set. Not
+    interactive and not a tab stop: hover is a pointer wash only, there are no keys and no focus treatment, so a row that opens or selects
+    something needs a control in a cell (Link or Button) that the consumer provides. I am guessing that aria-selected on a row of a plain
+    table is not announced by every screen reader (it is defined for grid rows); the bold ink the cells take and the blue wash carry the
+    selection visually, so it is not colour alone. Target: the row is 44 tall through its cells; the row itself is not a target. Sizes from
+    the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-selected
       at: src/components/TableRow/TableRow.tsx:25
 contrast:
-  pairs: []
+  pairs:
+    - label: Text, hover, on the card
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Text, hover, on the page
+      pair: content-default on background-brand-subtle over background-default
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-default'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 11.18
+    - label: Text, selected, on the card
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Text, selected, on the page
+      pair: content-default on background-brand-subtle-hover over background-default (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-default'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 8.63
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TableRow/TableRow.stories.tsx

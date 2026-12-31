@@ -407,14 +407,91 @@ a11y:
     selector: .animated .bar
     declaration: 'animation: none'
     at: src/components/SpacingStep/SpacingStep.module.css:72
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. Decided 26 Nov 2026: a screen reader hears the step and its size. In the code: it does
+    by default. The step and the value ('16px'; the touch step reads 'touch' then '44px') are text, and the bar is aria-hidden. A value
+    passed by the consumer replaces the size, so the size is heard only if that string says it. A div with no role, not a tab stop, no keys,
+    no target. Motion (animated): the bar grows once and is still under reduced motion. All text 16. Sizes from the CSS; no browser or
+    screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/SpacingStep/SpacingStep.tsx:29
 contrast:
-  pairs: []
+  pairs:
+    - label: Step, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Step, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Value, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Value, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Bar, on the card
+      pair: border-ink on background-surface
+      foreground: '--color-border-ink'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Bar, on the page
+      pair: border-ink on background-default
+      foreground: '--color-border-ink'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/SpacingStep/SpacingStep.stories.tsx

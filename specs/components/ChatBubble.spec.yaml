@@ -1203,8 +1203,9 @@ a11y:
     declaration: 'transition: none'
     at: src/components/ChatBubble/ChatBubble.module.css:328
   contract: >-
-    text-secondary on card surface >= 7.95:1 AAA; white on ink 16.26:1 AAA. Tapback is decorative aria-hidden. Kind=big-emoji: aria-label on
-    bubble. Reduced motion: no pop or slam animation. Disc is aria-hidden (decorative). senderName label uses label font-size.
+    Received text is content/body on background/subtle; sent text is content/on-accent-1 on background/accent-1. Tapback is decorative
+    aria-hidden. Kind=big-emoji: aria-label on bubble. Reduced motion: no pop or slam animation. Disc is aria-hidden (decorative).
+    senderName label uses label font-size.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1220,7 +1221,55 @@ a11y:
       value: role=group
       at: src/components/ChatBubble/ChatBubble.tsx:40
 contrast:
-  pairs: []
+  pairs:
+    - label: Received
+      pair: content-body on background-subtle
+      foreground: '--color-content-body'
+      background: '--color-background-subtle'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.99
+        bella-dark: 18.09
+        chip-light: 10.99
+        chip-dark: 7.99
+    - label: Sent
+      pair: content-on-accent-1 on background-accent-1
+      foreground: '--color-content-on-accent-1'
+      background: '--color-background-accent-1'
+      ratio: 7.96
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.96
+        bella-dark: 7.96
+        chip-light: 7.96
+        chip-dark: 7.96
+    - label: Sender name, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Sender name, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/ChatBubble/ChatBubble.stories.tsx

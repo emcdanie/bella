@@ -250,16 +250,63 @@ a11y:
     note: no disabled prop
   reducedMotion: null
   contract: >-
-    Verified 8 Nov 2026 (shared look): text-primary 15.04:1 light / 16.26:1 dark on the page, AAA. The accent segment is the muted
-    half-line, text-secondary, 7.95:1 light / 9.41:1 dark (AAA). Semantic level decouples from the visual tier via the as prop, so the
-    outline stays honest.
+    Verified 8 Nov 2026 (shared look): content/default. The accent segment is the muted half-line, content/body. Semantic level decouples
+    from the visual tier via the as prop, so the outline stays honest.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-label
       at: src/components/Heading/Heading.tsx:49
 contrast:
-  pairs: []
+  pairs:
+    - label: Heading, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Heading, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Accent half-line, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Accent half-line, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/Heading/Heading.stories.tsx

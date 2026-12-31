@@ -54,3 +54,11 @@
   background: var(--color-border-brand);
   box-shadow: 0 0 0 var(--border-width-1) var(--color-background-surface);
 }
+
+/* the chart sheet's target line: 2 dashed info blue, through the 12 bar */
+:global([data-chart-depth]) .dash {
+  inset-block: var(--spacing-32) var(--spacing-4);
+  inline-size: var(--border-width-2);
+  inset-inline-start: calc(var(--progress-target) - var(--border-width-1));
+  background: repeating-linear-gradient(to bottom, var(--chart-line) 0 var(--size-4), transparent 0 var(--size-8));
+}

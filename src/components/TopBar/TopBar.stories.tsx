@@ -116,3 +116,39 @@ export const Behavior: Story = {
     });
   },
 };
+
+/** lead: the app frame's bar. Back and Forward at the left edge, the search two rails and the page's padding in, the projects button at the right end (CHIP, 17 Dec 2026). */
+export const WithLead: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <TopBar
+      showPlace={false}
+      lead={
+        <>
+          <Button variant="tertiary" iconOnly icon="NavArrowLeft" ariaLabel="Back" />
+          <Button variant="tertiary" iconOnly icon="NavArrowRight" ariaLabel="Forward" />
+        </>
+      }
+      right={<Button variant="tertiary" iconOnly icon="SidebarCollapse" ariaLabel="Hide projects" ariaExpanded />}
+      search={<SearchField tone="surface" fill label="Find" placeholder="Find" showShortcut={false} value="" onChange={() => {}} />}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const bar = canvasElement.querySelector('[data-bella-component="top-bar"]')!.getBoundingClientRect();
+    const search = c.getByRole('search').getBoundingClientRect();
+    const px = (n: string) => {
+      const probe = document.createElement('div');
+      probe.style.inlineSize = `var(${n})`;
+      canvasElement.append(probe);
+      const w = probe.getBoundingClientRect().width;
+      probe.remove();
+      return w;
+    };
+    await expect(Math.abs(search.left - bar.left - (2 * px('--layout-rail-width') + px('--layout-container-pad')))).toBeLessThanOrEqual(1);
+    await expect(Math.abs(search.width - bar.width * 0.42)).toBeLessThanOrEqual(1);
+    await expect(c.getByRole('button', { name: 'Forward' }).getBoundingClientRect().right).toBeLessThanOrEqual(search.left);
+    // the projects button alone at the right end, 12 in
+    await expect(Math.round(bar.right - c.getByRole('button', { name: 'Hide projects' }).getBoundingClientRect().right)).toBe(12);
+  },
+};

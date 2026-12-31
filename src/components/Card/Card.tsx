@@ -15,9 +15,11 @@ export interface CardProps {
    * structurally cannot show a dark card. `"peek"` is the one recorded
    * exception: a fixed always-light paper panel meant to float light on the
    * dark ground; its inks are re-scoped so dark mode cannot render
-   * light-on-light. There is no fixed-dark variant.
+   * light-on-light. There is no fixed-dark variant. `"soft"` is one calm
+   * grey surface with no edge and no shadow, for a group that sits on the
+   * page beside others (CHIP Components, the board of 18 Dec 2026).
    */
-  variant?: 'default' | 'peek';
+  variant?: 'default' | 'peek' | 'soft';
   /**
    * Full-bleed cover media above the padded body, in a fixed 16:10 well
    * that never crops: images sit at contain on the card surface. Shown as
@@ -81,6 +83,7 @@ export default function Card({
   const outerClass = [
     styles.card,
     variant === 'peek' ? styles.peek : '',
+    variant === 'soft' ? styles.soft : '',
     href || onClick ? styles.interactive : '',
     className,
   ]
@@ -89,6 +92,7 @@ export default function Card({
   const innerClass = [
     styles.inner,
     variant === 'peek' ? styles.innerPeek : '',
+    variant === 'soft' ? styles.innerSoft : '',
     media != null ? styles.innerFlush : '',
     innerClassName,
   ]

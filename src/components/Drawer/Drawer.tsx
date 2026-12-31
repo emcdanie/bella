@@ -21,7 +21,9 @@ export interface DrawerProps {
    * or the terminal (CHIP · Dashboard Flow 12, 791:264033 and 791:264846).
    * With side="bottom" it is the height: sm hugs the content, lg is 720 tall (both modal), md (25 Nov 2026,
    * the approved Drawer amendment) is half the window and not modal: no scrim, the content above stays in view and
-   * usable, the footer clears the home indicator. At the sides md is sm.
+   * usable, the footer clears the home indicator.
+   * With side="right", md (17 Dec 2026, the approved side peek) is 400 wide and not modal either: no scrim, the page
+   * beside it stays in view and usable. side="left" md is sm.
    */
   size?: 'sm' | 'md' | 'lg';
   /**
@@ -51,6 +53,11 @@ export interface DrawerProps {
   subtitle?: ReactNode;
   /** Figma "Show action" + "Action": one control in the head before Close, a tertiary Button ("New chat"). Missing = off. */
   action?: ReactNode;
+  /**
+   * side="right" size="md": controls at the start of the head's own row, with Action and Close at its end and the title on
+   * the line under it, at the panel's full width (the side peek's Up and Down, 17 Dec 2026). Missing = off.
+   */
+  lead?: ReactNode;
   /** Figma "Show back": the tertiary icon-only Back (44) at the head's start, for a drawer opened one level down. Missing = off. */
   onBack?: () => void;
   /** Back's name for screen readers. Default "Back". */
@@ -78,7 +85,7 @@ export interface DrawerProps {
 /* the open drawers, oldest first: Esc closes the one opened last */
 const OPEN_DRAWERS: Array<HTMLDialogElement | null> = [];
 
-export default function Drawer({ open, onClose, label, side = 'left', size = 'sm', sheetTop, compactHead = false, children, top, status, subtitle, action, onBack, backLabel = 'Back', footer, footerNote, className }: DrawerProps) {
+export default function Drawer({ open, onClose, label, side = 'left', size = 'sm', sheetTop, compactHead = false, children, top, status, subtitle, action, lead, onBack, backLabel = 'Back', footer, footerNote, className }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const returnTo = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -92,8 +99,10 @@ export default function Drawer({ open, onClose, label, side = 'left', size = 'sm
   const [under, setUnder] = useState({ head: false, foot: false });
   // content renders only while open: a closed drawer holds no hidden controls
   const [shown, setShown] = useState(false);
-  // side=bottom size=md is the half sheet: opened with show(), not showModal(), so the page above stays usable
-  const modal = !(side === 'bottom' && size === 'md');
+  // size=md is the half sheet (bottom) and the side peek (right): opened with show(), not showModal(), so the page
+  // beside it stays usable
+  const modal = !(size === 'md' && side !== 'left');
+  const peek = side === 'right' && size === 'md';
   // a size change between md and sm/lg while open reopens the dialog the other way; its close is not the person's
   const reopening = useRef(false);
   // a sheet already open when the page loads does not take focus from the page
@@ -242,7 +251,8 @@ export default function Drawer({ open, onClose, label, side = 'left', size = 'sm
           ) : null}
           {/* Figma Head (172:528): Back, Title row (Title, Subtitle, Status) fills, Action, Close, 12 apart; Close is
               the 44 secondary icon-only Button in the flow, never pinned */}
-          <div className={styles.head}>
+          <div className={styles.head} data-lead={peek && lead != null ? 'true' : undefined}>
+            {peek && lead != null ? <div className={styles.lead}>{lead}</div> : null}
             {onBack ? <Button variant="tertiary" size="md" iconOnly icon="NavArrowLeft" ariaLabel={backLabel} onClick={onBack} /> : null}
             <div className={styles.titleRow}>
               <h2 id={titleId} className={compact ? styles.titleHidden : styles.title}>

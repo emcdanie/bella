@@ -1168,9 +1168,9 @@ a11y:
     at: src/components/TaskCard/TaskCard.module.css:107
   contract: >-
     An article with an h3 title. The title is a link or button stretched over the whole card (one target, named by the title); Move to… is
-    its own button, 44 target, named 'Move to…'. Text 7:1: title and line on background-surface 8.53:1 lowest, on the hover fill
-    (background-brand-subtle) 7.34:1 lowest (line, BELLA light). The 2px status edge on the lane (background-default) 3.56:1 lowest
-    (attention, light). The status is in words in the Tag, so colour is never alone. Focus ring 4 + 4, border-focus.
+    its own button, 44 target, named 'Move to…'. Text 7:1: title content/default and line content/subtle, on background/surface and on the
+    hover fill (background/brand-subtle). The 2px status edge is border/utility/<tone>. The status is in words in the Tag, so colour is
+    never alone. Focus ring 4 + 4, border-focus.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1180,7 +1180,115 @@ a11y:
       value: aria-hidden="true"
       at: src/components/TaskCard/TaskCard.tsx:198
 contrast:
-  pairs: []
+  pairs:
+    - label: Title
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Line
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Title, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Line, hover
+      pair: content-subtle on background-brand-subtle over background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.34
+        bella-dark: 7.54
+        chip-light: 7.7
+        chip-dark: 8.86
+    - label: Status edge, on the page, success
+      pair: border-utility-success on background-default
+      foreground: '--color-border-utility-success'
+      background: '--color-background-default'
+      ratio: 5.44
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.44
+        bella-dark: 8.54
+        chip-light: 5.44
+        chip-dark: 8.54
+    - label: Status edge, on the page, info
+      pair: border-utility-info on background-default
+      foreground: '--color-border-utility-info'
+      background: '--color-background-default'
+      ratio: 4.09
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.09
+        bella-dark: 8.68
+        chip-light: 4.09
+        chip-dark: 8.68
+    - label: Status edge, on the page, warning
+      pair: border-utility-warning on background-default
+      foreground: '--color-border-utility-warning'
+      background: '--color-background-default'
+      ratio: 3.56
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.56
+        bella-dark: 7.76
+        chip-light: 3.56
+        chip-dark: 7.76
+    - label: Status edge, on the page, error
+      pair: border-utility-error on background-default
+      foreground: '--color-border-utility-error'
+      background: '--color-background-default'
+      ratio: 3.77
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.77
+        bella-dark: 7.31
+        chip-light: 3.77
+        chip-dark: 7.31
+    - label: Status edge, on the page, neutral
+      pair: border-utility-neutral on background-default
+      foreground: '--color-border-utility-neutral'
+      background: '--color-background-default'
+      ratio: 3.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.83
+        bella-dark: 4.76
+        chip-light: 3.83
+        chip-dark: 4.76
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/TaskCard/TaskCard.stories.tsx

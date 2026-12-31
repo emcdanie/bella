@@ -1,11 +1,12 @@
 import React, { type CSSProperties, type ReactNode } from 'react';
 import IconWell from '../IconWell/IconWell';
 import Trailing from '../Trailing/Trailing';
-import Progress, { type ProgressPart } from '../Progress/Progress';
+import Progress, { type ProgressPart, type ProgressTone } from '../Progress/Progress';
 import Sparkline, { sparkSummary } from '../Sparkline/Sparkline';
 import useCountTo from '../shared/useCountTo';
 import type { IconName } from '../Icon/Icon';
 import styles from './StatCard.module.css';
+import '../shared/chart-sheet.css';
 
 export type StatCardTone = 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 
@@ -25,11 +26,14 @@ export interface StatCardMeter {
   segments?: number;
   /** Segments: how many are done. */
   done?: number;
+  /** The colour of the marks when it is not the card's tone (what passes is green while the card warns). */
+  tone?: ProgressTone;
   /** Accessible amount in words ("1 of 2"). Defaults to value + unit. */
   valueText?: string;
   /** Bar: false draws the target as a thin tick only, no "Target" tag (23 Nov). The target is still spoken and in the callout. Default true. */
   showTargetLabel?: boolean;
-  /** Bar: the bar in parts (Progress `parts`), each a share of the track with what it is. `fill` is then ignored. */
+  /** Bar: the bar in parts (Progress `parts`), each a share of the track with what it is. `fill` is then ignored.
+   * Ring: the colours of the ring, each a share with what it is. */
   parts?: ProgressPart[];
 }
 
@@ -66,13 +70,16 @@ export interface StatCardProps {
    * saying what the card will show. No bar, no number and no footer
    * (`caption` and `button` are not drawn), and the icon well is neutral.
    */
-  chart?: 'bar' | 'segments' | 'none' | 'empty' | 'unmeasured';
+  /** ring (chart sheet, 19 Dec 2026): a ring in the parts of `meter.parts`, the value inside it and the unit beside it. */
+  chart?: 'bar' | 'segments' | 'ring' | 'none' | 'empty' | 'unmeasured';
   /** Figma "tone". Status only: the icon well and the chart marks; a count with no status is neutral. */
   tone?: StatCardTone;
   /** Figma Icon well icon swap. */
   icon: IconName;
   /** The chart's numbers for bar and segments. Missing = no chart. */
   meter?: StatCardMeter;
+  /** A chart of the card's own under the number (chart sheet, 19 Dec 2026), such as a small ColumnChart. Missing = none. */
+  figure?: ReactNode;
   /**
    * The change over time (23 Nov, chart language: "numbers carry a change arrow and sparkline"): earlier values, oldest
    * first, ending with the current one. Two or more draw Stat's sparkline under the number. Never invent a series.
@@ -127,6 +134,7 @@ export default function StatCard({
   tone = 'success',
   icon,
   meter,
+  figure,
   series,
   seriesLabels,
   seriesForm,
@@ -203,7 +211,19 @@ export default function StatCard({
       {header}
       <div className={styles.body}>
         {/* Label and number, one group 4 apart (22 Nov chart language) */}
-        {label != null || !empty ? (
+        {chart === 'ring' && meter?.parts ? (
+          <div className={styles.ringRow}>
+            <Progress
+              shape="ring"
+              label={typeof title === 'string' ? title : 'Progress'}
+              value={value as string}
+              showLabel={false}
+              parts={meter.parts}
+              summary={summary ?? meter.valueText}
+            />
+            {unit != null ? <span className={styles.unit}>{unit}</span> : null}
+          </div>
+        ) : label != null || !empty ? (
           <div className={styles.lead}>
             {label != null ? <p className={styles.label} data-bella-meta>{label}</p> : null}
             {empty ? null : (
@@ -231,14 +251,14 @@ export default function StatCard({
             fill={0}
             summary={summary}
           />
-        ) : meter && chart !== 'none' ? (
+        ) : meter && chart !== 'none' && chart !== 'ring' ? (
           <Progress
             callout={calloutText || true}
             label={typeof title === 'string' ? title : 'Progress'}
             value={words || undefined}
             showLabel={false}
             shape={chart}
-            tone={PROGRESS_TONE[tone]}
+            tone={meter.tone ?? PROGRESS_TONE[tone]}
             fill={meter.fill}
             target={meter.target}
             targetLabel={meter.targetText != null ? `Target ${meter.targetText}` : undefined}
@@ -251,6 +271,7 @@ export default function StatCard({
             summary={summary}
           />
         ) : null}
+        {figure}
         {!empty && (comparison != null || (series && series.length >= 2)) ? (
           <div className={styles.change}>
             {series && series.length >= 2 ? (

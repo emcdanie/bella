@@ -1,0 +1,264 @@
+/* Overlay (prototype 2 Dec 2026; A, always shown, picked 4 Dec). Tokens only.
+ * The Docs Kit accessibility overlay: a white card (corner 20) on a light grid
+ * ground; pink is the annotation colour (border/accent-1 lines, the band a pale
+ * mix of it, notes on background/accent-1). Numbers in Geist Mono bold. */
+
+.frame {
+  container-type: inline-size;
+}
+
+.ground {
+  box-sizing: border-box;
+  padding: var(--spacing-16);
+  background-color: var(--color-background-default);
+  background-image:
+    linear-gradient(var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1)),
+    linear-gradient(90deg, var(--color-border-subtle) var(--border-width-1), transparent var(--border-width-1));
+  background-size: var(--spacing-24) var(--spacing-24);
+}
+
+.card {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: var(--spacing-32) var(--spacing-24);
+  border-radius: var(--border-radius-20);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.card:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* with no ground (the page is the ground): the same 24 on every side as the page's other cards */
+.alone {
+  padding: var(--spacing-24);
+}
+
+/* the leaders are drawn in this box's pixels; the bands run to its edges and stop there */
+.content {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-32);
+}
+
+/* ---- note: the pink tag and its dotted leader ---- */
+
+.note {
+  position: relative;
+  display: inline-flex;
+}
+
+/* where the leader leaves the note: under its left, level with the band's dot */
+.tail {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: var(--spacing-12);
+  inline-size: 0;
+  block-size: 0;
+}
+
+.noteLeader {
+  z-index: 1;
+}
+
+/* ---- band: the target's height, full width ---- */
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-24) var(--spacing-48);
+  inline-size: 100%;
+}
+
+.specimen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-12);
+  min-inline-size: 0;
+}
+
+/* the last one takes the rest of the line, so the band reaches the card's far edge */
+.specimen:last-child {
+  flex-grow: 1;
+}
+
+/* the 44 row and its band; each band but the last runs on over the space to the next */
+.row {
+  position: relative;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--spacing-44);
+}
+
+.row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: 0 calc(-1 * var(--spacing-48));
+  border-block: var(--border-width-1) solid var(--color-border-accent-1);
+  background: color-mix(in srgb, var(--color-border-accent-1) 14%, var(--color-background-surface));
+}
+
+.specimen:last-child .row::before {
+  inset-inline-end: 0;
+}
+
+/* a narrow card: one size to a line, each with its own whole band */
+@container (max-width: 420px) {
+  .specimen {
+    flex: 1 0 100%;
+  }
+  .row::before {
+    inset-inline-end: 0;
+  }
+}
+
+.anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--spacing-12);
+  inline-size: 0;
+  block-size: 0;
+}
+
+.name {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-22);
+  color: var(--color-content-subtle);
+}
+
+/* ---- measure: the grey number and the pink bracket ---- */
+
+.measure {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding-inline-start: var(--spacing-8);
+}
+
+.value {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-700);
+  line-height: var(--typography-line-height-px-22);
+  color: var(--color-content-subtle);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+/* an I-beam: caps top and bottom, a stem between, as tall as the part */
+.bracket {
+  position: relative;
+  box-sizing: border-box;
+  align-self: stretch;
+  inline-size: var(--spacing-8);
+  border-block: var(--border-width-2) solid var(--color-border-accent-1);
+}
+
+.bracket::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  border-inline-start: var(--border-width-2) solid var(--color-border-accent-1);
+}
+
+/* a part wider than the card (Card on a phone) wraps inside it; one that fits keeps its one line */
+.measured {
+  display: inline-flex;
+  min-inline-size: 0;
+}
+
+/* a narrow card (a phone): less padding, so a part keeps its one line */
+@container (max-width: 400px) {
+  .ground { padding: var(--spacing-8); }
+  .card { padding: var(--spacing-24) var(--spacing-16); }
+}
+
+/* ---- target: a part a note points into ---- */
+
+.target {
+  position: relative;
+  inline-size: 100%;
+}
+
+/* on the focus ring's top edge: out by the offset and half the ring */
+.onRing {
+  inset-block-start: calc((var(--focus-ring-offset) + var(--focus-ring-width) / 2) * -1);
+}
+
+/* ---- check: a measured number and what it means ---- */
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-4) var(--spacing-12);
+  margin: 0;
+}
+
+.checkValue:empty {
+  display: none;
+}
+
+.checkValue {
+  font-family: var(--typography-font-family-geist-mono);
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-700);
+  line-height: var(--typography-line-height-px-24);
+  color: var(--color-content-default);
+}
+
+.checkWords {
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  color: var(--color-content-subtle);
+}
+
+/* ---- quiet (B): notes and leaders only on hover, focus or selected ---- */
+
+.quiet .note,
+.quiet .noteLeader {
+  opacity: 0;
+  transition: opacity var(--motion-duration-150) var(--motion-easing-standard);
+}
+
+.quiet:hover .note,
+.quiet:hover .noteLeader,
+.quiet:focus-within .note,
+.quiet:focus-within .noteLeader,
+.quiet[data-selected] .note,
+.quiet[data-selected] .noteLeader {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet .note,
+  .quiet .noteLeader {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .row::before { border-color: CanvasText; background: none; }
+  .bracket,
+  .bracket::before { border-color: CanvasText; }
+}

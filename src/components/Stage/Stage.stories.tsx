@@ -91,6 +91,48 @@ export const OutlineAndReadout: Story = {
   },
 };
 
+/** bubble: the help behind a number (CHIP Components, her studio mock of 22 Nov, built 17 Dec 2026). Press a number to open
+ *  its card, the same number or Escape to close it. */
+export const Bubble: Story = {
+  render: function BubbleStory() {
+    const [open, setOpen] = useState<string | null>(null);
+    return (
+      <Stage
+        label="Button on the stage"
+        surface="card"
+        scale={2}
+        leaderVariant="red"
+        markers={[
+          { id: 'fill', label: '1', part: 'Fill', x: -20, y: -22, chipX: -24, chipY: -120, selected: open === 'fill' },
+          { id: 'label', label: '2', part: 'Label', x: 20, y: -6, chipX: 56, chipY: -72, selected: open === 'label' },
+        ]}
+        onSelect={(id) => setOpen((was) => (was === id ? null : id))}
+        bubble={open ? { id: open, title: open === 'fill' ? '1 · Fill' : '2 · Label', children: open === 'fill' ? 'background/brand' : 'Lexend 16' } : null}
+        onBubbleClose={() => setOpen(null)}
+        style={{ blockSize: 'calc(var(--spacing-80) * 5)' }}
+      >
+        <span data-stage-part="" style={{ display: 'inline-flex' }}>
+          <Button variant="primary">Send</Button>
+        </span>
+      </Stage>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const stage = canvasElement.querySelector('[data-bella-component="stage"]') as HTMLElement;
+    const number = Array.from(stage.querySelectorAll('button')).find((b) => b.textContent?.includes('Label')) as HTMLElement;
+    await userEvent.click(number);
+    const card = await waitFor(() => stage.querySelector('[data-stage-bubble="label"]') as HTMLElement);
+    await waitFor(() => expect(getComputedStyle(card).visibility).toBe('visible'));
+    const s = stage.getBoundingClientRect();
+    const q = card.getBoundingClientRect();
+    await expect(q.left >= s.left && q.right <= s.right && q.top >= s.top && q.bottom <= s.bottom).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(stage.querySelector('[data-stage-bubble]')).toBeNull());
+    await expect(document.activeElement).toBe(number);
+    await userEvent.click(number);
+  },
+};
+
 /** surface="card", tools and pinOnly markers (CHIP Components on a phone, her pick A, 1 Dec 2026): the part on a white card,
  *  its caption top left, light or dark and Fit top right, numbered pins standing off the part with a leader to the piece
  *  each names (the names sit in a legend under the stage), the picked pin ringed in the selection blue. */
@@ -145,6 +187,42 @@ export const PhonePins: Story = {
     await waitFor(() => expect(canvasElement.querySelectorAll('[data-bella-component="leader"]').length).toBe(4));
     // the card surface: white, 1px edge, resting shadow
     await expect(getComputedStyle(stage).boxShadow).not.toBe('none');
+  },
+};
+
+/** A part wider than the stage (a phone, or zoomed in by hand) scrolls sideways inside it, from its middle; the page round it never moves. */
+export const WidePart: Story = {
+  render: () => (
+    <div data-page style={{ inlineSize: 'calc(var(--spacing-80) * 4)', overflowX: 'auto' }}>
+      <Stage label="Button on the stage" surface="card" scale={4} style={{ blockSize: 'calc(var(--spacing-80) * 4)' }}>
+        <Button variant="primary" icon="SendDiagonal" leadingIcon>Send</Button>
+      </Stage>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const page = canvasElement.querySelector<HTMLElement>('[data-page]')!;
+    const scroller = canvasElement.querySelector<HTMLElement>('[data-stage-scroller]')!;
+    await waitFor(() => expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth));
+    // the page holds still, at both ends of the part
+    await expect(page.scrollWidth).toBe(page.clientWidth);
+    await waitFor(() => expect(Math.abs(scroller.scrollLeft - (scroller.scrollWidth - scroller.clientWidth) / 2)).toBeLessThanOrEqual(1));
+    const button = canvasElement.querySelector('button')!;
+    const room = scroller.getBoundingClientRect();
+    const middle = scroller.scrollLeft;
+    scroller.scrollLeft = 0;
+    await expect(button.getBoundingClientRect().left).toBeGreaterThanOrEqual(room.left);
+    scroller.scrollLeft = scroller.scrollWidth;
+    await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(room.right);
+    // measured again, it stays where the reader left it
+    page.style.inlineSize = `${page.clientWidth - 8}px`;
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(scroller.getBoundingClientRect().right + 8);
+    page.style.inlineSize = 'calc(var(--spacing-80) * 4)';
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    scroller.scrollLeft = middle;
+    // the keyboard can scroll it too
+    await expect(scroller).toHaveAttribute('tabindex', '0');
+    await expect(scroller).toHaveAccessibleName('Button on the stage, scrolls sideways');
   },
 };
 

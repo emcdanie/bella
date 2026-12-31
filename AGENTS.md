@@ -35,7 +35,7 @@ Ask the BELLA brain first, before building (bella-brain MCP, `node scripts/brain
 | Name an icon button | `Tooltip` |
 | Work list: status, title, why, one action | `ListRow` |
 | Explain something in place: numbered marker, dashed or solid line, pin with its name | `Pin`, `Leader`, `PinLabel` |
-| Doc-page anatomy: outline and name on a piece; numbered part list; a measured size | `AnatomyHighlight`, `PartRow`, `SizeTag` |
+| Doc-page anatomy: outline and name on a piece; numbered part list; a measured size; the accessibility drawing over a live part | `AnatomyHighlight`, `PartRow`, `SizeTag`, `Overlay` |
 | Show / hide content | `Disclosure`, `Drawer` |
 | Labels and status | `Tag`, `StatusPill`, `Kbd`, `Avatar` |
 | The key phrase in a line (bold plus blue underline) | `Marker` |
@@ -61,7 +61,7 @@ Ask the BELLA brain first, before building (bella-brain MCP, `node scripts/brain
 | One job in an activity list: state ring, title, when and how far | `TimelineRow` |
 | The stamp under an action that can run again ("Ran 09:24 · 2 s · nothing new") | `LastRun` |
 | One number with its chart, context and caption | `StatCard` |
-| Runs over time as bars, failures red with a cross, a callout, a table behind it (Gate runs) | `BarChart` |
+| Runs over time as bars (Gate runs): `BarChart`. One value per month or group, a target line, or two overlapping counts | `BarChart`, `ColumnChart` |
 | How healthy the system is: the segmented arc gauge and the failing checks | `SystemHealth` |
 | One step of the type ramp, set in its own size (Foundations) | `TypeSpecimen` |
 | One spacing step drawn at its real size (Foundations) | `SpacingStep` |
@@ -88,10 +88,10 @@ Ask the BELLA brain first, before building (bella-brain MCP, `node scripts/brain
 | One health check row (a ListRow set-up) and its list header | `CheckRow` |
 | One step in a short ordered process, and its connector | `Step`, `MapLine` |
 | One step of a process map (name and health), joined by `MapLine` curves | `MapNode` |
-| A process as a mind map: a branch between any two points, a step as bare text on its end, the root and stage names, and a stage as a tappable group on a phone | `Branch`, `MapLeaf`, `MapLabel`, `BranchGroup` |
+| A process as a mind map: a branch between any two points, a step as bare text on its end, the root and stage names, and a stage as a tappable group on a phone; or a whole setup in numbered panels, with what moves on every line | `Branch`, `MapLeaf`, `MapLabel`, `BranchGroup`; `SystemMap` |
 | A message that stays, with its actions | `Notification` |
 | The head of a section card: icon, title, info, description | `SectionHead` |
-| CHIP app shell | `SideMenu`, `IconRail`, `NavItem`, `ProjectPanel`, `TreeItem`, `ClientSwitcher`, `TopBar`, `SearchField` |
+| CHIP app shell | `SideMenu`, `IconRail`, `TabBar` (a phone's), `NavItem`, `ProjectPanel`, `TreeItem`, `ClientSwitcher`, `TopBar`, `SearchField`, `LightSwitch` |
 | Brand art (not for product UI) | `BrandMark` |
 
 Props, variants and examples: each component's `.tsx` types and Storybook stories. Machine-readable contracts: `bella.dsds.yaml`.

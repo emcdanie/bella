@@ -11,6 +11,8 @@ export interface StatusDotProps {
   showDot?: boolean;
   /** Figma "Show wash". Off gives a bare dot with no halo. */
   showWash?: boolean;
+  /** The dot in a 32 white circle, for a list on a soft card (CHIP Components' History, 21 Dec 2026). */
+  well?: boolean;
   /** Figma "tone". The status colour of the halo and the mark. */
   tone?: 'success' | 'info' | 'attention' | 'danger' | 'neutral';
   /** Figma "mark". `check` shows a Check 16 in the tone's ink instead of the dot (Figma draws it for success only). */
@@ -29,6 +31,7 @@ export default function StatusDot({
   showLabel = true,
   showDot = true,
   showWash = true,
+  well = false,
   tone = 'success',
   mark = 'dot',
   className,
@@ -43,7 +46,7 @@ export default function StatusDot({
   return (
     <span className={cls} style={style} data-bella-component="status-dot">
       {showDot ? (
-        <span className={[styles.slot, showWash ? styles.wash : ''].filter(Boolean).join(' ')} aria-hidden="true">
+        <span className={[styles.slot, well ? styles.well : showWash ? styles.wash : ''].filter(Boolean).join(' ')} aria-hidden="true">
           {changed && showWash ? <span key={tone} className={styles.pulse} data-bella-pulse="" /> : null}
           {mark === 'check' ? <Icon name="Check" size="sm" className={styles.check} /> : <span className={styles.dot} />}
         </span>

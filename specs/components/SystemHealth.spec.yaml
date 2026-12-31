@@ -1162,7 +1162,16 @@ a11y:
     selector: .open
     declaration: 'transition: none'
     at: src/components/SystemHealth/SystemHealth.module.css:325
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. The card is a section headed by an h2 (the title). The gauge is role=meter:
+    aria-valuemin 0, aria-valuemax 100, aria-valuenow the real score from the first paint (the count-up is drawn and hidden), aria-valuetext
+    '95%, Healthy' when status is a string, named by the title and described by a hidden one-line summary (what, how much, against the
+    target, how many pass). The ticks and the big number are aria-hidden so the gauge speaks once. The failing checks are a ul: each row is
+    a link (href), a button (onOpen) or a plain row, named by the check name and its 'n of m fail' text; the attention StatusDot has no word
+    and the ↗ is hidden, so the row's text carries the meaning. Keys are the browser's: the gauge is not a tab stop; each openable row is
+    one tab stop; Enter on a link, Enter or Space on a button. Focus ring on a row, focus-visible: border/focus, 4 wide, 4 gap, outside, on
+    the 8 corner. Target: each row min-height 44, full width. Unlit ticks are border/subtle, by design not a mark (the score is in words).
+    Count-up and tick fill are off under reduced motion. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1187,7 +1196,127 @@ a11y:
       value: aria-hidden="true"
       at: src/components/SystemHealth/SystemHealth.tsx:198
 contrast:
-  pairs: []
+  pairs:
+    - label: Title, big number and fail names
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Subtitle, scale and status
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Why
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Row, hover
+      pair: content-default on background-brand-subtle over background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 8.86
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 14.57
+        chip-dark: 8.86
+    - label: Lit ticks
+      pair: border-utility-success on background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-surface'
+      ratio: 5.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.83
+        bella-dark: 6.75
+        chip-light: 5.83
+        chip-dark: 6.75
+    - label: Target tick
+      pair: border-brand on background-surface
+      foreground: '--color-border-brand'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Lit on unlit
+      pair: the success fill on the empty track
+      foreground: '--color-border-utility-success'
+      background: '--color-border-subtle over --color-background-surface'
+      ratio: 4.51
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.02
+        bella-dark: 4.51
+        chip-light: 5.02
+        chip-dark: 4.51
+    - label: Unlit ticks
+      pair: the empty track on background-surface
+      foreground: '--color-border-subtle over --color-background-surface'
+      background: '--color-background-surface'
+      ratio: 1.16
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.16
+        bella-dark: 1.5
+        chip-light: 1.16
+        chip-dark: 1.5
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: >-

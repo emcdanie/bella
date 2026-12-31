@@ -425,14 +425,30 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Decorative, non-interactive: a plain span with no role, no tab stop and no pointer affordance. The tile and its icon or brand mark are
+    aria-hidden, so a screen reader skips them; the app's name must sit in the text beside the tile, which carries the meaning (never the
+    tile alone). The optional count badge is a Tag and is not hidden, so it is read as its text, after the name. No motion, so nothing to
+    reduce.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/AppTile/AppTile.tsx:39
 contrast:
-  pairs: []
+  pairs:
+    - label: Claude mark
+      pair: the Claude mark on its orange tile
+      foreground: '--color-neutral-white'
+      background: '--color-background-logo-claude'
+      ratio: 3.12
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.12
+        bella-dark: 3.12
+        chip-light: 3.12
+        chip-dark: 3.12
   derived: []
 codeExample:
   file: >-

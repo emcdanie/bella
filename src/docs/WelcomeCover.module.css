@@ -1,0 +1,700 @@
+/* The Welcome, B2 · one diagonal (approved mock 8 Dec 2026). Tokens only:
+ * BELLA's ramps for type, ink and the marks' colours, the gloss group for the
+ * cover look's cream, black, lemon, blue sheen and keycap. Light a by default
+ * (cream frame, black lines, white panels); Chip dark swaps frame and lines.
+ * The mock's 10 gap has no token: it is half of spacing-20. */
+
+.mk,
+.mk * {
+  box-sizing: border-box;
+}
+
+.mk {
+  container-type: inline-size;
+  --g: calc(var(--spacing-20) / 2);
+  --r: var(--border-radius-16);
+  --pad: clamp(var(--spacing-20), 3cqw, var(--spacing-40));
+  --cream: var(--color-gloss-cream);
+  --black: var(--color-gloss-black);
+  --blue: var(--color-brand-blue-300);
+  --navy: var(--color-brand-blue-900);
+  --hl: linear-gradient(color-mix(in srgb, var(--color-neutral-white) 55%, transparent), transparent);
+  --gl-lemon: linear-gradient(var(--color-gloss-lemon-top), var(--color-gloss-lemon) 50%, var(--color-gloss-lemon-low));
+  --gl-key: linear-gradient(var(--color-gloss-key-top), var(--color-gloss-key-mid) 60%, var(--color-gloss-key-low));
+  /* Light is the system map's light look, the same tokens as the map on its own page (drawers.md, 18 Dec 2026, a repeat):
+     ground and gaps the surface, panels the page ground, ink the default ink, the picked blue for the blue block */
+  --g: var(--spacing-8);
+  --r: var(--border-radius-card);
+  --bez: var(--color-background-surface);
+  --gapc: var(--color-background-surface);
+  --pk: var(--color-background-default);
+  --tx: var(--color-content-default);
+  --tx2: var(--color-content-subtle);
+  --focus: var(--color-border-focus);
+  --medge: var(--color-content-default);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-150);
+}
+
+:global([data-theme$='-dark']) .mk {
+  --g: calc(var(--spacing-20) / 2);
+  --r: var(--border-radius-16);
+  --bez: var(--black);
+  --gapc: var(--cream);
+  --pk: var(--black);
+  --tx: var(--cream);
+  --tx2: var(--color-neutral-400);
+  --focus: var(--blue);
+  --medge: var(--cream);
+}
+
+/* the docs column lets the cover and the system map use its full width */
+:global(#storybook-docs) :global(.sbdocs-content):has(.mk, .tools) {
+  max-width: none;
+}
+/* on a phone the page keeps 16 round the frame, as the mock, not the docs' 48 */
+@media (max-width: 599px) {
+  :global(#storybook-docs) :global(.sbdocs-wrapper):has(.mk, .tools) {
+    padding: var(--spacing-16);
+  }
+}
+
+/* docs.css styles every link, heading and paragraph in the docs column (links at 1,2,2);
+ * the cover carries its own: a link's ink is --lc, its underline only on hover */
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk a:not(:global(.docs-story) a),
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk a:not(:global(.docs-story) a):hover {
+  color: var(--lc, inherit);
+  text-decoration: none;
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .bar nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-4);
+  text-decoration-thickness: var(--border-width-2);
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk p,
+:global(#storybook-docs) :global(.sbdocs-content) .mk h1 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+.bez {
+  background: var(--bez);
+}
+/* light: one sheet like the map's, its panels a gap in from the edge, the corner around them following theirs */
+.sheet {
+  padding: var(--g);
+  border-radius: calc(var(--r) + var(--g));
+}
+/* dark: the cover's frame round the sheet */
+:global([data-theme$='-dark']) .bez {
+  padding: clamp(var(--spacing-8), 1.1cqw, var(--spacing-12));
+  border-radius: calc(clamp(var(--spacing-12), 1.6cqw, var(--spacing-20)) + clamp(var(--spacing-8), 1.1cqw, var(--spacing-12)));
+}
+
+:global([data-theme$='-dark']) .sheet {
+  border-radius: clamp(var(--spacing-12), 1.6cqw, var(--spacing-20));
+  padding: clamp(var(--spacing-12), 1.6cqw, var(--spacing-20));
+}
+.sheet {
+  background: var(--gapc);
+  display: grid;
+  gap: var(--g);
+}
+
+.pn {
+  position: relative;
+  background: var(--pk);
+  color: var(--tx);
+  border-radius: var(--r);
+  min-width: 0;
+}
+
+.mk a:focus-visible,
+.mk button:focus-visible {
+  outline: var(--border-width-2) solid var(--focus);
+  outline-offset: var(--spacing-4);
+}
+.mk a.pn:focus-visible {
+  outline-offset: calc(var(--spacing-8) * -1);
+}
+
+/* ---------- the bar: nav, the page label, the rocker ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-8) var(--spacing-16);
+  padding: var(--spacing-8) var(--pad);
+  min-height: var(--spacing-64);
+}
+.bar nav {
+  display: flex;
+  gap: var(--spacing-4);
+  margin-left: calc(var(--spacing-12) * -1);
+}
+.bar nav a {
+  font: var(--typography-font-weight-500) var(--typography-font-size-16) var(--typography-font-family-geist-mono);
+  min-height: var(--spacing-44);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--spacing-12);
+  border-radius: var(--border-radius-8);
+}
+
+/* dark: the bar is black, so the lemon label keeps its dark ground */
+:global([data-theme$='-dark']) .mk .bar {
+  --pk: var(--black);
+  --tx: var(--cream);
+  --focus: var(--blue);
+}
+
+/* the page label is not a link: in light the map's tag (navy wash, default ink), in dark glossy lemon */
+.lab {
+  position: relative;
+  margin-left: auto;
+  font: var(--typography-font-weight-700) var(--typography-font-size-16) var(--typography-font-family-geist-mono);
+  border-radius: var(--border-radius-8);
+  padding: var(--spacing-4) var(--spacing-12);
+  white-space: nowrap;
+  background: var(--color-background-wash-navy-strong);
+  color: var(--color-content-default);
+}
+:global([data-theme$='-dark']) .lab {
+  background: var(--gl-lemon);
+  color: var(--navy);
+}
+.lab::before {
+  content: '';
+  position: absolute;
+  left: var(--spacing-4);
+  right: var(--spacing-4);
+  top: calc(var(--spacing-4) - 1px);
+  height: 37%;
+  border-radius: var(--border-radius-4);
+  background: var(--hl);
+  pointer-events: none;
+  display: none;
+}
+:global([data-theme$='-dark']) .lab::before {
+  display: block;
+}
+.lab span {
+  position: relative;
+}
+
+/* the tool row above the map: one row at the right edge (drawers.md, 18 Dec 2026) */
+.tools {
+  --tx: var(--color-content-default);
+  --focus: var(--color-border-focus);
+  --rk-edge: var(--color-brand-stone-900);
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-16);
+}
+:global([data-theme$='-dark']) .tools {
+  --rk-edge: var(--color-gloss-cream);
+}
+
+/* the switch and its words, one tap target: says what it does (figma-build.md, 8 Dec 2026) */
+.swWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: var(--spacing-48);
+  padding: 0 var(--spacing-8) 0 var(--spacing-12);
+  border: 0;
+  border-radius: var(--border-radius-12);
+  background: none;
+  color: var(--tx);
+  cursor: pointer;
+  font: var(--typography-font-weight-700) var(--typography-font-size-16) var(--typography-number-font-family);
+  white-space: nowrap;
+}
+.swWrap:hover .swWords {
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-4);
+  text-decoration-thickness: var(--border-width-2);
+}
+.swWrap:focus-visible {
+  outline: var(--border-width-2) solid var(--focus);
+  outline-offset: var(--spacing-4);
+}
+
+/* the rocker switch: ON is dark, OFF is light */
+.sw {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  flex: none;
+  width: calc(var(--spacing-48) + var(--spacing-4));
+  height: calc(var(--spacing-48) + var(--spacing-8));
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--border-radius-12);
+  color: inherit;
+}
+.sw svg {
+  display: block;
+  height: calc(var(--spacing-48) + var(--spacing-8));
+  width: auto;
+}
+.rkOn,
+.rkOff {
+  transform-origin: 53px 76px;
+  transition: transform var(--motion-duration-200) var(--motion-easing-out), opacity var(--motion-duration-200) var(--motion-easing-out);
+}
+.sw[data-on='true'] .rkOff,
+.sw[data-on='false'] .rkOn {
+  opacity: 0;
+  transform: scaleY(0.15);
+}
+.rkText {
+  fill: var(--color-brand-stone-900);
+  font-family: var(--typography-body-default-font-family);
+  font-weight: var(--typography-font-weight-300);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-anchor: middle;
+}
+
+/* ---------- the hero: 12 columns, one line across ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--g);
+  /* fills the first screen under the bar; never shorter than 560 (7 x 80) */
+  height: max(calc(var(--spacing-80) * 7), calc(100dvh - 2 * var(--spacing-48) - 2 * clamp(var(--spacing-8), 1.1cqw, var(--spacing-12)) - 2 * clamp(var(--spacing-12), 1.6cqw, var(--spacing-20)) - var(--spacing-64) - var(--g)));
+  overflow: hidden;
+  border-radius: var(--r);
+}
+.hero > * {
+  grid-row: 1;
+}
+.cz {
+  pointer-events: none;
+}
+
+.t {
+  padding: var(--pad);
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .kick {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+  font: var(--typography-font-weight-500) var(--typography-font-size-16) var(--typography-font-family-geist-mono);
+}
+/* solid, like the system map's step numbers, never a hollow outline (18 Dec 2026): hollow numbers can't be read */
+.num {
+  flex: none;
+  color: var(--color-content-utility-info);
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-24);
+  font-weight: var(--typography-font-weight-700);
+  line-height: 1;
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .ttl {
+  font-family: var(--typography-title-default-font-family);
+  font-weight: var(--typography-font-weight-600);
+  font-size: clamp(var(--typography-font-size-32), 4.9cqw, var(--typography-font-size-88)) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.025em;
+  margin-top: clamp(var(--spacing-12), 1.6cqw, var(--spacing-20));
+}
+.ttl span {
+  display: block;
+}
+.ttl i {
+  font-style: normal;
+  color: var(--color-brand-pink-300);
+}
+.ttl .l2 {
+  color: var(--tx2);
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .lede {
+  font-size: var(--typography-font-size-18);
+  line-height: var(--typography-line-height-150);
+  max-width: 52ch;
+  margin-top: clamp(var(--spacing-12), 1.4cqw, var(--spacing-20));
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-12);
+  margin-top: clamp(var(--spacing-16), 1.8cqw, var(--spacing-24));
+}
+.mk .gho {
+  font-weight: var(--typography-font-weight-600);
+  min-height: var(--spacing-48);
+  padding: 0 var(--spacing-24);
+  border-radius: var(--border-radius-round);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 var(--border-width-2) var(--tx);
+  color: var(--tx);
+  transition: background-color var(--motion-duration-150), color var(--motion-duration-150);
+}
+.mk .gho:hover {
+  background: var(--tx);
+  --lc: var(--pk);
+}
+.gho:active,
+.blue:active {
+  transform: translateY(1px);
+}
+
+/* the BELLA stacked tile as a glossy keycap, once */
+.mp {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--pad);
+}
+.mark {
+  width: var(--mw, 170px);
+}
+.mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mt {
+  stroke: var(--medge);
+  stroke-width: 3;
+}
+.ms {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+/* sections */
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  padding: calc(var(--ct, 0px) + var(--spacing-16)) var(--spacing-20) var(--spacing-20);
+  font: var(--typography-font-weight-500) var(--typography-font-size-16) var(--typography-font-family-geist-mono);
+}
+.mk .sec:hover span:last-child {
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-4);
+  text-decoration-thickness: var(--border-width-2);
+}
+
+/* the blue block: the sheen runs over its own visible shape */
+.mk .blue {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  font-weight: var(--typography-font-weight-600);
+  font-size: clamp(var(--typography-font-size-20), 2cqw, var(--typography-font-size-24));
+  line-height: var(--typography-line-height-130);
+  padding: calc(var(--ct, 0px) + var(--spacing-16)) var(--pad) var(--pad);
+  --lc: var(--navy);
+  --focus: var(--navy);
+  /* light: the map's picked panel, flat; dark: the glossy blue block */
+  background: var(--color-background-utility-info);
+}
+.mk .blue:hover {
+  background: var(--color-background-brand-subtle);
+}
+:global([data-theme$='-dark']) .mk .blue {
+  background: linear-gradient(180deg, var(--color-gloss-blue-top) var(--g0, 0px), var(--blue) var(--g1, 45%), var(--color-gloss-blue-low) var(--g2, 100%));
+}
+:global([data-theme$='-dark']) .mk .blue:hover {
+  background: var(--color-brand-blue-200);
+}
+
+/* ---------- the parts and her marks fall in ---------- */
+.pl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.p {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  will-change: transform;
+  user-select: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+.p:active {
+  cursor: grabbing;
+}
+.p > * {
+  pointer-events: none;
+}
+.p[data-in] {
+  visibility: visible;
+}
+/* the filled parts carry a navy edge, so they read where they land on the blue block */
+.p[data-part='btn'] > *,
+.p[data-part='aaa'] > * {
+  box-shadow: inset 0 0 0 var(--border-width-2) var(--navy);
+}
+.card {
+  display: block;
+  width: 256px;
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .cardTitle {
+  font-size: var(--typography-font-size-16);
+  font-weight: var(--typography-font-weight-600);
+}
+:global(#storybook-docs) :global(.sbdocs-content) .mk.mk .cardSub {
+  color: var(--color-content-subtle);
+  margin: var(--spacing-4) 0 var(--spacing-16);
+}
+.cardActs {
+  display: flex;
+  gap: var(--spacing-8);
+  justify-content: flex-end;
+}
+
+.an {
+  display: inline-flex;
+  align-items: center;
+  font: var(--typography-font-weight-700) var(--typography-font-size-16) / 1 var(--typography-font-family-geist-mono);
+  color: var(--cream);
+  white-space: nowrap;
+}
+.an b {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-height: var(--size-36);
+  border-radius: var(--border-radius-round);
+  padding: 0 var(--spacing-12);
+  font-weight: var(--typography-font-weight-700);
+  background: radial-gradient(90% 90% at 50% 15%, var(--color-gloss-key-top), var(--color-gloss-key-mid) 60%, var(--color-gloss-key-low));
+  box-shadow: inset 0 0 0 3px var(--blue), 0 0 0 var(--border-width-2) var(--black);
+}
+.an b::before {
+  content: '';
+  position: absolute;
+  left: var(--spacing-8);
+  right: var(--spacing-8);
+  top: 3px;
+  height: 36%;
+  border-radius: var(--border-radius-round);
+  background: var(--hl);
+  opacity: 0.7;
+  pointer-events: none;
+}
+.an b i {
+  position: relative;
+  flex: none;
+  width: var(--size-12);
+  height: var(--size-12);
+  border-radius: 50%;
+  background: var(--nf);
+}
+.an b em {
+  position: relative;
+  font-style: normal;
+}
+.lead > i {
+  width: 26px;
+  height: 26px;
+  margin-right: -5px;
+  border: 5px solid var(--blue);
+  border-color: var(--blue) var(--blue) transparent transparent;
+  border-radius: 50%;
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.lead s,
+.dim s {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+.lead s {
+  width: 34px;
+}
+.dim s {
+  width: 28px;
+  position: relative;
+}
+.dim s::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  width: 5px;
+  height: 21px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+.dim s:first-child::before {
+  left: 0;
+}
+.dim s:last-child::before {
+  right: 0;
+}
+.nPink {
+  --nf: var(--color-brand-pink-300);
+}
+.nGreen {
+  --nf: var(--color-utility-green-300);
+}
+.nBlue {
+  --nf: var(--color-brand-blue-300);
+}
+.nYellow {
+  --nf: var(--color-utility-yellow-300);
+}
+
+/* the panels fall in */
+.hero[data-play] .pn {
+  animation: pfall 0.8s cubic-bezier(0.3, 1.35, 0.5, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+@keyframes pfall {
+  0% {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ---------- narrow: one column of three, the cut kept ---------- */
+@container (max-width: 559px) {
+  .bar nav {
+    order: 3;
+    width: 100%;
+  }
+}
+@container (max-width: 899px) {
+  .hero {
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto var(--spacing-64) auto auto auto;
+  }
+  .hero > * {
+    grid-row: auto;
+  }
+  :global(#storybook-docs) :global(.sbdocs-content) .mk.mk .ttl {
+    font-size: clamp(var(--typography-font-size-28), 8.4cqw, var(--typography-font-size-display-page)) !important;
+  }
+  :global(#storybook-docs) :global(.sbdocs-content) .mk.mk .lede {
+    font-size: var(--typography-font-size-16);
+  }
+  .t {
+    padding-bottom: calc(var(--pad) + var(--spacing-64));
+  }
+  .mk .blue {
+    min-height: calc(var(--spacing-80) * 3 + var(--spacing-8));
+  }
+  .mark {
+    width: 96px;
+  }
+  .sec {
+    padding: calc(var(--ct, 0px) + var(--spacing-12)) var(--spacing-12) var(--spacing-12);
+  }
+}
+@container (max-width: 400px) {
+  .bar {
+    padding: var(--spacing-4) var(--pad);
+    flex-wrap: nowrap;
+    gap: var(--spacing-8);
+    min-height: calc(var(--spacing-48) + var(--spacing-8));
+  }
+  .lab {
+    display: none;
+  }
+  .bar nav {
+    order: 0;
+    width: auto;
+    margin-left: calc(var(--spacing-4) * -1);
+    gap: 0;
+  }
+  .bar nav a {
+    padding: 0 var(--spacing-4);
+  }
+  .mk .gho {
+    min-height: var(--spacing-44);
+  }
+  .t {
+    padding-bottom: calc(var(--pad) + var(--spacing-40));
+  }
+  .hero {
+    grid-template-rows: auto var(--spacing-40) auto auto auto;
+  }
+  .mk .blue {
+    min-height: calc(var(--spacing-80) * 2);
+  }
+  .acts {
+    margin-top: var(--spacing-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero[data-play] .pn {
+    animation: none !important;
+  }
+  .rkOn,
+  .rkOff {
+    transition: none;
+  }
+}
+
+/* ---------- the CHIP covers, under the Welcome (18 Dec 2026) ---------- */
+.covers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-24);
+  margin-top: var(--spacing-32);
+  margin-inline: var(--spacing-8); /* light: in line with the panels above, which sit a gap in from the sheet's edge */
+}
+:global([data-theme$='-dark']) .covers {
+  margin-inline: 0; /* dark: in line with the frame */
+}
+.cover {
+  display: block;
+  border-radius: var(--border-radius-20);
+  overflow: hidden;
+  transition: transform var(--motion-duration-150) ease-out;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cover:hover {
+  transform: translateY(calc(var(--spacing-4) * -1));
+}
+.cover:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--spacing-4);
+}
+@media (max-width: 767px) {
+  .covers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .cover:hover {
+    transform: none;
+  }
+}

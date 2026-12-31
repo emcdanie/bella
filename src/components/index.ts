@@ -192,6 +192,8 @@ export type { SectionHeadProps } from './SectionHead/SectionHead';
 export { default as IconRail } from './IconRail/IconRail';
 export type { IconRailProps } from './IconRail/IconRail';
 
+export { default as LightSwitch } from './LightSwitch/LightSwitch';
+export type { LightSwitchProps } from './LightSwitch/LightSwitch';
 export { default as NavItem } from './NavItem/NavItem';
 export type { NavItemProps } from './NavItem/NavItem';
 
@@ -272,6 +274,8 @@ export type { BranchGroupProps } from './BranchGroup/BranchGroup';
 export { default as MapLabel } from './MapLabel/MapLabel';
 export type { MapLabelProps } from './MapLabel/MapLabel';
 
+export { default as SystemMap } from './SystemMap/SystemMap';
+export type { SystemMapProps, SystemMapStep, SystemMapPanel, SystemMapLink, SystemMapKind, SystemMapDetail } from './SystemMap/SystemMap';
 export { default as MapLeaf } from './MapLeaf/MapLeaf';
 export type { MapLeafProps } from './MapLeaf/MapLeaf';
 
@@ -302,3 +306,6 @@ export type { TimelineRowProps, TimelineRowState } from './TimelineRow/TimelineR
 
 export { default as LastRun } from './LastRun/LastRun';
 export type { LastRunProps } from './LastRun/LastRun';
+
+export { default as TabBar } from './TabBar/TabBar';
+export type { TabBarProps } from './TabBar/TabBar';

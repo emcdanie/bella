@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import styles from './Progress.module.css';
+import '../shared/chart-sheet.css';
 import ProgressTarget, { TargetMark } from '../ProgressTarget/ProgressTarget';
 import Tooltip from '../Tooltip/Tooltip';
 import { useReducedMotion } from '../shared/useCountTo';
@@ -213,6 +214,38 @@ export default function Progress({
     ) : (
       node
     );
+
+  if (shape === 'ring' && parts && parts.length) {
+    const total = parts.reduce((t, x) => t + x.value, 0) || 1;
+    /* sheet ring: thickness 14 on radius 40, a round end each side of an arc and a 4 gap between two colours */
+    const cap = 10;
+    const gap = parts.filter((x) => x.value > 0).length > 1 ? 6 : 0;
+    let at = 0;
+    return (
+      <div className={[cls, styles.ringRoot].join(' ')} style={style} data-bella-component="progress" aria-label={name} aria-describedby={summaryId} {...aria} aria-valuenow={pct((parts[0]!.value / total) * 100)} {...focus}>
+        {described}
+        <span className={styles.bigRing}>
+          {parts.map((x, i) => {
+            const sweep = (x.value / total) * 360;
+            const from = at + (gap ? gap / 2 + cap : 0);
+            const to = at + sweep - (gap ? gap / 2 + cap : 0);
+            at += sweep;
+            if (x.value <= 0) return null;
+            const len = Math.max(0, to - from);
+            return (
+              <span key={i} className={[styles.arcPart, styles[`${x.tone ?? tone}Ink`]].join(' ')} aria-hidden="true">
+                <span className={styles.arcFill} style={{ '--arc-from': `${from}deg`, '--arc-len': `${len}deg` } as CSSProperties} />
+                <span className={styles.arcCap} style={{ rotate: `${from}deg` }} />
+                <span className={styles.arcCap} style={{ rotate: `${from + len}deg` }} />
+              </span>
+            );
+          })}
+          {value != null ? <span className={styles.bigValue}>{value}</span> : null}
+        </span>
+        <span className={showLabel ? styles.label : styles.srOnly}>{label}</span>
+      </div>
+    );
+  }
 
   if (shape === 'ring') {
     return withCallout(

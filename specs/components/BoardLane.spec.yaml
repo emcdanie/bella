@@ -925,8 +925,8 @@ a11y:
     declaration: 'animation: none'
     at: src/components/BoardLane/BoardLane.module.css:258
   contract: >-
-    A region named by its heading (Name), holding a list of cards. The count reads 'N cards'. Text 7:1: name content-default 10.50:1 and
-    order content-lane-subtle 7.21:1 on the lane grey, checked by the gate. Drop label content-brand 7.52:1 on the lane (Chip light).
+    A region named by its heading (Name), holding a list of cards. The count reads 'N cards'. Text 7:1: name content/default and order
+    content/lane-subtle on the lane grey. Drop label content/brand on the lane.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -936,7 +936,43 @@ a11y:
       value: aria-labelledby
       at: src/components/BoardLane/BoardLane.tsx:124
 contrast:
-  pairs: []
+  pairs:
+    - label: Name
+      pair: content-default on background-lane
+      foreground: '--color-content-default'
+      background: '--color-background-lane'
+      ratio: 10.17
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.72
+        bella-dark: 18.09
+        chip-light: 12.72
+        chip-dark: 10.17
+    - label: Order
+      pair: content-lane-subtle on background-lane
+      foreground: '--color-content-lane-subtle'
+      background: '--color-background-lane'
+      ratio: 10.05
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 10.05
+        bella-dark: 12.42
+        chip-light: 10.05
+        chip-dark: 10.17
+    - label: Drop label
+      pair: content-brand on background-lane
+      foreground: '--color-content-brand'
+      background: '--color-background-lane'
+      ratio: 7.52
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.72
+        bella-dark: 18.09
+        chip-light: 7.52
+        chip-dark: 10.66
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/BoardLane/BoardLane.stories.tsx

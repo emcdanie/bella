@@ -543,12 +543,12 @@ a11y:
       Input draws it (25 Nov 2026).
   reducedMotion: null
   contract: >-
-    Verified 2026-07-22: native select labelled by containment; the platform popup needs no re-verification. Closed control: text-primary on
-    surface, 16.92:1 light (AAA); label text-secondary 8.33:1 light / 9.20:1 dark (AAA). Option text at 14px is the closed-control field;
-    the popup renders at platform size. Focus ring on the field; 44px min-height via the touch-target token. Disabled (25 Nov 2026): the
-    native disabled attribute, so the field takes no focus, clicks or keys; muted text on the subtle fill, as Input. Error (25 Nov 2026):
-    aria-invalid plus the message under the field (role=alert), referenced by aria-describedby; the select is named by its label through
-    aria-labelledby so the error is not read as part of the name.
+    Verified 2026-07-22: native select labelled by containment; the platform popup needs no re-verification. Closed control: content/default
+    on background/surface; label content/body. Option text at 14px is the closed-control field; the popup renders at platform size. Focus
+    ring on the field; 44px min-height via the touch-target token. Disabled (25 Nov 2026): the native disabled attribute, so the field takes
+    no focus, clicks or keys; muted text on the subtle fill, as Input. Error (25 Nov 2026): aria-invalid plus the message under the field
+    (role=alert), referenced by aria-describedby; the select is named by its label through aria-labelledby so the error is not read as part
+    of the name.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -567,7 +567,91 @@ a11y:
       value: role=alert
       at: src/components/Select/Select.tsx:69
 contrast:
-  pairs: []
+  pairs:
+    - label: Value
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Label, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Label, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
+    - label: Error message, on the card
+      pair: content-utility-error on background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-surface'
+      ratio: 8
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.75
+        bella-dark: 8
+        chip-light: 8.75
+        chip-dark: 8
+    - label: Error message, on the page
+      pair: content-utility-error on background-default
+      foreground: '--color-content-utility-error'
+      background: '--color-background-default'
+      ratio: 8.16
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.16
+        bella-dark: 10.12
+        chip-light: 8.16
+        chip-dark: 10.12
+    - label: Field edge, on the card
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Field edge, on the page
+      pair: border-strong on background-default
+      foreground: '--color-border-strong'
+      background: '--color-background-default'
+      ratio: 4.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.81
+        bella-dark: 4.76
+        chip-light: 4.81
+        chip-dark: 8.04
   derived: []
 codeExample:
   file: ~/DEV/bella-storybook-brand/src/components/Select/Select.stories.tsx

@@ -18,6 +18,10 @@ const { checked, failures, lines, themes } = contrastPairs(readFileSync('tokens/
  * carries border-strong in the same rule; every other consumer is listed. */
 const INSET_FIELDS = /^src\/components\/(Input|Select|Combobox|Textarea)\//;
 const INSET_EXEMPT = {
+  'src/components/Card/Card.module.css :: .innerSoft': 'a calm ground behind a group (Card variant=soft, 21 Dec 2026), not a control: its title names it',
+  'src/components/ColumnChart/ColumnChart.module.css :: .column': 'a chart track, not a field: the value is in the pill, the label and the table read by assistive tech (19 Dec 2026)',
+  'src/components/SystemHealth/SystemHealth.module.css :: .thinOn': 'a gauge tick drawing: the score and status are in words beside it (19 Dec 2026)',
+  'src/components/SystemHealth/SystemHealth.module.css :: .thinOff': 'an unlit gauge tick, by design not a mark: the score is in words (19 Dec 2026)',
   'src/components/SegmentedControl/SegmentedControl.module.css :: .control': 'the track behind the segments, not a field: each segment is the 44 target, the selected one lifts (her rule, 19 Nov: "no border or dividers, selected lifted by a shadow")',
   'src/patterns/BeforeAfterFrame/BeforeAfterFrame.module.css :: .stage': 'decorative container around a screen, not a control',
   'src/components/StatusPill/StatusPill.module.css :: .neutral': 'identified by its text, not the fill',

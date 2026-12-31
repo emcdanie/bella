@@ -559,7 +559,17 @@ a11y:
     selector: .cross
     declaration: 'animation: none'
     at: src/components/EasingCurve/EasingCurve.module.css:206
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. Decided 26 Nov 2026: a screen reader hears the curve's name and timing. In the code,
+    still rows (EasingCurve and DurationBar): a div, not a tab stop. EasingCurve holds an svg role=img named 'The {easing} easing curve: how
+    a move speeds up and slows down over its time', then the token name and the cubic-bezier value as text; DurationBar holds the token
+    name, its use when passed and the ms value as text, with the track hidden. So name and timing are in the reading order. With animated
+    the row is a button (type=button), Enter or Space plays it, and the riding dot is hidden from screen readers. Missing: the EasingCurve
+    button's aria-label ('Play {easing} easing, motion/easing/{easing}') replaces its content, so the cubic-bezier timing is not part of its
+    name; the DurationBar button's label keeps the duration and drops the use; playing announces nothing, as there is no live region. Focus
+    ring on a playable row, focus-visible: border/focus, 4 wide, 4 gap, outside. Target: a playable row is at least 44 tall and fills its
+    width; a still row is not a target. Under reduced motion the dot jumps to the end. All text 16. Sizes from the CSS; no browser or screen
+    reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -569,7 +579,91 @@ a11y:
       value: aria-hidden="true"
       at: src/components/EasingCurve/EasingCurve.tsx:106
 contrast:
-  pairs: []
+  pairs:
+    - label: Token, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Token, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Value, use and ms, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Value, use and ms, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Curve, duration fill and dot edge
+      pair: content-default on background-subtle
+      foreground: '--color-content-default'
+      background: '--color-background-subtle'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 18.09
+        chip-light: 13.9
+        chip-dark: 7.99
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: >-

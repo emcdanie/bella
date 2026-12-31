@@ -19,7 +19,7 @@ const meta: Meta<typeof Leader> = {
   component: Leader,
   parameters: {
     docs: { page: ComponentDocsPage },
-    bellaDocs: { mergePointer: 'Merge pending: PinLabel moves onto this page. Its page is hidden in this preview.', tokens: consumedTokens, a11y: contract.a11y },
+    bellaDocs: { tokens: consumedTokens, a11y: contract.a11y },
   },
   argTypes: {
     variant: { control: 'inline-radio' },

@@ -65,6 +65,22 @@ export const Fill: Story = {
   },
 };
 
+/** tone surface: on a coloured ground, the surface fill and a hairline. */
+export const Surface: Story = {
+  tags: ['!dev'],
+  render: () => (
+    <div style={{ padding: 'var(--spacing-16)', background: 'var(--color-background-lane)' }}>
+      <SearchField tone="surface" placeholder="Find" showShortcut={false} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const field = canvasElement.querySelector('[data-bella-component="search-field"]') as HTMLElement;
+    const ground = field.parentElement as HTMLElement;
+    await expect(getComputedStyle(field).backgroundColor).not.toBe(getComputedStyle(ground).backgroundColor);
+    await expect(getComputedStyle(field).boxShadow).toContain('inset');
+  },
+};
+
 /** Behavior: a searchbox named by its placeholder, ⌘K focuses it, 44 tall. */
 export const Behavior: Story = {
   tags: ['!dev'],

@@ -23,6 +23,9 @@ export interface ButtonProps {
    * With `iconOnly` it is a square.
    */
   size?: 'default' | 'md' | 'sm';
+  /** Secondary only. strong (default) is the dark outline. soft is a hairline edge, for a page with several quiet controls
+   * (CHIP Components, 21 Dec 2026: fewer dark borders); its words or icon say it is a button, and hover darkens the edge. */
+  edge?: 'strong' | 'soft';
   /** Figma "Label". The words on the button; `children` still works and wins when both are set. */
   label?: ReactNode;
   /** Figma "icon" (instance swap). An Icon registry name, drawn 20 in the label's ink. */
@@ -80,6 +83,7 @@ export default function Button({
   variant = 'secondary',
   shape = 'default',
   size = 'default',
+  edge = 'strong',
   label: labelProp,
   icon,
   showIcon,
@@ -129,7 +133,7 @@ export default function Button({
   ) : (
     words
   );
-  const cls = [styles.button, styles[variant], shape === 'pill' ? styles.pill : '', size === 'sm' ? styles.sm : '', iconOnly ? styles.iconOnly : '', busyHere ? styles.busy : '', className]
+  const cls = [styles.button, styles[variant], shape === 'pill' ? styles.pill : '', size === 'sm' ? styles.sm : '', edge === 'soft' ? styles.softEdge : '', iconOnly ? styles.iconOnly : '', busyHere ? styles.busy : '', className]
     .filter(Boolean)
     .join(' ');
   /* The label roll: the real label slides up and out while an identical

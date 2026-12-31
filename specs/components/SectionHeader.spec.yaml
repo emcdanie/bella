@@ -310,11 +310,89 @@ a11y:
     prop: null
     note: no disabled prop
   reducedMotion: null
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A div holding an Eyebrow, a real heading from Heading (h2, or h1 with as=h1), an
+    optional lead paragraph and the body children. Reading order is source order at every width: the split layout (a container query at 768
+    on the header's own width) only moves the columns. When accent is an interactive node, term sets the heading's spoken name (heading, a
+    space, term, then after) so the button does not pad it. Not a tab stop and no keys: any link or button in the body is the consumer's.
+    The accent half-line is Heading's record. Lead 22, body 16 on 24; nothing under 16. Sizes from the CSS; no browser or screen reader
+    checked any of this.
   targetPx: null
   ariaChips: []
 contrast:
-  pairs: []
+  pairs:
+    - label: Heading, on the card
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Heading, on the page
+      pair: content-default on background-default
+      foreground: '--color-content-default'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Eyebrow, lead and body, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Eyebrow, lead and body, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
+    - label: Accent half-line, on the card
+      pair: content-body on background-surface
+      foreground: '--color-content-body'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 12.75
+        bella-dark: 10.99
+        chip-light: 12.75
+        chip-dark: 10.99
+    - label: Accent half-line, on the page
+      pair: content-body on background-default
+      foreground: '--color-content-body'
+      background: '--color-background-default'
+      ratio: 11.89
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 11.89
+        bella-dark: 13.9
+        chip-light: 11.89
+        chip-dark: 13.9
   derived: []
 codeExample:
   file: src/components/SectionHeader/SectionHeader.stories.tsx

@@ -611,11 +611,10 @@ a11y:
     Verified 2026-10-03: a real table named by its visible caption (aria-labelledby; the caption sits above the frame, 20 Nov 2026); column
     headers scope=col, the first cell of each row scope=row. Sortable headers hold a button and carry aria-sort (none, ascending,
     descending); the arrow is decorative. Selection is a toggle button with aria-pressed in the row header; the selected row is the light
-    blue fill (background/brand-subtle-hover) with a bold ink label: 12.30:1 Chip light, 9.54:1 BELLA light, 7.34:1 BELLA dark (AAA,
-    measured 20 Nov 2026; Chip dark's white-alpha tint not measured), nested components included, and no other row changes. Header labels
-    text-secondary on panel, 7.09:1 light / 8.44:1 dark (AAA). The frame's edge and corners sit on the scroll wrapper, so they stay while
-    the table scrolls; with maxHeight that wrapper is a focusable region named by the caption. Sort and select buttons hit the 44px
-    touch-target token; focus ring 4px with a 4px gap.
+    blue fill (background/brand-subtle-hover) with a bold ink label, nested components included, and no other row changes. Header labels are
+    content/subtle. The frame's edge and corners sit on the scroll wrapper, so they stay while the table scrolls; with maxHeight that
+    wrapper is a focusable region named by the caption. Sort and select buttons hit the 44px touch-target token; focus ring 4px with a 4px
+    gap.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -625,7 +624,55 @@ a11y:
       value: aria-pressed
       at: src/components/DataTable/DataTable.tsx:196
 contrast:
-  pairs: []
+  pairs:
+    - label: Selected row
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Header label
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/DataTable/DataTable.stories.tsx

@@ -612,10 +612,9 @@ a11y:
     at: src/components/Tabs/Tabs.module.css:150
   contract: >-
     Verified 2026-10-03: tablist with a required aria-label; one tab stop (roving tabindex); ArrowLeft/ArrowRight move and select with wrap,
-    Home/End jump; aria-selected and aria-controls in the tree, each panel labelled by its tab. Labels text-secondary 7.94:1 light / 9.06:1
-    dark at rest (AAA), selected text-primary 18.73:1 / 16.60:1 on the page (AAA); the selected bar is ink (non-text, far above 3:1). Run
-    state is a filled ink dot or an idle border-strong ring (3.00:1 worst) and also text in the name. Focus ring 4px, inset. Tabs hit the
-    44px touch-target token.
+    Home/End jump; aria-selected and aria-controls in the tree, each panel labelled by its tab. Labels content/subtle at rest, selected
+    content/default on the light blue fill (background/brand-subtle-hover); the selected bar is ink. Run state is a StatusDot (info when
+    running, neutral when idle) and also text in the name. Focus ring 4px, inset. Tabs hit the 44px touch-target token.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -634,7 +633,115 @@ a11y:
       value: aria-hidden="true"
       at: src/components/Tabs/Tabs.tsx:153
 contrast:
-  pairs: []
+  pairs:
+    - label: Label at rest, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Label at rest, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Selected label, on the page
+      pair: content-default on background-brand-subtle-hover over background-default (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-default'
+      ratio: 7.34
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 8.63
+    - label: Selected label, on the card
+      pair: content-default on background-brand-subtle-hover over background-surface (FilterChip selected)
+      foreground: '--color-content-default'
+      background: '--color-background-brand-subtle-hover over --color-background-surface'
+      ratio: 7.09
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.54
+        bella-dark: 7.34
+        chip-light: 12.3
+        chip-dark: 7.09
+    - label: Selected bar, on the page
+      pair: border-ink on background-default
+      foreground: '--color-border-ink'
+      background: '--color-background-default'
+      ratio: 13.9
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 15.04
+        bella-dark: 13.9
+        chip-light: 15.04
+        chip-dark: 13.9
+    - label: Running dot, on the page
+      pair: border-utility-info on background-default
+      foreground: '--color-border-utility-info'
+      background: '--color-background-default'
+      ratio: 4.09
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.09
+        bella-dark: 8.68
+        chip-light: 4.09
+        chip-dark: 8.68
+    - label: Idle dot, on the page
+      pair: border-utility-neutral on background-default
+      foreground: '--color-border-utility-neutral'
+      background: '--color-background-default'
+      ratio: 3.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.83
+        bella-dark: 4.76
+        chip-light: 3.83
+        chip-dark: 4.76
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Tabs/Tabs.stories.tsx

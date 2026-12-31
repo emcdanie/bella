@@ -302,11 +302,12 @@ function componentEntry(key) {
   // stays a guideline statement, and the machine-checkable form stays in
   // $extensions.design.bella.restState.invariants where audit:quality reads it.
 
-  const ext = { context: 'BELLA contract facts DSDS has no typed field for: the runtime state list (no per-state description exists to satisfy a trait’s required `description`), and the machine-checked rest-state invariants.' };
+  const ext = { context: 'BELLA contract facts DSDS has no typed field for: the runtime state list (no per-state description exists to satisfy a trait’s required `description`), the contrast figures the build measured for each theme, and the machine-checked rest-state invariants.' };
   if (c.states?.length) ext.states = c.states;
   if (c.restState) ext.restState = c.restState;
   if (c.note) ext.note = c.note;
   if (c.a11y && !reviewed) ext.a11yDraft = c.a11y;
+  if (c.contrast?.length) ext.contrast = c.contrast;
   e.$extensions = { 'design.bella': ext };
   return e;
 }

@@ -603,8 +603,8 @@ a11y:
   reducedMotion: null
   contract: >-
     role=menu named by label; items role=menuitem, roving focus: arrows, Home, End; Enter or Space acts; Esc and Tab close (the opener takes
-    focus back). Focus ring 4px inside the item. Text 7:1: label content-default on the highlight hover 7.99:1 lowest (dark); danger
-    content-utility-error 7.52:1 lowest on its wash.
+    focus back). Focus ring 4px inside the item. Text 7:1: label content/default on the highlight hover; danger content/utility/error on its
+    wash.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -614,7 +614,67 @@ a11y:
       value: aria-label
       at: src/components/Menu/Menu.tsx:124
 contrast:
-  pairs: []
+  pairs:
+    - label: Label
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Note
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Label and note, hover
+      pair: content-default on the highlight over background-surface (Menu item and its note, hover)
+      foreground: '--color-content-default'
+      background: '--color-background-highlight over --color-background-surface'
+      ratio: 7.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 13.19
+        bella-dark: 7.99
+        chip-light: 13.19
+        chip-dark: 7.99
+    - label: Danger
+      pair: content-utility-error on background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-surface'
+      ratio: 8
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.75
+        bella-dark: 8
+        chip-light: 8.75
+        chip-dark: 8
+    - label: Danger, hover
+      pair: content-utility-error on its wash over background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-utility-error over --color-background-surface'
+      ratio: 7.52
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.52
+        bella-dark: 10.03
+        chip-light: 7.52
+        chip-dark: 10.03
   derived: []
 codeExample:
   file: src/components/Menu/Menu.stories.tsx

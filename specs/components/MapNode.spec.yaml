@@ -546,8 +546,8 @@ a11y:
     at: src/components/MapNode/MapNode.module.css:69
   contract: >-
     A button with aria-pressed. The dot is a StatusDot named by the status word, so the word is read once; the visible word is aria-hidden.
-    Text 7:1; the resting edge is a hairline (decoration), the selected edge 4.05:1; the status is never colour alone (the word says it).
-    Focus ring 4 wide, 4 gap, corner 16.
+    Text 7:1; the resting edge is a hairline (decoration), the selected edge is border/brand; the status is never colour alone (the word
+    says it). Focus ring 4 wide, 4 gap, corner 16.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -557,7 +557,43 @@ a11y:
       value: aria-hidden="true"
       at: src/components/MapNode/MapNode.tsx:51
 contrast:
-  pairs: []
+  pairs:
+    - label: Title
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Word
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Selected edge
+      pair: border-brand on background-brand-subtle over background-surface (selected map shape)
+      foreground: '--color-border-brand'
+      background: '--color-background-brand-subtle over --color-background-surface'
+      ratio: 4.52
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 10.99
+        chip-light: 5.24
+        chip-dark: 4.52
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/MapNode/MapNode.stories.tsx

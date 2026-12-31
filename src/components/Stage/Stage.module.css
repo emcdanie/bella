@@ -30,6 +30,26 @@
   background-position: calc(var(--spacing-16) - var(--spacing-12)) calc(var(--spacing-16) - var(--spacing-12));
 }
 
+/* the content's own window: it scrolls sideways only when the part is wider than the stage (wide, measured in Stage.tsx),
+   so the page never moves; otherwise nothing is cut here and a shadow still fades past the edge */
+.scroller {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.wide {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  border-radius: inherit;
+}
+
+.wide:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
 .content {
   position: relative; /* markers and leaders are placed in its pixels */
   box-sizing: border-box;
@@ -41,6 +61,12 @@
   gap: var(--spacing-16);
   min-inline-size: 0;
   padding: var(--spacing-24);
+}
+
+/* a part with no markers under the corner tools starts below them (16 in, 44 tall, 16 clear) and ends above the readout:
+   with markers, markerRoom keeps that room */
+.clear {
+  padding-block: calc(var(--spacing-16) + var(--spacing-44) + var(--spacing-16)) var(--spacing-48);
 }
 
 /* ---- Playground frame (beyond published Figma: on her decision card, 19 Nov) ----
@@ -124,6 +150,7 @@
 /* the part chip, its near edge at chipX, centred on chipY */
 .chip {
   position: absolute;
+  z-index: 1; /* a bubble's line passes behind the other numbers */
   translate: 0 -50%;
   display: inline-flex;
 }
@@ -150,6 +177,17 @@
   box-shadow: var(--shadow-card-ink);
 }
 
+/* surface=plain: the room a dot's card opens in, above the part only, always there so the part never moves */
+.bubbleAbove {
+  padding-block: calc(var(--spacing-64) * 2 + var(--spacing-48)) var(--spacing-48);
+}
+
+/* surface=plain (21 Dec 2026): white with no edge and no shadow, inside a soft Card */
+.plain {
+  background-color: var(--color-background-surface);
+  --progress-track: var(--color-border-subtle);
+}
+
 /* tools (1 Dec 2026, CHIP Components on a phone, her pick A): a few small tools in the plain stage's top-right corner, 16
    in, outside the content box so the marks keep clear of them */
 .tools {
@@ -159,6 +197,17 @@
   z-index: 1;
   display: flex;
   gap: var(--spacing-8);
+}
+/* never shorter than its column of tools (four of 44 with their gaps, 24 above and below) */
+.besideTools {
+  min-block-size: calc(var(--spacing-64) * 4);
+}
+/* toolsAt=start: a column at the left edge, 12 in, centred on the height; the part keeps clear of it (its page reserves the room) */
+.toolsStart {
+  inset-block-start: 50%;
+  inset-inline-start: var(--spacing-12);
+  inset-inline-end: auto;
+  translate: 0 -50%;
 }
 
 .picker {
@@ -211,4 +260,162 @@
   font-variant-numeric: tabular-nums;
   color: var(--color-content-subtle);
   pointer-events: none;
+}
+
+/* dot (18 Dec 2026, CHIP Components): a 24 round mark on the point with a 44 hit area; pink centre on the surface. It
+   pulses until one is picked; the picked one wears a pink ring. */
+.dot {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-24);
+  block-size: var(--size-24);
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius-round);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  /* .marker centres it on its point; a second shift here drew every dot 12 up and left of its piece (21 Dec 2026) */
+  cursor: pointer;
+}
+.dot::after {
+  content: '';
+  inline-size: var(--spacing-12);
+  block-size: var(--spacing-12);
+  border-radius: var(--border-radius-round);
+  background: var(--color-border-accent-1);
+}
+.dot::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--spacing-8));
+  border-radius: var(--border-radius-round);
+}
+.dotPicked {
+  z-index: 1;
+  box-shadow: 0 0 0 var(--border-width-2) var(--color-border-accent-1), var(--shadow-card-ink);
+}
+.dotPulse {
+  animation: dot-pulse calc(var(--motion-duration-450) * 6) var(--motion-easing-out) infinite;
+}
+.dot:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-border-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+@keyframes dot-pulse {
+  0% { box-shadow: 0 0 0 0 var(--color-border-accent-1); }
+  30%, 100% { box-shadow: 0 0 0 var(--spacing-8) transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotPulse { animation: none; }
+}
+@media (forced-colors: active) {
+  .dot { border: var(--border-width-2) solid CanvasText; }
+}
+
+/* bubble (17 Dec 2026, CHIP Components, her studio mock of 22 Nov): the help behind a number, a white card with the name
+   over the measured value, joined to its number by a thin pink line. It stands above the marks and lets clicks through, so
+   a number under it can still be pressed. */
+.bubble {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+  inline-size: max-content;
+  max-inline-size: min(calc(100% - var(--spacing-8)), calc(var(--spacing-64) * 5));
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-width-1) solid var(--color-border-subtle);
+  border-radius: var(--border-radius-12);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-card-ink);
+  color: var(--color-content-default);
+  font-family: var(--typography-body-default-font-family);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  pointer-events: none;
+}
+.bubble strong {
+  font-weight: var(--typography-font-weight-600);
+}
+.bubbleLine {
+  position: absolute;
+  background: var(--color-border-accent-1);
+  pointer-events: none;
+}
+
+/* bubble with a kind (21 Dec 2026, CHIP Components, the board of 18 Dec): 280 wide, 16 round it, corner 16; its head is a
+   round pink picture of what the piece is, the name and the value */
+.bubbleWide {
+  inline-size: calc(var(--spacing-64) * 4 + var(--spacing-24));
+  max-inline-size: calc(100% - var(--spacing-8));
+  padding: var(--spacing-16);
+  border-radius: var(--border-radius-16);
+}
+.bubbleHead {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+.bubbleKind {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--size-32);
+  block-size: var(--size-32);
+  border-radius: var(--border-radius-round);
+  background: color-mix(in srgb, var(--color-border-accent-1) 18%, var(--color-background-surface));
+  color: var(--color-border-accent-1);
+}
+.bubbleKind svg {
+  inline-size: var(--spacing-16);
+  block-size: var(--spacing-16);
+}
+.bubbleValue {
+  font-family: var(--typography-number-font-family);
+  font-weight: var(--typography-font-weight-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* measure (21 Dec 2026): a touch target as the Docs Kit draws it. The plate shows only where the target reaches past what is
+   drawn; the bracket is 12 off the target's left edge, its height beside it; the size tag is 12 under it. */
+.plate {
+  position: absolute;
+  background: var(--color-background-accent-1);
+}
+.content > :has(> .plate) ~ * {
+  position: relative;
+}
+.content > :has(> .plate) ~ .origin {
+  position: absolute;
+}
+.bracket {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--spacing-12);
+  translate: calc(-100% - var(--spacing-12)) 0;
+  border-block: var(--border-width-2) solid var(--color-border-accent-1);
+  background: linear-gradient(var(--color-border-accent-1), var(--color-border-accent-1)) center / var(--border-width-2) 100% no-repeat;
+}
+.bracketValue {
+  position: absolute;
+  inset-inline-end: calc(100% + var(--spacing-8));
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  font-family: var(--typography-number-font-family);
+  font-size: var(--typography-font-size-16);
+  line-height: var(--typography-line-height-px-24);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-content-subtle);
+}
+.measureTag {
+  position: absolute;
+  translate: -50% var(--spacing-12);
+}
+
+/* on the plain stage the tools lie flat: only the picked dot's card stands off it */
+.plain .toolsStart {
+  --shadow-card-ink: none;
 }

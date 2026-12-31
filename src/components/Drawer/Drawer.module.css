@@ -286,6 +286,38 @@
   margin-inline-start: auto;
 }
 
+/* side right, size md (17 Dec 2026, the approved side peek): 400 wide (five 80 steps; no drawer-width token yet), not
+   modal, so no scrim and the page beside it stays in view and usable. A non-modal dialog is not in the top layer, so it
+   is fixed to the window and stacked over the page here, as the half sheet is. */
+.drawer[data-side='right'][data-size='md'] {
+  position: fixed;
+  z-index: 10;
+  /* as tall as the page it belongs to: the window, or an app's frame under its own top bar */
+  block-size: 100%;
+  inline-size: min(100%, calc(var(--spacing-80) * 5));
+  box-shadow: var(--shadow-lg);
+}
+
+/* lead: the controls take the head's first row, Action and Close its end, and the title the line under it */
+.head[data-lead] {
+  flex-wrap: wrap;
+}
+
+.lead {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--spacing-8);
+}
+
+.head[data-lead] .titleRow {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.head[data-lead] > [data-bella-component='button'] {
+  margin-block-start: 0;
+}
+
 /* side bottom (Figma Drawer side=bottom, published 22 Nov 2026; her pick
    "A", "remove the last divider"): the phone sheet. The full width, rising
    from the bottom edge on motion/duration/450 and motion/easing/out; 24
@@ -320,6 +352,9 @@
 .drawer[data-side='bottom'][data-size='md'] {
   position: fixed;
   z-index: 10;
+  /* as wide as the page it belongs to: the window, or a Screen's main column */
+  inline-size: 100%;
+  max-inline-size: 100%;
   block-size: min(50dvh, calc(100dvh - var(--spacing-48)));
   box-shadow: var(--shadow-lg);
 }

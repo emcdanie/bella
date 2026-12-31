@@ -1,0 +1,16 @@
+/* CHIP chart sheet (18 and 19 Dec 2026): the one set of chart colours and the pale striped track every chart shares.
+ * On only where data-chart-depth is set; colours are roles, one meaning each, so light and dark switch by themselves.
+ * pass = green, needs work = CHIP's ochre, fail = red, picked and the action = the light blue of + New,
+ * target line = info blue, track = the subtle background. */
+[data-chart-depth] {
+  --chart-pass: var(--color-border-utility-success);
+  --chart-work: var(--color-background-utility-warning-knockout);
+  --chart-work-edge: var(--color-border-utility-warning);
+  --chart-fail: var(--color-border-utility-error);
+  --chart-pick: var(--color-background-brand);
+  --chart-on-pick: var(--color-content-brand-knockout);
+  --chart-line: var(--color-border-utility-info);
+  --chart-track: var(--color-background-subtle);
+  --chart-hatch: color-mix(in srgb, var(--color-background-surface) 70%, transparent);
+  --chart-stripes: repeating-linear-gradient(135deg, var(--chart-hatch) 0 var(--size-4), transparent var(--size-4) var(--size-12));
+}

@@ -4,7 +4,7 @@
 //   node scripts/spec-build.mjs <Name> [--figma <figma-spec-read.json>] [--out <path>] [--stdout]
 // Default output: specs/components/<Name>.spec.yaml. An existing `guidance:` block is kept as written.
 // Code sources: src/components/<Name>/<Name>.tsx and .module.css, tokens/contracts.json (contract),
-//   tokens/bella.css (values), scripts/contrast-pairs.mjs (pairs), the stories in bella-storybook-brand.
+//   tokens/bella.css (values), scripts/contrast-pairs-core.mjs (pairs), the stories in bella-storybook-brand.
 // Figma source: the JSON that scripts/figma-spec-read.js returns (read-only plugin script).
 // Where code and Figma disagree both are recorded in `mismatch`; neither is picked.
 // Needs js-yaml (present in node_modules as a dependency of the Storybook toolchain).
@@ -13,6 +13,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import yaml from 'js-yaml';
+import { contrastPairs, measuredPair, specPair } from './contrast-pairs-core.mjs';
 
 // The Figma file key is never written into a spec: the real value lives in FIGMA_FILE_KEY (a gitignored .env), the spec holds this reference.
 const FILE_KEY_REF = '${FIGMA_FILE_KEY}';
@@ -281,26 +282,13 @@ const a11y = (() => {
   return facts;
 })();
 
-// ---------- contrast (contrast-pairs.mjs, computed in the chip theme) ----------
-const pairSrc = read(`${ROOT}/scripts/contrast-pairs.mjs`);
+// ---------- contrast (the pairs the contract names, measured by contrast-pairs-core.mjs in every theme) ----------
 const BAR = { AAA: 7, AA: 4.5, NON_TEXT: 3 };
-const compPrefix = `--component-${kebab}-`;
-const nameRe = new RegExp(`\\b${kebab.replace('-', '[ -]')}\\b`, 'i');
-const contrast = { pairs: [], derived: [] };
-for (const m of pairSrc.matchAll(/^\s*\['([^']+)',\s*'(--[\w-]+)',\s*'([^']+)',\s*(AAA|AA|NON_TEXT)\]/gm)) {
-  const [, label, fg, bg, bar] = m;
-  const bgTok = bg.split(' over ')[0];
-  const ownFg = fg.startsWith(compPrefix) || allTokens.includes(fg) || nameRe.test(label.split(/ on /)[0]); /* item 24: the role before ' on ' names the component, never the surface it sits on ('on the card' is not Card's own pair) */
-  const surface = ['--color-semantic-background', '--color-semantic-surface-card'].includes(bgTok) || bgTok.startsWith(compPrefix);
-  if (!ownFg || !surface || /^--component-/.test(bgTok) && !bgTok.startsWith(compPrefix)) continue;
-  const f = composite(chip, fg), b = composite(chip, bg);
-  if (!isHex(f) || !isHex(b)) continue;
-  const r = ratio(f, b);
-  contrast.pairs.push({ label, foreground: fg, background: bg, foregroundHex: f, backgroundHex: b, ratio: Math.round(r * 100) / 100, bar: BAR[bar], barName: bar, pass: r >= BAR[bar], theme: 'chip', at: `scripts/contrast-pairs.mjs:${lineOf(pairSrc, m.index)}` });
-}
+const measured = contrastPairs(read(`${ROOT}/tokens/bella.css`)).pairs;
+const contrast = { pairs: (contract?.contrast || []).map((c) => specPair(measuredPair(c, measured), measured)), derived: [] };
 // text colours the CSS sets, against the two page surfaces: measured, no verdict
 const colourTokens = [...new Set(tokenRows.filter((t) => t.property === 'color').map((t) => t.token))];
-for (const t of colourTokens) for (const surf of ['--color-semantic-background', '--color-semantic-surface-card']) {
+for (const t of colourTokens) for (const surf of ['--color-background-default', '--color-background-surface']) {
   const f = resolveVar(chip, t), b = resolveVar(chip, surf);
   if (isHex(f) && isHex(b)) contrast.derived.push({ foreground: t, background: surf, ratio: Math.round(ratio(f, b) * 100) / 100, theme: 'chip' });
 }

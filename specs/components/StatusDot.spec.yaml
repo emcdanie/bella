@@ -548,14 +548,177 @@ a11y:
     selector: .dot, .wash
     declaration: 'transition: none'
     at: src/components/StatusDot/StatusDot.module.css:131
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A span, not interactive and not a tab stop, no keys. The dot, halo and check are
+    aria-hidden; the word is the status, so the name is the label text. With showLabel off the word stays in the DOM, visually hidden, as
+    the accessible name. With no label the part is silent, so a dot alone says nothing: TreeItem and SystemHealth pass none and let the
+    row's text carry the meaning. The tone is never the colour alone: the word is the meaning and the success check is a shape. A tone
+    change fades over 250 ms and grows a halo once (none under reduced motion) and is not announced, as there is no live region. The
+    attention dot's yellow is too pale alone in the light themes, so it carries a 1px border/utility/warning edge. Slot 24 and dot 12: not
+    targets. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
       value: aria-hidden="true"
       at: src/components/StatusDot/StatusDot.tsx:46
 contrast:
-  pairs: []
+  pairs:
+    - label: Word, on the card
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Word, on the page
+      pair: content-subtle on background-default
+      foreground: '--color-content-subtle'
+      background: '--color-background-default'
+      ratio: 7.95
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.95
+        bella-dark: 9.54
+        chip-light: 7.95
+        chip-dark: 13.9
+    - label: Dot, success
+      pair: border-utility-success on background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-surface'
+      ratio: 5.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.83
+        bella-dark: 6.75
+        chip-light: 5.83
+        chip-dark: 6.75
+    - label: Dot, info
+      pair: border-utility-info on background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-surface'
+      ratio: 4.39
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.39
+        bella-dark: 6.86
+        chip-light: 4.39
+        chip-dark: 6.86
+    - label: Dot, error
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Dot, neutral
+      pair: border-utility-neutral on background-surface
+      foreground: '--color-border-utility-neutral'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.11
+        bella-dark: 3.76
+        chip-light: 4.11
+        chip-dark: 3.76
+    - label: Dot edge, attention
+      pair: border-utility-warning on background-surface
+      foreground: '--color-border-utility-warning'
+      background: '--color-background-surface'
+      ratio: 3.81
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.81
+        bella-dark: 6.14
+        chip-light: 3.81
+        chip-dark: 6.14
+    - label: Yellow fill alone, attention
+      pair: the attention yellow on background-surface
+      foreground: '--color-background-utility-warning-mark'
+      background: '--color-background-surface'
+      ratio: 1.85
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.85
+        bella-dark: 6.89
+        chip-light: 1.85
+        chip-dark: 6.89
+    - label: Check on its wash, success
+      pair: content-utility-success on its wash over background-surface
+      foreground: '--color-content-utility-success'
+      background: '--color-background-utility-success over --color-background-surface'
+      ratio: 7.35
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.29
+        bella-dark: 9.77
+        chip-light: 8.29
+        chip-dark: 7.35
+    - label: Check on its wash, info
+      pair: content-utility-info on its wash over background-surface
+      foreground: '--color-content-utility-info'
+      background: '--color-background-utility-info over --color-background-surface'
+      ratio: 7.06
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.74
+        bella-dark: 7.06
+        chip-light: 7.74
+        chip-dark: 7.06
+    - label: Check on its wash, warning
+      pair: content-utility-warning on its wash over background-surface
+      foreground: '--color-content-utility-warning'
+      background: '--color-background-utility-warning over --color-background-surface'
+      ratio: 7.94
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.94
+        bella-dark: 8.7
+        chip-light: 7.94
+        chip-dark: 8.7
+    - label: Check on its wash, error
+      pair: content-utility-error on its wash over background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-utility-error over --color-background-surface'
+      ratio: 7.52
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 7.52
+        bella-dark: 10.03
+        chip-light: 7.52
+        chip-dark: 10.03
+    - label: Check on its wash, neutral
+      pair: content-utility-neutral on its wash over background-surface
+      foreground: '--color-content-utility-neutral'
+      background: '--color-background-utility-neutral over --color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.92
+        bella-dark: 7.54
+        chip-light: 8.92
+        chip-dark: 7.54
   derived: []
 codeExample:
   file: >-

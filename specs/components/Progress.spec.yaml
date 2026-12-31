@@ -1116,7 +1116,17 @@ a11y:
     selector: .fill, .segment, .ringArc > .ringFill, .ringEnd
     declaration: 'transition: none'
     at: src/components/Progress/Progress.module.css:283
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A div with role=progressbar (bar, segments or ring): aria-valuemin 0, aria-valuemax
+    100 (or the segment count), aria-valuenow the amount, aria-valuetext when value is a string, and aria-describedby pointing at a hidden
+    one-line summary (what, how much, against the target). It is named by aria-label from label only when label is a string; a node label
+    gives no name (a gap, and the visible label is not wired with aria-labelledby). The track, segments and ring are aria-hidden so it
+    speaks once. Not interactive and no tab stop, except with callout: then tabIndex=0 and the Tooltip below the bar shows on hover and on
+    keyboard focus; no other keys. Focus ring (callout only, focus-visible): border/focus, 4 wide, 4 gap, outside. Target: not 44. The bar
+    track is 8 tall and the ring 64, and the CSS gives the focusable root no min-height, so with callout on a 44 target is not met (a gap).
+    The attention fill is yellow with a 1px border/utility/warning edge, because the yellow alone is too pale in the light themes. The empty
+    track is border/subtle: by design not a mark (decided 21 Nov), the amount is always in words. Draw-in and the changed-amount band are
+    off under reduced motion. Sizes from the CSS; no browser or screen reader checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -1141,7 +1151,175 @@ a11y:
       value: aria-hidden="true"
       at: src/components/Progress/Progress.tsx:263
 contrast:
-  pairs: []
+  pairs:
+    - label: Value
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Label
+      pair: content-subtle on background-surface
+      foreground: '--color-content-subtle'
+      background: '--color-background-surface'
+      ratio: 7.54
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.53
+        bella-dark: 7.54
+        chip-light: 8.53
+        chip-dark: 10.99
+    - label: Fill, info
+      pair: border-utility-info on background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-surface'
+      ratio: 4.39
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.39
+        bella-dark: 6.86
+        chip-light: 4.39
+        chip-dark: 6.86
+    - label: Fill, success
+      pair: border-utility-success on background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-surface'
+      ratio: 5.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.83
+        bella-dark: 6.75
+        chip-light: 5.83
+        chip-dark: 6.75
+    - label: Fill, error
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Fill, neutral
+      pair: border-strong on background-surface
+      foreground: '--color-border-strong'
+      background: '--color-background-surface'
+      ratio: 3.76
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.16
+        bella-dark: 3.76
+        chip-light: 5.16
+        chip-dark: 6.36
+    - label: Edge of the attention fill
+      pair: border-utility-warning on background-surface
+      foreground: '--color-border-utility-warning'
+      background: '--color-background-surface'
+      ratio: 3.81
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.81
+        bella-dark: 6.14
+        chip-light: 3.81
+        chip-dark: 6.14
+    - label: Yellow fill alone, attention
+      pair: the attention yellow on background-surface
+      foreground: '--color-background-utility-warning-mark'
+      background: '--color-background-surface'
+      ratio: 1.85
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.85
+        bella-dark: 6.89
+        chip-light: 1.85
+        chip-dark: 6.89
+    - label: Target dash, on the card
+      pair: border-brand on background-surface
+      foreground: '--color-border-brand'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Target dash, on the track
+      pair: the target dash on the empty track
+      foreground: '--color-border-brand'
+      background: '--color-border-subtle over --color-background-surface'
+      ratio: 3.74
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 13.9
+        bella-dark: 7.34
+        chip-light: 5
+        chip-dark: 3.74
+    - label: Success fill, on the track
+      pair: the success fill on the empty track
+      foreground: '--color-border-utility-success'
+      background: '--color-border-subtle over --color-background-surface'
+      ratio: 4.51
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.02
+        bella-dark: 4.51
+        chip-light: 5.02
+        chip-dark: 4.51
+    - label: Empty track
+      pair: the empty track on background-surface
+      foreground: '--color-border-subtle over --color-background-surface'
+      background: '--color-background-surface'
+      ratio: 1.16
+      bar: null
+      pass: null
+      ratios:
+        bella-light: 1.16
+        bella-dark: 1.5
+        chip-light: 1.16
+        chip-dark: 1.5
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Progress/Progress.stories.tsx

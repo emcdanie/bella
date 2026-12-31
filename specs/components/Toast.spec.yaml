@@ -548,7 +548,15 @@ a11y:
     selector: .toast, .leaving
     declaration: 'animation: none'
     at: src/components/Toast/Toast.module.css:45
-  contract: null
+  contract: >-
+    Drafted 2026-11-26 from the .tsx, CSS and tokens. A div with role=status and aria-live=polite, so the message is announced without
+    moving focus; every tone is polite (Notification uses alert for danger, Toast does not). The tone icon is aria-hidden, so the tone is
+    not spoken: the message itself must say it (a gap against Notification). The toast is not a tab stop. Its action is a secondary Button
+    and Close a tertiary icon Button named 'Close'; both are tab stops, Enter or Space, and there is no Escape key (a gap). With onClose and
+    a duration (default 6000 ms; 0 stays) it closes itself, paused while the pointer is over it or focus is inside it; a screen reader user
+    who does not move focus there has the same 6 seconds (a gap against 2.2.1). Focus ring and the 44 target are Button's (min-height 44).
+    Arrival and exit motion are off under reduced motion, and it then closes at once. Sizes from the CSS; no browser or screen reader
+    checked any of this.
   targetPx: null
   ariaChips:
     - kind: ARIA
@@ -561,7 +569,139 @@ a11y:
       value: role=status
       at: src/components/Toast/Toast.tsx:62
 contrast:
-  pairs: []
+  pairs:
+    - label: Message
+      pair: content-default on background-surface
+      foreground: '--color-content-default'
+      background: '--color-background-surface'
+      ratio: 10.99
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 16.13
+        bella-dark: 10.99
+        chip-light: 16.13
+        chip-dark: 10.99
+    - label: Icon ink, success
+      pair: content-utility-success on background-surface
+      foreground: '--color-content-utility-success'
+      background: '--color-background-surface'
+      ratio: 8.7
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 9.43
+        bella-dark: 8.7
+        chip-light: 9.43
+        chip-dark: 11.21
+    - label: Icon ink, info
+      pair: content-utility-info on background-surface
+      foreground: '--color-content-utility-info'
+      background: '--color-background-surface'
+      ratio: 8.75
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.86
+        bella-dark: 8.75
+        chip-light: 8.86
+        chip-dark: 8.75
+    - label: Icon ink, warning
+      pair: content-utility-warning on background-surface
+      foreground: '--color-content-utility-warning'
+      background: '--color-background-surface'
+      ratio: 8.74
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.74
+        bella-dark: 11.58
+        chip-light: 8.74
+        chip-dark: 11.58
+    - label: Icon ink, error
+      pair: content-utility-error on background-surface
+      foreground: '--color-content-utility-error'
+      background: '--color-background-surface'
+      ratio: 8
+      bar: 7
+      pass: true
+      ratios:
+        bella-light: 8.75
+        bella-dark: 8
+        chip-light: 8.75
+        chip-dark: 8
+    - label: Edge, success
+      pair: border-utility-success on background-surface
+      foreground: '--color-border-utility-success'
+      background: '--color-background-surface'
+      ratio: 5.83
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.83
+        bella-dark: 6.75
+        chip-light: 5.83
+        chip-dark: 6.75
+    - label: Edge, info
+      pair: border-utility-info on background-surface
+      foreground: '--color-border-utility-info'
+      background: '--color-background-surface'
+      ratio: 4.39
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.39
+        bella-dark: 6.86
+        chip-light: 4.39
+        chip-dark: 6.86
+    - label: Edge, warning
+      pair: border-utility-warning on background-surface
+      foreground: '--color-border-utility-warning'
+      background: '--color-background-surface'
+      ratio: 3.81
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 3.81
+        bella-dark: 6.14
+        chip-light: 3.81
+        chip-dark: 6.14
+    - label: Edge, error
+      pair: border-utility-error on background-surface
+      foreground: '--color-border-utility-error'
+      background: '--color-background-surface'
+      ratio: 4.04
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 4.04
+        bella-dark: 5.78
+        chip-light: 4.04
+        chip-dark: 5.78
+    - label: Focus ring, on the card
+      pair: border-focus on background-surface
+      foreground: '--color-border-focus'
+      background: '--color-background-surface'
+      ratio: 5.6
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.8
+        bella-dark: 5.6
+        chip-light: 5.8
+        chip-dark: 5.6
+    - label: Focus ring, on the page
+      pair: border-focus on background-default
+      foreground: '--color-border-focus'
+      background: '--color-background-default'
+      ratio: 5.41
+      bar: 3
+      pass: true
+      ratios:
+        bella-light: 5.41
+        bella-dark: 7.09
+        chip-light: 5.41
+        chip-dark: 7.09
   derived: []
 codeExample:
   file: ~/DEV/bella-props/src/components/Toast/Toast.stories.tsx

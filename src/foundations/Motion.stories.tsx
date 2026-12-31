@@ -5,9 +5,12 @@ import Eyebrow from '../components/Eyebrow/Eyebrow';
 import Button from '../components/Button/Button';
 import { usePlayOnce } from '../patterns/Diagrams/usePlayOnce';
 import styles from './Motion.module.css';
+import { foundationPage } from '../docs/PlayPage';
+import { MotionPage } from '../docs/PlayPages';
 
 const meta: Meta = {
   title: 'Foundations/Motion',
+  parameters: { docs: { page: foundationPage(MotionPage, 'Every speed and curve') } },
 };
 export default meta;
 

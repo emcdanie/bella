@@ -26,7 +26,7 @@ function lum(hex: string) {
   const l = c.map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
   return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
 }
-function ratio(a: string, b: string) {
+export function ratio(a: string, b: string) {
   const [x, y] = [lum(a), lum(b)];
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }

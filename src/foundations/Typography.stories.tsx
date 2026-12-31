@@ -3,9 +3,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionTitle } from './TokenSheet';
 import Heading from '../components/Heading/Heading';
 import Eyebrow from '../components/Eyebrow/Eyebrow';
+import { foundationPage } from '../docs/PlayPage';
+import { TypePage } from '../docs/PlayPages';
 
 const meta: Meta = {
   title: 'Foundations/Typography',
+  parameters: { docs: { page: foundationPage(TypePage, 'Every text style') } },
 };
 export default meta;
 

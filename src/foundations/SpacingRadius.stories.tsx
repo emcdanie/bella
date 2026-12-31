@@ -1,9 +1,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { leavesUnder, primitive, SectionTitle } from './TokenSheet';
+import { foundationPage } from '../docs/PlayPage';
+import { SpacePage } from '../docs/PlayPages';
 
 const meta: Meta = {
   title: 'Foundations/Spacing and radius',
+  parameters: { docs: { page: foundationPage(SpacePage, 'Every space and corner') } },
 };
 export default meta;
 

@@ -1,13 +1,16 @@
-import { Meta } from '@storybook/addon-docs/blocks';
-import { PageIntro } from '../DocBlocks';
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { More } from '../PlayPage';
+import { GatePage } from '../PlayPages';
 
 <Meta title="Contributing/The gate" />
 
-<PageIntro title="The gate">
-  One command decides whether work ships. `npm run gate` runs the whole thing
-  locally, CI runs it on every pull request and every push to main, and there
-  is no partial pass. Green or it isn't done.
-</PageIntro>
+<Unstyled><GatePage /></Unstyled>
+
+<More title="Every check in full">
+
+One command decides whether work ships. `npm run gate` runs the whole thing
+locally, CI runs it on every pull request and every push to main, and there
+is no partial pass. Green or it isn't done.
 
 ## The rule
 
@@ -108,3 +111,5 @@ check that has nothing to do with its diff. The rule does not bend, but the
 diagnosis matters. Say so plainly in the PR, show that the branch does not
 touch the relevant surface, and fix it as its own change. What is not allowed
 is quietly widening the allowlist to make your own PR green.
+
+</More>

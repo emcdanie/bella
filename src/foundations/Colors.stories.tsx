@@ -1,9 +1,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { leavesUnder, primitive, semanticByTheme, walk, SectionTitle, SwatchGrid, TokenTable } from './TokenSheet';
+import { foundationPage } from '../docs/PlayPage';
+import { ColorsPage } from '../docs/PlayPages';
 
 const meta: Meta = {
   title: 'Foundations/Colors',
+  parameters: { docs: { page: foundationPage(ColorsPage, 'Every colour') } },
 };
 export default meta;
 

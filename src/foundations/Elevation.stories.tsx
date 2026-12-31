@@ -1,9 +1,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SectionTitle } from './TokenSheet';
+import { foundationPage } from '../docs/PlayPage';
+import { ElevationPage } from '../docs/PlayPages';
 
 const meta: Meta = {
   title: 'Foundations/Elevation',
+  parameters: { docs: { page: foundationPage(ElevationPage, 'Every shadow and its job') } },
 };
 export default meta;
 

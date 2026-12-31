@@ -106,6 +106,31 @@ for (const entry of docs) {
   }
 }
 
+/* The Welcome's falling parts stop when the page is left. Storybook draws the
+   docs page twice on its plain address, and fonts that landed after the first
+   copy was gone restarted its fall at size 0: an endless stream of errors
+   (31 Dec 2026). Holds the fonts back, leaves the page, then lets them land. */
+const welcome = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errors = [];
+welcome.on('pageerror', (e) => errors.push(e.message));
+await welcome.addInitScript(() => {
+  const ready = new Promise((r) => (window.__landFonts = r));
+  Object.defineProperty(document.fonts, 'ready', { get: () => ready });
+});
+await welcome.goto(`${base}/iframe.html?viewMode=docs&id=start-here-welcome--docs`);
+await welcome.waitForSelector('[data-part][data-in]', { state: 'attached' });
+await welcome.evaluate(() =>
+  window.__STORYBOOK_ADDONS_CHANNEL__.emit('setCurrentStory', { storyId: 'start-here-getting-started--docs', viewMode: 'docs' })
+);
+await welcome.waitForSelector('[data-part]', { state: 'detached' });
+await welcome.evaluate(() => window.__landFonts());
+/* the first parts drop at 1000 and 1130 ms */
+await welcome.waitForTimeout(2000);
+if (errors.length > 0) {
+  failed = true;
+  console.error(`[audit:quality] the Welcome's fall keeps running after the page is left: ${errors.length} errors, first: ${errors[0]}`);
+}
+
 await browser.close();
 if (failed) {
   process.exit(1);

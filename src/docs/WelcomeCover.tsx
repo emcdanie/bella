@@ -242,8 +242,11 @@ function useCover(ref: React.RefObject<HTMLDivElement | null>) {
     /* the falling parts are pictures of parts: out of the tab order and hidden from readers (the stage is aria-hidden) */
     st.querySelectorAll<HTMLElement>('a, button, input, select, textarea, [tabindex]').forEach((el) => (el.tabIndex = -1));
     let stop = () => {};
+    let gone = false;
     const play = () => {
       stop();
+      /* taken off the page, or hidden: every size reads 0, and Matter throws on a body with no size */
+      if (gone || !mk.clientWidth) return;
       layout(mk);
       hero.removeAttribute('data-play');
       void hero.offsetWidth;
@@ -386,8 +389,14 @@ function useCover(ref: React.RefObject<HTMLDivElement | null>) {
       }, 250);
     });
     ro.observe(mk);
-    document.fonts?.ready.then(() => (seen ? play() : layout(mk)));
+    /* the fonts can land after this copy is gone: Storybook draws the page twice on its plain address */
+    document.fonts?.ready.then(() => {
+      if (gone) return;
+      if (seen) play();
+      else layout(mk);
+    });
     return () => {
+      gone = true;
       io.disconnect();
       ro.disconnect();
       clearTimeout(t);
